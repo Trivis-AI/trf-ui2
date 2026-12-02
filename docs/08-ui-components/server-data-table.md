@@ -21,7 +21,7 @@ router URL adapter.
 | `TablePage` | component | Full-width page organism with fixed regions: header, toolbar, filter bar, bulk actions, table, pagination footer. |
 | `useTableQuery` | hook | Owns page/sort/filter/search state, debounces search, optionally syncs to the URL. Produces a `queryKey` + `params` for the fetcher. Does not fetch. |
 | `createHistoryUrlState` | factory | Default zero-dependency URL adapter (History API). Apps can pass a react-router adapter instead. |
-| `TableSearch` | component | Debounced quick-filter input. Toolbar-left. |
+| `TableSearch` | component | Debounced quick-filter input. Toolbar-left. `pageFocus` gives it the cursor when the page opens (on by default through `TablePage.search`). |
 | `TableColumnOptions<TData>` | component | Menu to hide/show and reorder columns. Toolbar-right. |
 | `TablePagination` | component | The footer: "Page X of Y", "N total", Prev/Next. |
 | `TableFilterBar` | component | Wraps filter controls with uniform spacing and an auto "Clear" button. Pass `defaultView` for the star that saves the current filters. |
@@ -258,7 +258,8 @@ Flexible in **what** goes in each region; opinionated about **where** it goes an
 it is called. `TablePage` uses structured props, not one free-form slot:
 
 - **Row navigation is whole-row click** (`onRowClick`), never an "Open" button.
-- **Quick-filter search**: always toolbar-left (`search`).
+- **Quick-filter search**: always toolbar-left (`search`). It takes the cursor when the page opens
+  (`search.pageFocus`, default true; see 17-app-layout-conventions.md section 9).
 - **Column options**: always toolbar-right (`columnOptions`, a `TableColumnOptions`).
 - **Primary action** (the CTA, e.g. "New invoice"): rightmost in the header
   (`primaryAction`); utilities sit left of it (`secondaryActions`).

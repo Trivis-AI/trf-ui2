@@ -24,6 +24,12 @@ export interface TablePageProps {
     placeholder?: string;
     /** Optional label above the input, aligning it with Field-wrapped filters. */
     label?: React.ReactNode;
+    /**
+     * The search takes the cursor when the page opens, so a person can type what they are
+     * looking for straight away (see usePageFocus). Default true. Pass false where the table
+     * is not what the page is about: a table inside a tab or under a form.
+     */
+    pageFocus?: boolean;
   };
   /** A TableColumnOptions menu (pass iconOnly), right-aligned on the filter row. */
   columnOptions?: React.ReactNode;
@@ -110,6 +116,7 @@ export function TablePage({
                 value={search.value}
                 onChange={search.onChange}
                 placeholder={search.placeholder}
+                pageFocus={search.pageFocus ?? true}
               />
             </Field>
           ) : (
@@ -117,6 +124,7 @@ export function TablePage({
               value={search.value}
               onChange={search.onChange}
               placeholder={search.placeholder}
+              pageFocus={search.pageFocus ?? true}
             />
           ))}
           {filters}

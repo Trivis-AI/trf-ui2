@@ -358,6 +358,9 @@ export { useChangeHighlight } from "./hooks/useChangeHighlight";
 // Marks a scrolling box while it scrolls so the thin scrollbar in tokens.css shows its
 // thumb; AppShell installs it, pages without the shell call it once near their root.
 export { useScrollbarActivity, installScrollbarActivity } from "./hooks/useScrollbarActivity";
+// The cursor goes to a page's main field when the page opens (a list's search, a prompt);
+// TablePage does it for its search, the shell's menu search is the fallback.
+export { usePageFocus, canTakePageFocus, FOCUS_FALLBACK_ATTR } from "./hooks/usePageFocus";
 
 export { AttachmentDropzone } from "./components/attachment-dropzone";
 export type { AttachmentDropzoneProps, AttachmentDropzoneFile } from "./components/attachment-dropzone";
