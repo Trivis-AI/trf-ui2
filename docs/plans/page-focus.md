@@ -1,9 +1,10 @@
 # Where the cursor starts on a page: map and rollout
 
-Status 2026-12-02: built and on staging (trf.is) in all ten apps that have a page field. Production
-untouched. Versions: ui2 v7.36.0, app-shell v0.61.6, frontinvoices v7.12.77, frontpurchase v7.26.6,
-frontproducts v7.1.4, frontcontracts v7.0.62, frontcrm v7.0.121, frontledger v7.3.55, frontsettings
-v7.34.3, fronttables v7.0.57, frontitems v7.2.5, frontlogin v7.7.15.
+Status 2026-12-02: in production (trivis.ee) in all 14 shell apps. Versions: ui2 v7.36.0, app-shell
+v0.61.7, frontinvoices v7.12.79, frontpurchase v7.26.7, frontproducts v7.1.5, frontcontracts v7.0.63,
+frontcrm v7.0.122, frontledger v7.3.56, frontsettings v7.34.4, fronttables v7.0.58, frontitems v7.2.6,
+frontlogin v7.7.16, and the shell alone in frontai v7.12.83, frontaudit v7.0.59, frontpayments v7.19.1,
+frontreports v7.6.1.
 Rule for app authors: `docs/17-app-layout-conventions.md` section 9.
 
 ## The problem
@@ -110,9 +111,10 @@ frontai chat (index, chat, panel), frontinvoices invoices/new (customer), frontp
 
 ## Rollout
 
-Done on staging 2026-12-02. frontai, frontaudit, frontpayments and frontreports have no page field and
-were not touched; they pick up the new shell at their next routine bump. Production: promote ui2 and
-the shell first, then the ten apps, after Jaak's staging pass.
+Staging and production both done on 2026-12-02. frontai, frontaudit, frontpayments and frontreports
+have no page field: they got only the shell bump (v0.61.7, which also stops the low-balance line being
+squeezed by a long menu) and stay on their own ui2 version. On production every app's bundle was
+checked for the new shell; the cursor itself was read in a browser on staging only.
 
 ## Decisions (Jaak, 2026-12-02)
 
