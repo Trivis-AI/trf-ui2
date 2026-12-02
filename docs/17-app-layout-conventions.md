@@ -142,3 +142,32 @@ Anything that is navigation chrome or suite-wide behavior lives in `@trf/ui2` or
 component from a sibling app, propose promoting it instead (see 16-component-graduation.md).
 Known promotion backlog: token-based Toaster config, section-header typography, shared
 series CRUD list.
+
+## 9. Where the cursor starts
+
+When a page opens, the cursor is in the field a person types into first, so they can start
+typing without reaching for the mouse:
+
+- **A list**: its search. `TablePage` does this by itself for the `search` prop (ui2 >=
+  v7.36.0). Pass `search={{ ..., pageFocus: false }}` only where the table is not what the
+  page is about (a table inside a tab, or under a form).
+- **A page built another way** (a prompt, a lookup, a list with its own `SearchInput`):
+  `const ref = usePageFocus<HTMLInputElement>()` and put the ref on the field. A standalone
+  `TableSearch` takes `pageFocus` instead.
+- **A new record**: its first field, the same way.
+- **An existing record**: nothing. A cursor in a field of a saved record invites an edit
+  nobody meant to make.
+- **A page with nothing to type into** (a report, a dashboard): nothing. The cursor stays
+  in the shell's menu search, which is where it goes on every load.
+
+One field per page. `usePageFocus` acts once, when the field appears (pass `enabled` to
+wait for data), and only when that is harmless: it takes the cursor from nowhere, from
+what was clicked to get here, or from the still-empty menu search (the shell marks it
+`data-focus-fallback`). It leaves the cursor alone when someone is already typing, when a
+dialog or a menu is open, and on phones and touch screens, where a focused field raises
+the keyboard. After an organisation is picked the menu search has the cursor and keeps it,
+whatever the page shows (the shell sets the mark to `hold` until the person moves on): a
+switch is a fresh start, and the next thing typed is usually a destination. Do not use the `autoFocus` attribute or a bare `.focus()` in an effect for
+this: neither knows about any of those cases. Inside a dialog `autoFocus` is still right,
+the dialog manages its own cursor.
+

@@ -31,6 +31,7 @@ import type { TableDefaultView } from "./use-table-query";
 import { Button } from "../ui/button";
 import { Checkbox } from "../ui/checkbox";
 import { SearchInput } from "../ui/search-input";
+import { usePageFocus } from "../../hooks/usePageFocus";
 import { Popover, PopoverTrigger, PopoverContent } from "../ui/popover";
 import { Separator } from "../ui/separator";
 
@@ -45,6 +46,11 @@ export interface TableSearchProps {
    * debounces (e.g. useTableQuery.setSearch), so debouncing does not double up.
    */
   debounceMs?: number;
+  /**
+   * Take the cursor when the page opens, as the field a person types into first (see
+   * usePageFocus). Off by default here; TablePage turns it on for its own search.
+   */
+  pageFocus?: boolean;
   className?: string;
 }
 
@@ -57,8 +63,10 @@ export function TableSearch({
   onChange,
   placeholder = tr("<trn-search>", "Search…"),
   debounceMs,
+  pageFocus = false,
   className,
 }: TableSearchProps) {
+  const inputRef = usePageFocus<HTMLInputElement>(pageFocus);
   const [local, setLocal] = React.useState(value);
   const timer = React.useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
@@ -78,6 +86,7 @@ export function TableSearch({
 
   return (
     <SearchInput
+      ref={inputRef}
       value={local}
       onChange={(e) => emit(e.target.value)}
       onClear={() => emit("")}
