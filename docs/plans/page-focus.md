@@ -1,6 +1,9 @@
 # Where the cursor starts on a page: map and rollout
 
-Status 2026-12-02: shared code written and tested in a harness, nothing committed, nothing released.
+Status 2026-12-02: built and on staging (trf.is) in all ten apps that have a page field. Production
+untouched. Versions: ui2 v7.36.0, app-shell v0.61.6, frontinvoices v7.12.77, frontpurchase v7.26.6,
+frontproducts v7.1.4, frontcontracts v7.0.62, frontcrm v7.0.121, frontledger v7.3.55, frontsettings
+v7.34.3, fronttables v7.0.57, frontitems v7.2.5, frontlogin v7.7.15.
 Rule for app authors: `docs/17-app-layout-conventions.md` section 9.
 
 ## The problem
@@ -21,11 +24,17 @@ has already won. So a person who opens Sales invoices lands in the menu search, 
 - The shell marks its menu search `data-focus-fallback` (in `AppShellLayout.tsx`), and sets the
   mark to `hold` after an organisation is picked.
 
-Tested in headless Chrome with a stand-in for the shell's search, 13 situations: same render, late
-field, text already typed in the menu, dialog open, `pageFocus: false`, cursor on a clicked menu
-row, typing in another field, standalone search with and without the prop, the hook on a plain
-field, the hook waiting for `enabled`, a list inside a dialog, cursor in an iframe. All as intended
-at 1440 px; at 390 px nothing takes the cursor. Not yet seen in a signed-in app.
+Tested in headless Chrome with a stand-in for the shell's search, 15 situations (same render, late
+field, text already typed in the menu, dialog open, `pageFocus: false`, cursor on a clicked menu row,
+typing in another field, standalone search with and without the prop, the hook on a plain field and
+waiting for `enabled`, a list inside a dialog, cursor in an iframe, menu search holding). At 390 px
+nothing takes the cursor.
+
+Checked on staging in a signed-in browser, 37 page loads: every group A, B and C page read took the
+cursor in its own field, and pages with nothing to type into kept the menu search. After switching
+organisation on the contracts list (which has a search) the menu search held the cursor. Not seen:
+frontsettings hr/employees and frontlogin billing/park (the test account has no HR access and is
+not an owner, so neither page showed its field), fronttables tables/:tableId (no table opened).
 
 ## The map
 
@@ -101,11 +110,9 @@ frontai chat (index, chat, panel), frontinvoices invoices/new (customer), frontp
 
 ## Rollout
 
-1. Release ui2 (v7.36.0) and the shell (v0.61.6).
-2. frontinvoices first: bump both, staging, check the invoice list by hand.
-3. Then the other nine apps with the bumps and the B and C edits: frontpurchase, frontproducts,
-   frontcontracts, frontcrm, frontledger, frontsettings, fronttables, frontitems, frontlogin.
-4. frontai, frontaudit, frontpayments and frontreports have nothing to change.
+Done on staging 2026-12-02. frontai, frontaudit, frontpayments and frontreports have no page field and
+were not touched; they pick up the new shell at their next routine bump. Production: promote ui2 and
+the shell first, then the ten apps, after Jaak's staging pass.
 
 ## Decisions (Jaak, 2026-12-02)
 
