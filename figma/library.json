@@ -1,0 +1,885 @@
+{
+  "$comment": "Keys of the TRF UI2 (web) Figma library, for agents that import by key. How to use: docs/20-figma.md. Regenerate the keys after rebuilding components; check token drift with node scripts/figma-tokens.mjs --check.",
+  "files": {
+    "web": {
+      "name": "TRF UI2 (web)",
+      "fileKey": "olMB05d1OwUqYZ0osEaehg",
+      "url": "https://www.figma.com/design/olMB05d1OwUqYZ0osEaehg",
+      "published": true,
+      "folder": "Trivis design system (Parik team)",
+      "libraryKey": "lk-acc4d20d35bfc64133ae1b567bd33cdadfb6e0ac85b55e39637d0ea676de3a6df4ec58db9267d9846f709499a762a4e0b7e1006b21cd820950af3113f00db135",
+      "pages": {
+        "Cover": "0:1",
+        "Getting started": "2:187",
+        "Colors": "2:189",
+        "Typography": "2:190",
+        "Icons": "2:191",
+        "Buttons": "2:193",
+        "Badges": "2:194",
+        "Inputs": "2:195",
+        "Selection controls": "2:196",
+        "Surfaces": "2:197",
+        "Navigation": "2:198",
+        "Feedback": "2:199",
+        "Overlays": "2:200",
+        "Table": "2:201",
+        "Page layout": "2:202",
+        "Templates": "2:204"
+      }
+    },
+    "ios": null,
+    "android": null,
+    "storeScreenshots": null
+  },
+  "builtFrom": {
+    "ui2Version": "7.36.0",
+    "builtOn": "2026-12-03"
+  },
+  "tokens": {
+    "sha256": "c9fa28c396d251a0806e8f7c9ea29629c1d3085fe9267be605d8c58244ed4780",
+    "source": "src/styles/tokens.css"
+  },
+  "variables": {
+    "$comment": "Import by name: figma.teamLibrary.getAvailableLibraryVariableCollectionsAsync(), then getVariablesInLibraryCollectionAsync(key) and importVariableByKeyAsync(variable.key).",
+    "collections": {
+      "Color": {
+        "key": "7cd0c6515b95bf39915fce8a2ee75c635758b4bb",
+        "modes": [
+          "Light",
+          "Dark"
+        ],
+        "count": 152
+      },
+      "Size": {
+        "key": "1f5d33f29206031c3fa90855eaf8728ecf6cf509",
+        "modes": [
+          "Value"
+        ],
+        "count": 27
+      }
+    }
+  },
+  "styles": {
+    "text": {
+      "Heading/H1": "7e30d64d8a2100b5e030a32b77f814d75e925b47",
+      "Heading/H2": "7863f29d68eecb3ef011ba3054d8b135cb42375a",
+      "Heading/H3": "5955afc79536a27e1a220d6465329f3c24a3f0fa",
+      "Text/xs/normal": "03345162a66b81779c91c736c3416c5c6d3f7232",
+      "Mono/xs/normal": "4e7b22d051ccd2762ee315e6c9201f53c64f8e92",
+      "Text/xs/medium": "74478960f3c0de2314712bd32b4ec977f10e9643",
+      "Mono/xs/medium": "b175d42f3f0f804bd702fed1db260741df8b92c2",
+      "Text/xs/semibold": "cd7ae0698067c23a7144cbc50c86773b7f0f08bb",
+      "Mono/xs/semibold": "ca1b00140fd1801a83ba009cbd063e382f8a939b",
+      "Text/sm/normal": "c2de42b2648113bf926331f518876a84acd3fece",
+      "Mono/sm/normal": "c06f034fcf83207da8bcf93497858402a84ae156",
+      "Text/sm/medium": "9b8fd5d00deea540dbc1dfc306fe4db9afaa8144",
+      "Mono/sm/medium": "e3236bd042b34232181cac5afab1aabae394b434",
+      "Text/sm/semibold": "5e179b2201c09054cd2be6429c4676ad24b18700",
+      "Mono/sm/semibold": "e0cecbe39297df3be416fc62d2ca5e2df9622bf4",
+      "Text/base/normal": "dddce4e06c998bb6c49799a976d177693c45fb85",
+      "Mono/base/normal": "ad9037bea9c36271bfa6e8bf4edc2818a6b2bc0b",
+      "Text/base/medium": "6b2ffe3721d0b83d538e569842e439fb49e394ac",
+      "Mono/base/medium": "e94528c865a47d71ba18fc860f6302b7050bf8c4",
+      "Text/base/semibold": "bc87ff98f288ec4a85de60366a82c0ae190252fc",
+      "Mono/base/semibold": "189f3cf07a084863bdd0ec60c5b113f147f11bfe",
+      "Text/lg/normal": "5092f186dc3c72addcb82a8bcab8a10339dd0258",
+      "Mono/lg/normal": "112786efb2df7a82d21b6182bc57b1f5c3b0bd26",
+      "Text/lg/medium": "d2a754eb8296a129d93549824b77e5cb9ee6a71f",
+      "Mono/lg/medium": "19dfbf41339f5bf3e363d95ce5f2f6fadcd59180",
+      "Text/lg/semibold": "cdf4c3a92228a61f9ceccb576a6b0bb800ebce7b",
+      "Mono/lg/semibold": "a83722e9dd655554e36f81ae2d665a7dc2fe1eaa",
+      "Display/2xl/light": "e319238c4f6eb224da0f15689430e98ff5c72b80",
+      "Display/xl/semibold": "fa85314a42159313b6e00f35b436a7f23d8a3cfa",
+      "Display/2xl/semibold": "0afb5a12ff0641f741310472903b97ab5f97efde",
+      "Display/3xl/semibold": "69180a95af99905ce097a92714d33991ca857bd2"
+    },
+    "effect": {
+      "Shadow/2xs": "6c24b04b1a3a3e40d51b894a05ec17b870df5065",
+      "Shadow/xs": "83da9f7012985280498984531f3523399d0760e0",
+      "Shadow/sm": "dcff164016642d05c6671a38cd225dbe9132dbf5",
+      "Shadow/md": "8456bb5f7995ee9f4b937e0fbd240cd36ae811c1",
+      "Shadow/lg": "acb8d885c13d6f322b3b67ba7b3e2261b663c347",
+      "Shadow/xl": "a17fc322e4c2f5e0fdba422e9b3a12e9347d9794",
+      "Shadow/2xl": "dbbd7f76aa453493b14dce86f83aa63c462767dd"
+    }
+  },
+  "components": {
+    "Button": {
+      "type": "set",
+      "key": "ba42f4bf2dc01445455483a9a150455a5651e733",
+      "id": "6:128",
+      "page": "Buttons",
+      "code": "<Button variant size>",
+      "variants": {
+        "Variant": [
+          "primary",
+          "secondary",
+          "destructive",
+          "success",
+          "inverse",
+          "ghost",
+          "link"
+        ],
+        "Size": [
+          "sm",
+          "md",
+          "lg"
+        ]
+      },
+      "props": [
+        "Label:text",
+        "Leading icon:boolean",
+        "Icon:swap",
+        "Trailing icon:boolean",
+        "Trailing:swap"
+      ]
+    },
+    "IconButton": {
+      "type": "set",
+      "key": "6c87e5cbb088499410b81428c89a85efd2aa618e",
+      "id": "6:165",
+      "page": "Buttons",
+      "code": "<Button size=\"icon\">",
+      "variants": {
+        "Variant": [
+          "primary",
+          "secondary",
+          "destructive",
+          "success",
+          "inverse",
+          "ghost"
+        ],
+        "Size": [
+          "icon",
+          "icon-xs"
+        ]
+      },
+      "props": [
+        "Icon:swap"
+      ]
+    },
+    "Badge": {
+      "type": "set",
+      "key": "241cf28e1e8ac0214e4a46706838afb3a0aa103b",
+      "id": "7:50",
+      "page": "Badges",
+      "code": "<Badge>",
+      "variants": {
+        "Variant": [
+          "default",
+          "secondary",
+          "success",
+          "warning",
+          "destructive",
+          "outline"
+        ],
+        "Size": [
+          "default",
+          "sm"
+        ]
+      },
+      "props": [
+        "Label:text",
+        "Show icon:boolean",
+        "Icon:swap"
+      ]
+    },
+    "StatusBadge": {
+      "type": "set",
+      "key": "1d694048bcadd2abc83e8353204985a657d99bee",
+      "id": "7:66",
+      "page": "Badges",
+      "code": "<StatusBadge tone>",
+      "variants": {
+        "Tone": [
+          "neutral",
+          "info",
+          "success",
+          "warning",
+          "error"
+        ]
+      },
+      "props": [
+        "Label:text"
+      ]
+    },
+    "ColorBadge": {
+      "type": "set",
+      "key": "bd81b005ef9c481a570d2003279c0fdee07555a0",
+      "id": "7:100",
+      "page": "Badges",
+      "code": "<ColorBadge color>",
+      "variants": {
+        "Color": [
+          "gray",
+          "red",
+          "orange",
+          "yellow",
+          "lime",
+          "green",
+          "teal",
+          "cyan",
+          "blue",
+          "purple",
+          "pink"
+        ]
+      },
+      "props": [
+        "Label:text"
+      ]
+    },
+    "ActionPill": {
+      "type": "set",
+      "key": "c8eb52682a62d61c07eed6f939d13448e043adba",
+      "id": "7:121",
+      "page": "Badges",
+      "code": "<ActionPill>",
+      "variants": {
+        "Variant": [
+          "default",
+          "selected",
+          "primary",
+          "warning",
+          "destructive"
+        ]
+      },
+      "props": [
+        "Label:text",
+        "Show icon:boolean",
+        "Icon:swap"
+      ]
+    },
+    "Input": {
+      "type": "set",
+      "key": "8bbf935622d711d381a92f97d2e749cd2b0f0586",
+      "id": "8:14",
+      "page": "Inputs",
+      "code": "<Input variant>",
+      "variants": {
+        "Variant": [
+          "default",
+          "quiet"
+        ],
+        "State": [
+          "Placeholder",
+          "Filled",
+          "Focus"
+        ]
+      },
+      "props": [
+        "Value:text",
+        "Placeholder:text"
+      ]
+    },
+    "Textarea": {
+      "type": "set",
+      "key": "286802ad1275ca1a3996ab452db414f2e9393ad3",
+      "id": "8:21",
+      "page": "Inputs",
+      "code": "<Textarea>",
+      "variants": {
+        "State": [
+          "Placeholder",
+          "Filled",
+          "Focus"
+        ]
+      },
+      "props": [
+        "Value:text",
+        "Placeholder:text"
+      ]
+    },
+    "SearchInput": {
+      "type": "set",
+      "key": "c1bd3c85e5eef274756028425ffe2892957f02ef",
+      "id": "8:38",
+      "page": "Inputs",
+      "code": "<SearchInput>",
+      "variants": {
+        "State": [
+          "Placeholder",
+          "Filled",
+          "Focus"
+        ]
+      },
+      "props": [
+        "Value:text",
+        "Placeholder:text"
+      ]
+    },
+    "Select": {
+      "type": "set",
+      "key": "75381af96e3671b5783c19ba862882eca164fde7",
+      "id": "8:51",
+      "page": "Inputs",
+      "code": "<Select> trigger",
+      "variants": {
+        "State": [
+          "Placeholder",
+          "Selected",
+          "Open"
+        ]
+      },
+      "props": [
+        "Value:text",
+        "Placeholder:text"
+      ]
+    },
+    "Field": {
+      "type": "set",
+      "key": "ba1300e6f1d9a09cebc93efdda68f9ae6343f3fc",
+      "id": "8:66",
+      "page": "Inputs",
+      "code": "<Field label description error required>",
+      "variants": {
+        "State": [
+          "Default",
+          "Error"
+        ]
+      },
+      "props": [
+        "Label:text",
+        "Required:boolean",
+        "Show help:boolean",
+        "Help:text",
+        "Error:text"
+      ]
+    },
+    "Checkbox": {
+      "type": "set",
+      "key": "05d954c0b2143cb00e5462a52c38bf243182f6a3",
+      "id": "8:84",
+      "page": "Selection controls",
+      "code": "<Checkbox>",
+      "variants": {
+        "State": [
+          "Unchecked",
+          "Checked",
+          "Indeterminate"
+        ]
+      },
+      "props": [
+        "Label:text",
+        "Show label:boolean"
+      ]
+    },
+    "Switch": {
+      "type": "set",
+      "key": "616d0af571fd5bb1fdf422f2bc71e9cfd2dcf332",
+      "id": "8:93",
+      "page": "Selection controls",
+      "code": "<Switch>",
+      "variants": {
+        "State": [
+          "Off",
+          "On"
+        ]
+      },
+      "props": [
+        "Label:text",
+        "Show label:boolean"
+      ]
+    },
+    "Radio": {
+      "type": "set",
+      "key": "ea93a60d3b6925064244941f28452b8ded3481cf",
+      "id": "8:101",
+      "page": "Selection controls",
+      "code": "<RadioGroupItem>",
+      "variants": {
+        "State": [
+          "Off",
+          "On"
+        ]
+      },
+      "props": [
+        "Label:text",
+        "Show label:boolean"
+      ]
+    },
+    "Card": {
+      "type": "component",
+      "key": "483e026dd4613522d1771c15c654853f115ed57d",
+      "id": "9:3",
+      "page": "Surfaces",
+      "code": "<Card> with CardHeader, CardContent, CardFooter",
+      "props": [
+        "Title:text",
+        "Description:text",
+        "Show description:boolean",
+        "Show header:boolean",
+        "Show footer:boolean"
+      ],
+      "note": "Detach to put real content in the content slot."
+    },
+    "StatTile": {
+      "type": "component",
+      "key": "e4c6c0d51ccac90d33910462066d640a7f514ca4",
+      "id": "9:26",
+      "page": "Surfaces",
+      "code": "<StatTile label value sub>",
+      "props": [
+        "Label:text",
+        "Value:text",
+        "Sub:text",
+        "Show sub:boolean"
+      ]
+    },
+    "Separator": {
+      "type": "component",
+      "key": "a525f60aad997cc159b4e6c3dbe24028c65632cd",
+      "id": "9:30",
+      "page": "Surfaces",
+      "code": "<Separator>",
+      "props": []
+    },
+    "Alert": {
+      "type": "set",
+      "key": "d00f74e18786757fbe5f700f542094751dc62c9e",
+      "id": "9:55",
+      "page": "Feedback",
+      "code": "<Alert variant>",
+      "variants": {
+        "Variant": [
+          "default",
+          "destructive",
+          "success",
+          "warning"
+        ]
+      },
+      "props": [
+        "Title:text",
+        "Show title:boolean",
+        "Description:text"
+      ]
+    },
+    "Tooltip": {
+      "type": "component",
+      "key": "120939a68197ffecaf08fa1f2988d711882cae9c",
+      "id": "9:56",
+      "page": "Feedback",
+      "code": "<Tooltip>",
+      "props": [
+        "Label:text"
+      ]
+    },
+    "EmptyState": {
+      "type": "component",
+      "key": "d968a793f74d7d74d325b829cb4a3730a18fec05",
+      "id": "9:58",
+      "page": "Feedback",
+      "code": "<EmptyState icon title description action>",
+      "props": [
+        "Title:text",
+        "Description:text",
+        "Show action:boolean",
+        "Icon:swap"
+      ]
+    },
+    "MenuItem": {
+      "type": "set",
+      "key": "4727d4fb78fe19b1a83180da0945d8b7a6b33f03",
+      "id": "10:22",
+      "page": "Overlays",
+      "code": "<DropdownMenuItem>",
+      "variants": {
+        "State": [
+          "Default",
+          "Highlighted",
+          "Destructive",
+          "Destructive highlighted"
+        ]
+      },
+      "props": [
+        "Label:text",
+        "Show icon:boolean",
+        "Icon:swap",
+        "Shortcut:text",
+        "Show shortcut:boolean"
+      ]
+    },
+    "MenuLabel": {
+      "type": "component",
+      "key": "4904b578a31707042a9c227ecd1f1b44cfb8562b",
+      "id": "10:25",
+      "page": "Overlays",
+      "code": "<DropdownMenuLabel>",
+      "props": [
+        "Label:text"
+      ]
+    },
+    "DropdownMenu": {
+      "type": "component",
+      "key": "d162972861be0b761fdb34c17b1a8d1a6af7ca0b",
+      "id": "10:27",
+      "page": "Overlays",
+      "code": "<DropdownMenuContent>",
+      "props": [],
+      "note": "A composed example; detach to change the items."
+    },
+    "Dialog": {
+      "type": "component",
+      "key": "02dd49537bf9fbc53091cbab35247063bc69d46f",
+      "id": "10:56",
+      "page": "Overlays",
+      "code": "<Dialog> content",
+      "props": [
+        "Title:text",
+        "Description:text",
+        "Show description:boolean",
+        "Show body:boolean",
+        "Show close:boolean"
+      ]
+    },
+    "DialogOverlay": {
+      "type": "component",
+      "key": "65a970ae2f2c93a13a1d343fba02e55e2b869e71",
+      "id": "10:81",
+      "page": "Overlays",
+      "code": "<DialogOverlay> bg-black/50",
+      "props": []
+    },
+    "TabItem": {
+      "type": "set",
+      "key": "00af4940169c6109509631f170ca02663528fd3e",
+      "id": "14:6",
+      "page": "Navigation",
+      "code": "<TabsTrigger>",
+      "variants": {
+        "State": [
+          "Active",
+          "Inactive"
+        ]
+      },
+      "props": [
+        "Label:text"
+      ]
+    },
+    "Tabs": {
+      "type": "component",
+      "key": "01018863b23e6c1ad7893dce26133d202c7e33ea",
+      "id": "14:7",
+      "page": "Navigation",
+      "code": "<TabsList>",
+      "props": [],
+      "note": "Four tabs; detach to change the count."
+    },
+    "SidebarItem": {
+      "type": "set",
+      "key": "832119a1395254748e2b9f2217893045fb7593b3",
+      "id": "14:55",
+      "page": "Navigation",
+      "code": "<SidebarMenuButton>",
+      "variants": {
+        "Level": [
+          "Top",
+          "Sub"
+        ],
+        "State": [
+          "Default",
+          "Open",
+          "Has active",
+          "Active",
+          "Group"
+        ]
+      },
+      "props": [
+        "Label:text",
+        "Icon:swap",
+        "Show count:boolean",
+        "Count:text"
+      ],
+      "note": "Six combinations exist: Top x (Default, Open, Has active), Sub x (Default, Active, Group). Green tone; recolour with menu/<tone> and alpha/menu-<tone>-12/14."
+    },
+    "Avatar": {
+      "type": "component",
+      "key": "e422acf664930f21a629e30b894cda3247e2127c",
+      "id": "14:56",
+      "page": "Navigation",
+      "code": "<Avatar name size=28>",
+      "props": [
+        "Initial:text"
+      ]
+    },
+    "Sidebar": {
+      "type": "component",
+      "key": "1b57552ddddd3e79a8bb330b1b484301bdf18db4",
+      "id": "14:58",
+      "page": "Navigation",
+      "code": "trf-app-shell AppShellLayout sidebar",
+      "props": [
+        "Org name:text",
+        "Subtitle:text"
+      ],
+      "note": "256 x 900, the real default menu from services, Sales open on Invoices."
+    },
+    "TableHead": {
+      "type": "set",
+      "key": "18476b4dcff63b84b106751869a8be975916481a",
+      "id": "16:10",
+      "page": "Table",
+      "code": "<TableHead>",
+      "variants": {
+        "Align": [
+          "Left",
+          "Right"
+        ]
+      },
+      "props": [
+        "Label:text",
+        "Divider:boolean"
+      ]
+    },
+    "TableCell": {
+      "type": "set",
+      "key": "02e7c82c21634e08f48c8a72c4ac30adf53caf30",
+      "id": "16:37",
+      "page": "Table",
+      "code": "<TableCell>",
+      "variants": {
+        "Type": [
+          "Text",
+          "Number",
+          "Muted",
+          "Status",
+          "Footer",
+          "Footer number"
+        ]
+      },
+      "props": [
+        "Value:text",
+        "Divider:boolean",
+        "Row border:boolean"
+      ]
+    },
+    "TableExample": {
+      "type": "component",
+      "key": "797650648001d90e34f616522f12ee7eec4e20ba",
+      "id": "16:38",
+      "page": "Table",
+      "code": "a sales invoice list",
+      "props": []
+    },
+    "ShellBar": {
+      "type": "component",
+      "key": "19e7688d922618119124b23fb4e9a359b1692189",
+      "id": "17:2",
+      "page": "Page layout",
+      "code": "trf-app-shell breadcrumb bar",
+      "props": [
+        "App:text",
+        "Section:text",
+        "Leaf:text",
+        "Show leaf:boolean"
+      ]
+    },
+    "PageHeader": {
+      "type": "component",
+      "key": "7e8896955633348cbab239ceea9ae55a1009ffe8",
+      "id": "17:10",
+      "page": "Page layout",
+      "code": "<PageHeader title description actions>",
+      "props": [
+        "Title:text",
+        "Description:text",
+        "Show description:boolean",
+        "Show actions:boolean"
+      ]
+    },
+    "RecordHeader": {
+      "type": "component",
+      "key": "1810ca0e75fa92f2098199af404c22a0325c8752",
+      "id": "17:33",
+      "page": "Page layout",
+      "code": "<RecordHeader title badges facts>",
+      "props": [
+        "Title:text",
+        "Show status:boolean",
+        "Fact 1 label:text",
+        "Fact 1 value:text",
+        "Fact 2 label:text",
+        "Fact 2 value:text",
+        "Fact 3 label:text",
+        "Fact 3 value:text",
+        "Fact 4 label:text",
+        "Fact 4 value:text"
+      ]
+    }
+  },
+  "templates": {
+    "$comment": "Frames on the Templates page, 1440x900, built only from library instances. Duplicate one as a starting point.",
+    "List page": "18:180",
+    "Record page": "19:1484",
+    "Dashboard": "19:1826",
+    "Dialog over page": "18:691",
+    "List page (dark)": "18:1132"
+  },
+  "icons": {
+    "$comment": "Lucide, 16px, one vector named 'stroke'. Import with importComponentByKeyAsync(key).",
+    "Archive": "b0162beee4f982079ab75d04e58636353a195dde",
+    "ArrowDown": "d04058bc83f9d095ed2ce460e3dacac305957e09",
+    "ArrowDownLeft": "3e623d16bb101ef5fcd3841ff30e6b5077e51cb1",
+    "ArrowLeft": "2d54b03f72d2ab76ed5b79536978d2a40111c4ee",
+    "ArrowLeftRight": "7d1123af021cb8e82dfb86fcd6d34e237453594d",
+    "ArrowRight": "0dcc5b6ccea2d031f3ceb50c925a27e842d7ae2c",
+    "ArrowRightLeft": "a334b068276a101120d8d39daf1c8e12e7d958c8",
+    "ArrowUp": "e1be5c27b210e6c383180c86f038cf31d2d5390c",
+    "ArrowUpRight": "08f0001aeada64e5bc1f476529aaa611f4d62ef0",
+    "BadgeDollarSign": "1ebfaf95bb67062972bf27c53dc24f678725b8b5",
+    "Ban": "a072b35aa6f2083aae5000e94b82a672b34b7324",
+    "Banknote": "ba204ebb9e0c3109f0e4d3faa9e2a275b5acff6b",
+    "Bell": "d5cd2144f3f568db7d87ce9371f7372afc5e737f",
+    "Bold": "5f308e7bd580fc50c1ba05bccb94087abbe5a891",
+    "BookOpen": "ec5d51bd97e25637ef8150bd344941dfaa8f764b",
+    "BookUser": "509534050eac992348b4c0aee8ba95d5b76bea39",
+    "Bot": "af3368a0f89523aaee2df9d3e6124ceae177d5aa",
+    "Boxes": "e3f9a845d9c0012aa656ca88e718356fc0851f87",
+    "Briefcase": "7b72762a4c19db041dab6db69aab3f4a39ddeb9d",
+    "Building2": "2c4d413784e1e53e48ba0cd9e33e79ca447483fa",
+    "Calendar": "465766b54483d85f27c17180e00e301b8352e26b",
+    "CalendarClock": "bedc457ec4b389dedd6d82d01eb602e1ab012108",
+    "Camera": "73426fb1e4a516deec12a19c4e49c7b3d220d427",
+    "ChartArea": "f7d578b01d44bcb0d8f1f70a32272e6d6eb2ba8c",
+    "ChartBarBig": "c91e49b635d08ac23b1ea94bbf3af2285bba111c",
+    "ChartColumn": "f7ac3db905e933e5bf25bd7a4e78b09b29a5beb7",
+    "ChartLine": "0c9a568e2634245a44939a2431fe0163ac31108a",
+    "ChartNoAxesColumn": "6d5424bc3165ddfc26565274ea655ee84c0554db",
+    "ChartPie": "3ed23a0ac7587911542c5f459c2b7d3c0ecfbbe3",
+    "Check": "0672e113271557650c7466c26eee30cc13d51381",
+    "ChevronDown": "32898d04b8f90f30312c79a873cc68da010e5c64",
+    "ChevronLeft": "92d7f4c7177c8448011fa68032369ed0e41c6d2e",
+    "ChevronRight": "d13f09a58b0e3502334373f0360f02cb0729302a",
+    "ChevronsUpDown": "ab182badebca8e242b630f3016c43e053f8f8dbe",
+    "ChevronUp": "a74a29bc29fefa658806e9b1b71f362129781d37",
+    "Circle": "e432d21a33a17bc64ba2fbe3e3eed07f40f63a03",
+    "CircleAlert": "a2266ece9403d46b9e044a9935c735828232b565",
+    "CircleCheck": "9548f41d021cd1bfc16afb8fe556cba217f8b6ff",
+    "CirclePile": "854ebc4fd8359b7bbe1a6c9ec3bd7094e194f7bb",
+    "CircleQuestionMark": "c56cb60a66061de947d405516ae24c4eb9273a2e",
+    "CircleX": "2c7ae1106d19059a55256fa73d25f660256adc72",
+    "ClipboardCheck": "a91334e6de2fb578e3194db68d81ebae0493dd39",
+    "Clock": "1619b11b11645051c5716a2f59d3c61df4416c37",
+    "Code": "90a9e8067fb1aabc6810d008e27447f0d53035aa",
+    "Coins": "25c7c230d385a5c27246a98fb98cb860508c919b",
+    "Columns3Cog": "dae8017f0c96019a160ac2a8a466bf80ac34c40a",
+    "Copy": "15451cca3a05cc715cbbbe4c14633024a2af6d60",
+    "CornerDownLeft": "ce80e1cfb18cc32fd3da8c67f308ad8b5b9fec09",
+    "CreditCard": "d194d92b5e5db0ff00874538cc0095f1d11f3738",
+    "Crosshair": "e89c81e1cf0a8a0bc56a6dd1a98b630f9514d855",
+    "Delete": "71e8708175219831a08515657f4b003da01350a4",
+    "Download": "2a74fb6f717affe5f8ac1c239a1caf315d893f4b",
+    "Ellipsis": "8e4509c57f78343fdaea8b685266145fca1bc7ea",
+    "ExternalLink": "000fa3ad345ab725843d7534cb5d73e76dfb237f",
+    "Eye": "1f535177c732c5eddebb596bd3ab6d96363684dc",
+    "FileDown": "e35895311106c07df8be55ac310e6a4545740459",
+    "FileExclamationPoint": "42dba0453304e730b5acd536f21168df906b6d48",
+    "FilePlus": "328b23f5c7a2de25ec8751f24684425199639141",
+    "FileText": "1dd71cb0e50e1563ffcdf97d7777d0dd2c3d257b",
+    "FlaskConical": "36aea6f5fd7d5e24054c3c369c22472abba8cb8d",
+    "FolderPlus": "a6aca9609712df78d2b78c0c3355c5aa56940d64",
+    "Footprints": "2aa21c8de5bf1fc7b3af3cc09f31919d8e45f6c8",
+    "Funnel": "9afedb560e08dfc892297a02def958d155aeb0f3",
+    "Gauge": "c276950fedf04f15e5383ee23b99b762c903467a",
+    "Gift": "46ca2722b9a2ef4320579bb2ec0eec2c753ba048",
+    "Globe": "b78fdc8b8ee36d3be4c8f072bc732cd29db28ab2",
+    "GripVertical": "8b0d445abca43bbbb23ef5e27d11ed0ba830d942",
+    "Hand": "74a19f5cc0328a40912667301cb8434c72e17740",
+    "Handshake": "15b8aaa3d41aac440e94edc44e74c4455f03da43",
+    "Headset": "1e91776d3873cb7f98e8f0d614a761f9620deea0",
+    "History": "d4a5cac03ae9fba46a059ccb6b0954fad0248e0b",
+    "House": "5c86f5d5d8462727f8cd3dd5e1cf466aa2f4e3fd",
+    "ImageOff": "657cdb5aa02127aefbe5e69b58bb13152d50c230",
+    "ImagePlus": "60c2cdda9ab63e705399760c748c88249dc9ede3",
+    "Inbox": "49c67c0673099c011f81eda7401251d0905fb15f",
+    "Info": "74b1019e87e36410c1c2598ead3cfa6d9eddd9ea",
+    "Italic": "7aedf2e74cb5470c206c9517ddfbdb7168db8718",
+    "KeyRound": "d169c0af8350bba118975c8b42ae68cfec751368",
+    "Landmark": "23cf11284665d77c918bcea35b3df83bdac029f9",
+    "Layers": "153be96f6b1f26fd7e9428b949435b1ee6c97a96",
+    "LayoutGrid": "5a9acf8a6b70c9f9b30359317477d39c811339c8",
+    "Lightbulb": "f5bf6e25755d5e6ede46330ddedbc570c582480d",
+    "Link2": "ae4559c0f06351006659eabfd21cb27f7dad05e7",
+    "Link2Off": "549fdc79e9638704b36e9ac1e19d06977a9d23db",
+    "List": "4f7b55e3d4e87f1a60faa76af7c8b61f1a6e3803",
+    "ListFilter": "160a5d1b28eecc33f77d443be6baca60463fb59d",
+    "ListOrdered": "fcb95e5965624859f7994d52e873fefbd5401773",
+    "LoaderCircle": "0495975230f4ec2ca9b851a71cf9c2190d0201d9",
+    "Lock": "7f613baa2789c9e495aa7b95ac9809e60c7bb4fa",
+    "LogOut": "8ef1d50f7e2c35e23d33812f0e734705dfa22605",
+    "Mail": "982a7a2458a1dd19a321184ba44eddaf7848c307",
+    "Maximize": "f5226fd13b5cd69b268db82fe9544a9d27babfed",
+    "Maximize2": "22e0ea365d41d777f3d771edfdf73e8ee556aa59",
+    "Menu": "36c952c5bd9da48530ac7845a76064aba15b7a11",
+    "MessageCircleQuestionMark": "cac3aca582d2c9953e5022fd1700763c0014a22e",
+    "MessageSquareText": "5b13b8796feb6e037cfdf77f3d6c7f45e43f83c8",
+    "MessageSquareWarning": "592087b7f6e55876242825a463fbd8c30120a4d0",
+    "Mic": "8749342df1f9815c84e2ddf6b679d1f9f8eb355b",
+    "Minimize": "567badf0d5a5c310a7e78440f7c5a139f793df85",
+    "Minimize2": "2600348106eb117157c261430939a8b3e2c65f0c",
+    "Minus": "64f192b778dba391c92cd55c7701cb847f2356e4",
+    "Monitor": "d88fa30fc30f5e6394d22f394890e19602df951e",
+    "Moon": "a63139dda1e5bc280f649377640605ef474d0ed7",
+    "MousePointerClick": "cb646d2e88e8c30e43cf481d14b9aa273a0eedee",
+    "MoveRight": "0d41ad857231f5ebe895c1c4ada5355fbbe43c4a",
+    "Network": "e48b2b9b08bb5bafe7ffb0a6a60e0fbfaf304c11",
+    "Package": "9bc4f2e372584e8d1d76eb925f5282c2c6520f3e",
+    "PackagePlus": "b8aa85d2d70282c4d29eda96568cff21da54a672",
+    "Palette": "7cb0d043fa407829a626ad6f5aa78b651656d94f",
+    "PanelLeftClose": "25eead6c8a4dd63d6ca8c91605afdb553d89fe6a",
+    "PanelLeftOpen": "88fdd13841993ad0a986e68fc59ef34419b5e2da",
+    "Paperclip": "bd29c611de2973141fa738128f0416d525e8f0df",
+    "Pencil": "0e5c0e7d8c3bc1aa124de963a5976790795a2151",
+    "PenLine": "8d261e60cb2b2e79ae3aa6f202b6617ae6855bf2",
+    "Percent": "7a58293a013d77fef3d216dae8bf1f0d90df0603",
+    "Phone": "d76e258de078736b2a613332f21d2031f77e2d04",
+    "Play": "336257b6c021dceca4de6685ca39b3db31347173",
+    "Plus": "8cb82f03efc93a04fcf55ca35ee213071c9ff38e",
+    "Printer": "d1bbe48f0a69b5bdd4314da718d863d9747fb42e",
+    "QrCode": "94d79fc1a8734c8eda5694f0f2a24d9cba3d077a",
+    "Quote": "7ead45dcc608fc8e8dbceadb0b0def58b65e91e7",
+    "Radar": "0faaa71d21ad7e373f615f87e666c18e3adbfd86",
+    "Receipt": "6559d21818c87350099320d1616fa9cbfb1b9d33",
+    "ReceiptText": "dfee7c8705dc4fd1b8332c6498c2c1b5101ced52",
+    "RefreshCw": "c6596a212bd3cb146c88d63dc89796296f974499",
+    "RotateCcw": "06d2aca1b6d90ad342e4f68f1b2704f8fa158d8c",
+    "ScrollText": "55b2f086c4265f85b2e0d9e844a680e7c42e185b",
+    "Search": "7e7a2c60dce0bce6ca932e929f7eb3629b2088ef",
+    "SearchX": "131cff2d480795605c8a544ea99809dd5d5f1f5b",
+    "Send": "d5ef6c20e4d14a8fad4ab794d7db9335aab90960",
+    "SendHorizontal": "c304d18adb59ef0759989bed8ac84474f054c201",
+    "Settings": "af967eaffd53211edfcf0b5126d2a7f1db545f8b",
+    "Settings2": "cc8a2c2f51365d10711ef176aa8d3ad26a0da8b9",
+    "ShieldAlert": "acc314ce242c898023dc0db48e5fba2b9d58f848",
+    "ShieldCheck": "d01a0daf0f32dfc55b01937daea57c4a71c50a2c",
+    "Shuffle": "7f12c9e5eb804d77bc9f8262790bd9adcca884c2",
+    "Signature": "1c9a83dbb383bcf6f9ecc9cae20d856f4d24a760",
+    "SlidersHorizontal": "9a603d22cd326703b71b500799bd46343c0e3bf6",
+    "Sparkles": "5300942ed25cc33ccb7cf0066faff035d7d9c518",
+    "Square": "368ca60709d7f9976d501882e6f25accde2e85bd",
+    "SquareCode": "2675d530d4c7cb8087f1a8575be68bf34614fd11",
+    "Star": "db95e237a43e420e1b39732be246333998d06dc4",
+    "StickyNote": "3a3ce18e06f9a3d92bc3c3fa167bdada97146638",
+    "Store": "7702a89cf0c3b6502ea41e6acb68d7815aaabebd",
+    "Sun": "4e8268b711ed87daaed3a62a91bb5ca6b7ddbc1e",
+    "Table2": "6034c9de4baba98e18ebb6df9864933332d76b69",
+    "Tags": "2527de95b4188bbc5b1677102cb06bded53a6528",
+    "TextAlignCenter": "1e39b1504c96abf6b62967efce3bf8a0599689a0",
+    "TextAlignEnd": "1496e5f1c8c9072e454ebeee8fb86548441227fd",
+    "TextAlignStart": "e67b9cb7c5c8dfd01f75fc0147adef11b2f4bd2c",
+    "Trash2": "0c02e369e118ddc54cdaf6219e69f4a6385a542a",
+    "TrendingDown": "cf7d4385bac202c9c61134b056391b4ddd2f7154",
+    "TrendingUp": "757c7886432b2313b7094bc617178db9eaa0d1b3",
+    "TriangleAlert": "2b6099b60987cd49034a6952b4c97ef6ec6b0666",
+    "Upload": "1edd9dabbfc5748eea19ba8c04879bb40828b992",
+    "User": "483eb7b825f725dab9a2e8ef2ee8bce2bd57cda2",
+    "UserPlus": "380f5ae03178b11c245c5a7712ff55fbefd87564",
+    "UserRound": "02798bdb077e84ce58ee03248915b3d16b9e064f",
+    "Users": "c9372dc6d1157d4f9ea4f281133f8c210af244ac",
+    "Volume2": "eedc6bfd36f8512f143f0126ebed341c89bf8eaa",
+    "VolumeX": "9f5baa00143237baed6838bb8eaf16566261a67f",
+    "Wallet": "e2f9c3653eb9baae5be0e453ba9b7c8f34057d26",
+    "Warehouse": "c0523a4610769e80485a8dee90c8e61975217843",
+    "X": "5f11a8e484aea0e8a1bc256f760dda0f32f1dec2",
+    "Zap": "63f429b1a469aba9406584078c35cbecd4afbe69"
+  }
+}
