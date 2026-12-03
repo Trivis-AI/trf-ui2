@@ -10,7 +10,8 @@ Code stays the source of truth. Figma is a mirror of it, synced from `src/styles
 and the component sources. When Figma and code disagree, code wins and Figma gets fixed.
 
 > Status 2026-12-03: the web library is built from ui2 7.36.0 and published from the team
-> folder. Mobile kits and store frames are not started (`PLAN-figma-library.md`).
+> folder, and so are the iOS and Android kits, built from trivisapp 2.3.0 (see "Mobile kits"
+> below). Store frames are not started (`PLAN-figma-library.md`).
 
 ## Where things are
 
@@ -18,9 +19,9 @@ and the component sources. When Figma and code disagree, code wins and Figma get
 |---|---|
 | Figma team folder | "Trivis design system" in the Parik team (Professional plan, so no Code Connect). Figma now calls projects folders. |
 | Web library | TRF UI2 (web), file key `olMB05d1OwUqYZ0osEaehg`, https://www.figma.com/design/olMB05d1OwUqYZ0osEaehg |
-| Mobile kits | TRF Mobile iOS, TRF Mobile Android (not built yet) |
+| Mobile kits | TRF Mobile iOS, file key `AlqbRaudHlVZKwXjnTh8l8`, https://www.figma.com/design/AlqbRaudHlVZKwXjnTh8l8 <br> TRF Mobile Android, file key `Aq2pIBGomvQxh4WHanMCc3`, https://www.figma.com/design/Aq2pIBGomvQxh4WHanMCc3 |
 | Store frames | TRF Store screenshots (not built yet) |
-| Manifest | `figma/library.json`: file keys, the ui2 version and tokens hash it was built from, the key, variants and properties of every component, and the key of every style and icon |
+| Manifest | `figma/library.json`: file keys, the ui2 version and tokens hash it was built from, the key, variants and properties of every component, and the key of every style and icon. The mobile kits are under `mobile.ios` and `mobile.android`, same shape. |
 | Token export | `figma/tokens.json`, made by `node scripts/figma-tokens.mjs` |
 | Icon export | `figma/icons.json`, made by `node scripts/figma-icons.mjs` |
 | Variable sync | `node scripts/figma-variables-js.mjs` prints the `use_figma` script that upserts the variables |
@@ -44,6 +45,50 @@ and the component sources. When Figma and code disagree, code wins and Figma get
 - **Templates** (page Templates, 1440x900): list page, record page, dashboard, dialog over a
   page, and the list page in dark mode. Built only from library instances; duplicate one to
   start a screen.
+
+## Mobile kits
+
+TRF Mobile iOS and TRF Mobile Android mirror the trivisapp app (Expo SDK 54), not ui2. Both
+have the pages Cover, Getting started, Foundations, Icons, Components, Templates, and the same
+component names, so a screen moves between them by swapping the library. Keys are in
+`library.json` under `mobile.ios` and `mobile.android`.
+
+- **Variables.** `Color` (Light, Dark): the palette of `src/constants/theme.ts` as `color/*`,
+  `overlay/*`, `chat/*`, `chart/1..5`, `avatar/<hue>/fill|border` for the 11 org hues, and on
+  iOS `apple-button/*`. `Size` (Value): `spacing/*`, `radius/*`, `icon/sm|md|lg`, `size/*`,
+  `avatar/row|header`. The iOS and Android code syntax is the React Native expression
+  (`Colors[scheme].text`, `Spacing.three`).
+- **Text styles.** The `ThemedText` types plus the app's fixed text: Title, Subtitle, Heading,
+  Body, Body semibold, Prose, Message, Button, Input, Error, Small, Small light, Small bold,
+  Link, Tag, Code.
+- **Icons.** iOS `sf/<symbol>` (35 SF Symbols), Android `feather/<name>` (30, from the app's
+  own Feather font). 24px, one vector named `glyph` with its fill bound to `color/text`.
+- **Components (25).** iOS/Status bar and iOS/Home indicator, or Android/Status bar and
+  Android/Gesture bar; IconButton, GlassButton, Chip, GlassRow, OptionRow, GlassInput,
+  SectionHeading, Composer, ChatBubble, DocRow, UploadProgress, TypingIndicator, CardSection,
+  PlanCard, OrgAvatar, OrgTag, OrgIdentity, ChatHeader, NavBar, RecentRow, MoreButton,
+  DetailRow, OrgRow. Each description names the trivisapp file and the values.
+- **Templates** (iOS 402x874, Android 412x917): Chat / Empty, Chat / Conversation, Recents,
+  Organizations, Settings, each again as `/ Dark`.
+
+Platform differences, as in the app:
+
+- iOS controls are liquid glass: a `color/background-element` fill at 60% plus the
+  `Glass/Regular` effect. Android takes the app's solid fallback, so IconButton and GlassButton
+  have `Style=Solid` there instead of `Glass`.
+- iOS text uses Inter as a stand-in for SF Pro, which the plugin runtime lists but cannot render
+  or measure. Android uses Roboto.
+- SF Symbols are traced from the system font for mockups and store screenshots only, under
+  Apple's SF Symbols licence. Never export them as app assets.
+- Apple's iOS 26 kit refuses plugin imports ("Not permitted to upsert from library"), so the iOS
+  status bar and home indicator are drawn in the kit. The Material 3 Design Kit imports fine;
+  Android/Status bar wraps its status bar with the glyphs rebound to `color/text`.
+- Stack headers: centred 17 semibold title on iOS, a bare back chevron and a left-aligned 20
+  medium title on Android (NavBar `Style=Stack`).
+- Texts come from `trivisapp/src/i18n/translations.ts` (EN and ET), not
+  `services/translations.json`. Same invented companies as the web.
+- A TEXT component property has one default for all variants: do not bind one where variants
+  need different copy (ChatBubble, Composer and GlassButton have none for that reason).
 
 ## Starting a piece of Figma work
 
@@ -160,6 +205,11 @@ the sRGB values. A file that uses the library must stay on the same profile.
 - New icons in the product: rerun `node scripts/figma-icons.mjs` and add the new ones as
   components on the Icons page (same recipe: 24px SVG rescaled to 16, flattened into one vector
   named `stroke`), then add their keys to `library.json`.
+- New icons in trivisapp: trace them with `scripts/figma-sf-symbols.swift` (iOS) and
+  `scripts/figma-feather.swift` (Android; usage at the top of each), add them on the kit's Icons
+  page as 24px components with one vector named `glyph` bound to `color/text`, and add their keys
+  under `mobile.<platform>.icons`. A changed token in `src/constants/theme.ts`: change the
+  variable in both kits by hand and republish them.
 
 ## Drift
 

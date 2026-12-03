@@ -27,8 +27,40 @@
         "Templates": "2:204"
       }
     },
-    "ios": null,
-    "android": null,
+    "ios": {
+      "name": "TRF Mobile iOS",
+      "fileKey": "AlqbRaudHlVZKwXjnTh8l8",
+      "url": "https://www.figma.com/design/AlqbRaudHlVZKwXjnTh8l8",
+      "published": true,
+      "folder": "Trivis design system (Parik team)",
+      "libraryKey": "lk-90ddd08a66a28853d910dd0efae40703490d52e40f06b00ae84753fcff3affbb7ef23b924c3b52c44a2255cb93b538af79ee3074111dd714c0f1b153a4bbb971",
+      "frame": "402x874",
+      "pages": {
+        "Cover": "0:1",
+        "Getting started": "3:2",
+        "Foundations": "3:3",
+        "Icons": "3:4",
+        "Components": "3:5",
+        "Templates": "3:6"
+      }
+    },
+    "android": {
+      "name": "TRF Mobile Android",
+      "fileKey": "Aq2pIBGomvQxh4WHanMCc3",
+      "url": "https://www.figma.com/design/Aq2pIBGomvQxh4WHanMCc3",
+      "published": true,
+      "folder": "Trivis design system (Parik team)",
+      "libraryKey": "lk-95dba29acad54eae57e5c75d59fdc0e9f2c315292ab2337127d001306cfed4a6c426446a39bd9442ed5ab7c5534ec20583cd90e092d5105611b25b37f876b68d",
+      "frame": "412x917",
+      "pages": {
+        "Cover": "0:1",
+        "Getting started": "2:2",
+        "Foundations": "2:3",
+        "Icons": "2:4",
+        "Components": "2:5",
+        "Templates": "2:6"
+      }
+    },
     "storeScreenshots": null
   },
   "builtFrom": {
@@ -881,5 +913,899 @@
     "Warehouse": "c0523a4610769e80485a8dee90c8e61975217843",
     "X": "5f11a8e484aea0e8a1bc256f760dda0f32f1dec2",
     "Zap": "63f429b1a469aba9406584078c35cbecd4afbe69"
+  },
+  "mobile": {
+    "$comment": "Keys of the TRF Mobile iOS and Android kits (trivisapp). Same import calls as the web library; how to use: docs/20-figma.md, section Mobile kits. Component descriptions in Figma name the trivisapp file and values.",
+    "builtFrom": {
+      "app": "trivisapp",
+      "version": "2.3.0",
+      "expoSdk": 54,
+      "builtOn": "2026-12-03",
+      "sources": [
+        "src/constants/theme.ts",
+        "src/components/themed-text.tsx",
+        "src/components/glass.tsx",
+        "src/components/chat/*",
+        "src/i18n/translations.ts"
+      ]
+    },
+    "ios": {
+      "variables": {
+        "collections": {
+          "Color": {
+            "key": "a27269af069471cf0ee8937bd15a4baeb9cc18e7",
+            "modes": [
+              "Light",
+              "Dark"
+            ],
+            "count": 44
+          },
+          "Size": {
+            "key": "23febb7b79269f5e9ea9ad68d19683a6b8421679",
+            "modes": [
+              "Value"
+            ],
+            "count": 20
+          }
+        }
+      },
+      "styles": {
+        "text": {
+          "Title": "986582189d17fe881e16e87c25bd55744f0847b6",
+          "Subtitle": "a2f7c59461fad71a65a5cd864c5bc0a2215adf2c",
+          "Heading": "0568c962de4deae7fe1d9ff9712f24abc34d47cc",
+          "Body": "34c0b9aaa976466ec3fbbc5179051d8aee14c0d5",
+          "Body semibold": "f78741bc256ac4e358754f7ae04b3489d8536f42",
+          "Prose": "d73646ffb29669e722ae321f2e3ebd605d51b425",
+          "Message": "28bc8f82a2fd443a8a2695452c5571c65f41912f",
+          "Button": "a1e5f941f794e465b590a7d008079db4f1a9643d",
+          "Input": "6ddb855dc6477f1f096f11e0ec08beb8dd701098",
+          "Error": "94c516d4a50d3c8eace57e5666b43e6bad8c5ba2",
+          "Small": "86673275edb39af21df79e102400a36b5df26c3f",
+          "Small light": "e235c6242a0badbc78b0d558eee846be80d80003",
+          "Small bold": "f65d5e93b8685cbfb4a6a3d8e9411e0d46d1b8c1",
+          "Link": "5e2378a2c2b96ee890bf7d9ed0ec8c07fbfdada4",
+          "Tag": "730edeaf1f0f417c368214a76fe46b5de2cb89eb",
+          "Code": "f87070e73d83108ce70d6d332e7c48330fc72433"
+        },
+        "effect": {
+          "Glass/Regular": "1297d0ad46dd514a90a9ff1fa10e047e49dbbd76"
+        }
+      },
+      "components": {
+        "iOS/Status bar": {
+          "type": "component",
+          "key": "3bce4fd14869090511cff67680604f3a09a82b84",
+          "id": "8:4",
+          "code": "system chrome, 402x62",
+          "props": [
+            "Dynamic Island:boolean",
+            "Time:text"
+          ]
+        },
+        "iOS/Home indicator": {
+          "type": "component",
+          "key": "25bbb14bfa1411e56982ab48b68fdaeb5c2bd374",
+          "id": "8:17",
+          "code": "system chrome, 402x34"
+        },
+        "IconButton": {
+          "type": "set",
+          "key": "cdb4b1f28bde1643a25ea4cdfeaf4e5a85c9a2c2",
+          "id": "8:33",
+          "code": "glass.tsx <IconButton sf feather tint dimmed>",
+          "variants": {
+            "Style": [
+              "Glass",
+              "Brand"
+            ],
+            "State": [
+              "Default",
+              "Dimmed"
+            ]
+          },
+          "props": [
+            "Icon:swap"
+          ]
+        },
+        "GlassButton": {
+          "type": "set",
+          "key": "ad33aae81d92f074c0367105daed9efbef7c1133",
+          "id": "8:40",
+          "code": "glass.tsx <GlassButton label tint>",
+          "variants": {
+            "Style": [
+              "Glass",
+              "Brand",
+              "Danger"
+            ]
+          }
+        },
+        "Chip": {
+          "type": "set",
+          "key": "cb5b2c38fe80be6809c8569b5c6027474a283f2e",
+          "id": "8:45",
+          "code": "glass.tsx <Chip label active>",
+          "variants": {
+            "Active": [
+              "false",
+              "true"
+            ]
+          },
+          "props": [
+            "Label:text"
+          ]
+        },
+        "GlassRow": {
+          "type": "set",
+          "key": "265e1511d52db48b493b5c5c2c214c168bc1ef1b",
+          "id": "8:58",
+          "code": "glass.tsx <GlassRow tint selected>",
+          "variants": {
+            "Style": [
+              "Default",
+              "Brand",
+              "Selected"
+            ]
+          },
+          "props": [
+            "Icon:swap",
+            "Label:text"
+          ]
+        },
+        "OptionRow": {
+          "type": "set",
+          "key": "6600312e4d7bae2b98aa1f05a093cb71474d5ede",
+          "id": "8:75",
+          "code": "glass.tsx <OptionRow>",
+          "variants": {
+            "Trailing": [
+              "Chevron",
+              "Check"
+            ]
+          },
+          "props": [
+            "Icon:swap",
+            "Label:text",
+            "Detail:text",
+            "Show detail:boolean"
+          ]
+        },
+        "GlassInput": {
+          "type": "component",
+          "key": "0bcad5915dce6fb2e2013e754bdaf4cce29ead92",
+          "id": "8:76",
+          "code": "glass.tsx <GlassInput>",
+          "props": [
+            "Icon:swap",
+            "Value:text",
+            "Leading icon:boolean"
+          ]
+        },
+        "SectionHeading": {
+          "type": "component",
+          "key": "c014285833d56e2cb6b60664759045fa0fbfee59",
+          "id": "8:80",
+          "code": "settings.tsx section heading",
+          "props": [
+            "Label:text"
+          ]
+        },
+        "Composer": {
+          "type": "set",
+          "key": "a3f52bdc68324922d4a45bd05370cd2ddec80d63",
+          "id": "9:40",
+          "code": "chat/Composer.tsx",
+          "variants": {
+            "State": [
+              "Empty",
+              "Typing"
+            ]
+          }
+        },
+        "ChatBubble": {
+          "type": "set",
+          "key": "1a93e78905c5c494f44ef3618b83da054b1d5181",
+          "id": "9:49",
+          "code": "chat/ChatBubble.tsx <ChatBubble role tone>",
+          "variants": {
+            "Role": [
+              "User",
+              "AI"
+            ],
+            "Tone": [
+              "Default",
+              "Error",
+              "Success"
+            ]
+          }
+        },
+        "DocRow": {
+          "type": "component",
+          "key": "edadf29eef2fbf39676ef1b71a2031c61ed05118",
+          "id": "9:50",
+          "code": "chat/DocRow.tsx",
+          "props": [
+            "Icon:swap",
+            "Label:text"
+          ]
+        },
+        "UploadProgress": {
+          "type": "component",
+          "key": "af0a832e13adaa5f7ea5c1675070cf93e2973ba3",
+          "id": "9:54",
+          "code": "chat/UploadProgress.tsx",
+          "props": [
+            "Label:text",
+            "Percent:text"
+          ]
+        },
+        "TypingIndicator": {
+          "type": "component",
+          "key": "b983ae8c52102f9a37738b7798abe488ebb7f842",
+          "id": "9:62",
+          "code": "chat/TypingIndicator.tsx"
+        },
+        "CardSection": {
+          "type": "component",
+          "key": "8cb6b8c0f1b9a50d2433e4146e1d120cc8983132",
+          "id": "9:66",
+          "code": "chat/CardSurface.tsx <CardSection>",
+          "props": [
+            "Title:text",
+            "Body:text"
+          ]
+        },
+        "PlanCard": {
+          "type": "set",
+          "key": "be79cedf45db99cfa26cea8d2a5b0b0d151b6754",
+          "id": "9:92",
+          "code": "chat/PlanCardView.tsx",
+          "variants": {
+            "State": [
+              "Proposed",
+              "Approved"
+            ]
+          },
+          "props": [
+            "Title:text",
+            "Description:text"
+          ]
+        },
+        "OrgAvatar": {
+          "type": "set",
+          "key": "6cfd7daa4a323f94453eb0edc31bcb3d4b0691c7",
+          "id": "10:77",
+          "code": "OrgAvatar.tsx <OrgAvatar size>",
+          "variants": {
+            "Color": [
+              "red",
+              "orange",
+              "amber",
+              "lime",
+              "green",
+              "teal",
+              "cyan",
+              "blue",
+              "indigo",
+              "purple",
+              "pink"
+            ],
+            "Size": [
+              "40",
+              "28"
+            ]
+          },
+          "props": [
+            "Initial:text"
+          ]
+        },
+        "OrgTag": {
+          "type": "set",
+          "key": "25de133860cb668e9ffac675367924db841ee705",
+          "id": "10:100",
+          "code": "OrgTag.tsx",
+          "variants": {
+            "Color": [
+              "red",
+              "orange",
+              "amber",
+              "lime",
+              "green",
+              "teal",
+              "cyan",
+              "blue",
+              "indigo",
+              "purple",
+              "pink"
+            ]
+          },
+          "props": [
+            "Tag:text"
+          ]
+        },
+        "OrgIdentity": {
+          "type": "component",
+          "key": "3f753b7699a87f0520697c4ecf1d437e696f84c9",
+          "id": "10:101",
+          "code": "OrgIdentity.tsx",
+          "props": [
+            "Name:text",
+            "Tag:boolean"
+          ],
+          "exposed": [
+            "avatar",
+            "tag"
+          ]
+        },
+        "ChatHeader": {
+          "type": "component",
+          "key": "2c5df51d17b8d4080a93198cc46f0b4068a14da6",
+          "id": "10:107",
+          "code": "app/(app)/_layout.tsx ChatHeader",
+          "exposed": [
+            "identity"
+          ]
+        },
+        "NavBar": {
+          "type": "set",
+          "key": "3efe506fc2c280d3ff70927b6d571e4037ba679d",
+          "id": "10:143",
+          "code": "menu.tsx top row (Menu), native stack header (Stack)",
+          "variants": {
+            "Style": [
+              "Menu",
+              "Stack"
+            ]
+          },
+          "props": [
+            "Action:boolean"
+          ]
+        },
+        "RecentRow": {
+          "type": "set",
+          "key": "ccaef0eedfdfe016f2b75abeaa92fbb6fd17f557",
+          "id": "10:154",
+          "code": "app/(app)/menu.tsx recents row",
+          "variants": {
+            "Selected": [
+              "false",
+              "true"
+            ]
+          },
+          "props": [
+            "Title:text",
+            "Detail:text",
+            "Date:text",
+            "Show detail:boolean"
+          ]
+        },
+        "MoreButton": {
+          "type": "component",
+          "key": "43358648ee145a675961e6ae05da218b4591a680",
+          "id": "10:155",
+          "code": "app/(app)/menu.tsx More",
+          "props": [
+            "Label:text"
+          ]
+        },
+        "DetailRow": {
+          "type": "component",
+          "key": "f67b4e8067d4162797fada75c88796111024f07f",
+          "id": "10:157",
+          "code": "app/(app)/settings.tsx detail row",
+          "props": [
+            "Label:text",
+            "Value:text",
+            "Copy:boolean"
+          ]
+        },
+        "OrgRow": {
+          "type": "set",
+          "key": "f227628e9da5b5b1a54ee60c67b71e0e0a640f88",
+          "id": "10:204",
+          "code": "app/(app)/organizations.tsx row",
+          "variants": {
+            "Selected": [
+              "false",
+              "true"
+            ]
+          },
+          "props": [
+            "Name:text",
+            "Role:text",
+            "Tag:boolean"
+          ],
+          "exposed": [
+            "avatar",
+            "tag"
+          ]
+        }
+      },
+      "templates": {
+        "$comment": "Frames on the Templates page, built only from kit instances; '/ Dark' has the Color collection's Dark mode set on the frame.",
+        "Chat / Empty": "11:2",
+        "Chat / Conversation": "11:84",
+        "Recents": "11:151",
+        "Organizations": "11:220",
+        "Settings": "11:324",
+        "Chat / Empty / Dark": "11:415",
+        "Chat / Conversation / Dark": "11:427",
+        "Recents / Dark": "11:439",
+        "Organizations / Dark": "11:454",
+        "Settings / Dark": "11:462"
+      },
+      "icons": {
+        "$comment": "SF Symbols traced from the system font, 24px, one vector named 'glyph' bound to color/text. Mockups only, under Apple's SF Symbols licence. Import with importComponentByKeyAsync(key).",
+        "sf/arrow.down.circle": "b9026a7ac0f247b272514034873a14587ca9922f",
+        "sf/arrow.down.doc": "85b99587f571724493ce6e428f4142f6f506e4e5",
+        "sf/arrow.right.square": "0f7c82c90d05897c9a21fe0a9c53602b38f138b9",
+        "sf/arrow.up": "19d8429bdd4978deed1b728f9ddff884e561feb6",
+        "sf/arrow.up.arrow.down": "64941b6eb17bc677da2b5900d7d73b304f66fed6",
+        "sf/briefcase": "51c38155f360e9ee5fd84907c92fd723157f4ed5",
+        "sf/bubble.left": "3e975b5add56865e293fe82ad5ec379d4566fdd8",
+        "sf/camera": "fe50ba788e5f0555746807b741d8889f9f9e39d0",
+        "sf/cellularbars": "826d3b0b9fa741d0397594164feb1d0017232de1",
+        "sf/checkmark": "1419132561fd485a4348ea65c213990ed5945529",
+        "sf/checkmark.circle": "341c661ae2954032a9da1dff68927edd0dc5d4dd",
+        "sf/chevron.down": "bbe6e7a3ac95a4ef30b4ad1113168d9371970371",
+        "sf/chevron.left": "4c8e5af45b7b9105e84739c1a60b7fb5c8ab369f",
+        "sf/chevron.right": "12ec313acdec6dc661266c704b90693f9da7ab63",
+        "sf/clock": "74dcce11aac012fafba36677ce543a55e382b0e1",
+        "sf/clock.arrow.circlepath": "f5e08872cb0465adce7cf244d760930d7c535d71",
+        "sf/creditcard": "f37124ecb11493818a6ea8e01c6739498a8cedf5",
+        "sf/doc": "08ffd4e209621e5313edc1fe0a447deb53b4e52d",
+        "sf/doc.badge.plus": "681572019c5855463d5fef3910ee9a6b44f40e3b",
+        "sf/doc.on.doc": "09374808f1f104c8f3f120fdc3150739820bc2f4",
+        "sf/doc.text": "41540a63001bd453e20d366933e4d877a6d6c5b6",
+        "sf/ellipsis": "b306324bca2330adf18464874dbc316c00bdb0ca",
+        "sf/gearshape": "d479d30f16c75c59f0a868653aeeaa7e6e943428",
+        "sf/magnifyingglass": "5f5301244b1457a0128376cfc77be80250f5ebee",
+        "sf/pencil": "66fe9a23dc8be20a8dcd2b638ecfebbcae98cc1e",
+        "sf/person.badge.plus": "1e8c5c4b34ec6398e76dc17115dd6b59849f357d",
+        "sf/person.circle": "0e895dac2f6d7002fb441898f569e927e0be1815",
+        "sf/photo": "2ca1f05a6788a504a90a108e2f0b700acca155d0",
+        "sf/photo.on.rectangle": "619e469e1c2d2c8b37420c3380419c312fd83384",
+        "sf/plus": "5ff456ec25f4618ade2c561119bad08fbc45cdbb",
+        "sf/shippingbox": "3d172c2a544115b4c1e9ca7d1fb36d18fe84025b",
+        "sf/square.and.arrow.up": "9f58fd0748c2badaacbcda5316f93ca9e655426c",
+        "sf/square.and.pencil": "a3aa36879a5ccf02481c5435c872cae6a4af3187",
+        "sf/wifi": "1ddf30c732aabbc605445cd00ec2a21d5dc866d0",
+        "sf/xmark": "0c1e57ec775f842c9f9ac3a8f716b4d6ac159a8a"
+      }
+    },
+    "android": {
+      "variables": {
+        "collections": {
+          "Color": {
+            "key": "6e8898f2c83ff79201dadc229a48398ed0528851",
+            "modes": [
+              "Light",
+              "Dark"
+            ],
+            "count": 42
+          },
+          "Size": {
+            "key": "8e6ac9b78d113f26f234e12407fb9ec738ce488f",
+            "modes": [
+              "Value"
+            ],
+            "count": 20
+          }
+        }
+      },
+      "styles": {
+        "text": {
+          "Title": "ea73a69610b750b3ccaefe824cdb3e0a70c43631",
+          "Subtitle": "12c0be2c36278afeb213618e311c232d66c5856f",
+          "Heading": "2498014cc040ea8ebe0e301fd50ad73a0047cdb6",
+          "Body": "c4caef72319da61dd69a5119ccee71dbe6fd9164",
+          "Body semibold": "10c7bdbb970032ca856b3cc01dcdd7471b3c1312",
+          "Prose": "567f6028bd6112ca690fe38ca50dd54fa67683f5",
+          "Message": "0b9257348923d5a27f5ef7432d74da348a1030a8",
+          "Button": "f77cc2d291fa946d900812dddfe40a4f7fbce298",
+          "Input": "f2efde2c1ccd420ab100fbae51d00ba4a894fdac",
+          "Error": "16530494415647d369f1d4e32045a6aa6bd66cc1",
+          "Small": "e74549f0020aa333e9cdb243da682453f38b76cf",
+          "Small light": "32946a52f8fde219f27fddc69bfd36bf06db77f1",
+          "Small bold": "14214cbce6f441e82c45a4c5237b96c096627858",
+          "Link": "e99a562f6cb42448e8d91aa4452b76268a406e2e",
+          "Tag": "470fbd27124884dcd31733343bb959e7ce9dd78b",
+          "Code": "3bd9d01332ed2a9bc071d6345a278bc2eb21a104"
+        }
+      },
+      "components": {
+        "Android/Status bar": {
+          "type": "component",
+          "key": "1d4c0f2ff5eb76a2db5a44b58af8f92c9f3afa35",
+          "id": "5:18",
+          "code": "system chrome, 412x52, wraps the M3 kit status bar"
+        },
+        "Android/Gesture bar": {
+          "type": "component",
+          "key": "e5a6328a25dea34d3b7f815960af5f395a3af3a6",
+          "id": "5:34",
+          "code": "system chrome, 412x24"
+        },
+        "IconButton": {
+          "type": "set",
+          "key": "ae2341f4366d36bf969957e127af6323602a7916",
+          "id": "5:50",
+          "code": "glass.tsx <IconButton sf feather tint dimmed>",
+          "variants": {
+            "Style": [
+              "Solid",
+              "Brand"
+            ],
+            "State": [
+              "Default",
+              "Dimmed"
+            ]
+          },
+          "props": [
+            "Icon:swap"
+          ]
+        },
+        "GlassButton": {
+          "type": "set",
+          "key": "ed40f89abeef6ac1871829cd7a1184648ffcd801",
+          "id": "5:57",
+          "code": "glass.tsx <GlassButton label tint>",
+          "variants": {
+            "Style": [
+              "Solid",
+              "Brand",
+              "Danger"
+            ]
+          }
+        },
+        "Chip": {
+          "type": "set",
+          "key": "0bc4a4e2b5a98d0e9ab2bc3de0d09def8cf6b215",
+          "id": "5:62",
+          "code": "glass.tsx <Chip label active>",
+          "variants": {
+            "Active": [
+              "false",
+              "true"
+            ]
+          },
+          "props": [
+            "Label:text"
+          ]
+        },
+        "GlassRow": {
+          "type": "set",
+          "key": "29abcf2386e0eab2bb38e061ff6388a030de3e8a",
+          "id": "5:75",
+          "code": "glass.tsx <GlassRow tint selected>",
+          "variants": {
+            "Style": [
+              "Default",
+              "Brand",
+              "Selected"
+            ]
+          },
+          "props": [
+            "Icon:swap",
+            "Label:text"
+          ]
+        },
+        "OptionRow": {
+          "type": "set",
+          "key": "2856b5e79b3d74d205fe49cee0b0fe18724464f8",
+          "id": "5:92",
+          "code": "glass.tsx <OptionRow>",
+          "variants": {
+            "Trailing": [
+              "Chevron",
+              "Check"
+            ]
+          },
+          "props": [
+            "Icon:swap",
+            "Label:text",
+            "Detail:text",
+            "Show detail:boolean"
+          ]
+        },
+        "GlassInput": {
+          "type": "component",
+          "key": "22a49f0b1313ac52356698f581f87e35cce50be6",
+          "id": "5:93",
+          "code": "glass.tsx <GlassInput>",
+          "props": [
+            "Icon:swap",
+            "Value:text",
+            "Leading icon:boolean"
+          ]
+        },
+        "SectionHeading": {
+          "type": "component",
+          "key": "be28b5515f8f9fb6c52abd4f09f57d03667269b5",
+          "id": "5:97",
+          "code": "settings.tsx section heading",
+          "props": [
+            "Label:text"
+          ]
+        },
+        "Composer": {
+          "type": "set",
+          "key": "7394a8292cd746a0b47e35e3065608daa62f4770",
+          "id": "5:125",
+          "code": "chat/Composer.tsx",
+          "variants": {
+            "State": [
+              "Empty",
+              "Typing"
+            ]
+          }
+        },
+        "ChatBubble": {
+          "type": "set",
+          "key": "8cb04c8cc24d3c775213fd0dbe6a1d6b8d8e4406",
+          "id": "5:134",
+          "code": "chat/ChatBubble.tsx <ChatBubble role tone>",
+          "variants": {
+            "Role": [
+              "User",
+              "AI"
+            ],
+            "Tone": [
+              "Default",
+              "Error",
+              "Success"
+            ]
+          }
+        },
+        "DocRow": {
+          "type": "component",
+          "key": "b8cd93e7fa2d9c19b2eb3c4c813beb61d0153847",
+          "id": "5:135",
+          "code": "chat/DocRow.tsx",
+          "props": [
+            "Icon:swap",
+            "Label:text"
+          ]
+        },
+        "UploadProgress": {
+          "type": "component",
+          "key": "2dd40c9bf46ee40927874049c012165bab650dce",
+          "id": "5:139",
+          "code": "chat/UploadProgress.tsx",
+          "props": [
+            "Label:text",
+            "Percent:text"
+          ]
+        },
+        "TypingIndicator": {
+          "type": "component",
+          "key": "00e4c6674bd6376a1c69b18c807592ab3d9b42d4",
+          "id": "5:147",
+          "code": "chat/TypingIndicator.tsx"
+        },
+        "CardSection": {
+          "type": "component",
+          "key": "d80b62d45ac7a1b6732132eaa8d6e0f5d73d69d8",
+          "id": "5:151",
+          "code": "chat/CardSurface.tsx <CardSection>",
+          "props": [
+            "Title:text",
+            "Body:text"
+          ]
+        },
+        "PlanCard": {
+          "type": "set",
+          "key": "d6367dbca718e665a5a780fac44710498d79a7f7",
+          "id": "5:177",
+          "code": "chat/PlanCardView.tsx",
+          "variants": {
+            "State": [
+              "Proposed",
+              "Approved"
+            ]
+          },
+          "props": [
+            "Title:text",
+            "Description:text"
+          ]
+        },
+        "OrgAvatar": {
+          "type": "set",
+          "key": "44a3fcc5570f0890ac0c0aa002cf44347ae4edb6",
+          "id": "6:89",
+          "code": "OrgAvatar.tsx <OrgAvatar size>",
+          "variants": {
+            "Color": [
+              "red",
+              "orange",
+              "amber",
+              "lime",
+              "green",
+              "teal",
+              "cyan",
+              "blue",
+              "indigo",
+              "purple",
+              "pink"
+            ],
+            "Size": [
+              "40",
+              "28"
+            ]
+          },
+          "props": [
+            "Initial:text"
+          ]
+        },
+        "OrgTag": {
+          "type": "set",
+          "key": "a730fe7eaf7ab0d2ceee4a1a89ca5627f81abf72",
+          "id": "6:112",
+          "code": "OrgTag.tsx",
+          "variants": {
+            "Color": [
+              "red",
+              "orange",
+              "amber",
+              "lime",
+              "green",
+              "teal",
+              "cyan",
+              "blue",
+              "indigo",
+              "purple",
+              "pink"
+            ]
+          },
+          "props": [
+            "Tag:text"
+          ]
+        },
+        "OrgIdentity": {
+          "type": "component",
+          "key": "9433d194f46c60a1f660d2b1beb301f9b079c6b8",
+          "id": "6:113",
+          "code": "OrgIdentity.tsx",
+          "props": [
+            "Name:text",
+            "Tag:boolean"
+          ],
+          "exposed": [
+            "avatar",
+            "tag"
+          ]
+        },
+        "ChatHeader": {
+          "type": "component",
+          "key": "aed75f1f2b0dce97cba7c01cfb3d6732bebfc03e",
+          "id": "6:119",
+          "code": "app/(app)/_layout.tsx ChatHeader",
+          "exposed": [
+            "identity"
+          ]
+        },
+        "NavBar": {
+          "type": "set",
+          "key": "b9ef84516733d71976c075841abc67b5ef6e1fcd",
+          "id": "6:154",
+          "code": "menu.tsx top row (Menu), native stack header (Stack)",
+          "variants": {
+            "Style": [
+              "Menu",
+              "Stack"
+            ]
+          },
+          "props": [
+            "Action:boolean"
+          ]
+        },
+        "RecentRow": {
+          "type": "set",
+          "key": "4dd0a6ec7ebda75b28e022990400ec78fd5b43a7",
+          "id": "6:165",
+          "code": "app/(app)/menu.tsx recents row",
+          "variants": {
+            "Selected": [
+              "false",
+              "true"
+            ]
+          },
+          "props": [
+            "Title:text",
+            "Detail:text",
+            "Date:text",
+            "Show detail:boolean"
+          ]
+        },
+        "MoreButton": {
+          "type": "component",
+          "key": "fe0aa71368a8b357ad89be4a4665bcc710b0611c",
+          "id": "6:166",
+          "code": "app/(app)/menu.tsx More",
+          "props": [
+            "Label:text"
+          ]
+        },
+        "DetailRow": {
+          "type": "component",
+          "key": "96cdf0fd69256c9ab0f89bfb0bf8ef8f8c8f2233",
+          "id": "6:168",
+          "code": "app/(app)/settings.tsx detail row",
+          "props": [
+            "Label:text",
+            "Value:text",
+            "Copy:boolean"
+          ]
+        },
+        "OrgRow": {
+          "type": "set",
+          "key": "c53d4e4423606e9bf5776f729b2aa048d676b953",
+          "id": "6:215",
+          "code": "app/(app)/organizations.tsx row",
+          "variants": {
+            "Selected": [
+              "false",
+              "true"
+            ]
+          },
+          "props": [
+            "Name:text",
+            "Role:text",
+            "Tag:boolean"
+          ],
+          "exposed": [
+            "avatar",
+            "tag"
+          ]
+        }
+      },
+      "templates": {
+        "$comment": "Frames on the Templates page, built only from kit instances; '/ Dark' has the Color collection's Dark mode set on the frame.",
+        "Chat / Empty": "7:2",
+        "Chat / Conversation": "7:99",
+        "Recents": "7:169",
+        "Organizations": "7:241",
+        "Settings": "7:347",
+        "Chat / Empty / Dark": "7:441",
+        "Chat / Conversation / Dark": "7:453",
+        "Recents / Dark": "7:465",
+        "Organizations / Dark": "7:480",
+        "Settings / Dark": "7:488"
+      },
+      "icons": {
+        "$comment": "Feather from the app's @expo/vector-icons font, 24px, one vector named 'glyph' bound to color/text. Import with importComponentByKeyAsync(key).",
+        "feather/arrow-up": "70eca0cf52dd942c709be51754eb732b4769b6b4",
+        "feather/briefcase": "a11c271bfebbc8d5e6e622c8c7b2579827d5aeb6",
+        "feather/camera": "80532cb3c4e84da5b92c509e7abb54d79420c5a6",
+        "feather/check": "024cca397ba8739ee70a9d3953822748de1a9c53",
+        "feather/check-circle": "2b9ea2098d21ee1fcdb7cca5097e1b0e0f7f0c23",
+        "feather/chevron-down": "6dc88c59d76c293acb3af9af9e8931cca470be13",
+        "feather/chevron-left": "6778777f1d8a622cc0af06625ae3f0fc3836d2a4",
+        "feather/chevron-right": "4e5883a5ae9b2e7f83d9e33524528544c26bed23",
+        "feather/clock": "18a33b98473af258d30a4f5c2872da37f87453d2",
+        "feather/copy": "c295f8c83b147d3d403cf9f345da9eec2228b3a7",
+        "feather/credit-card": "11d93405e61699e9cef3c9fc26720cde6adfee89",
+        "feather/download": "b6f146fe68e2e776ff41f050a8fc6c1ed60dbc2e",
+        "feather/edit": "3d8f4dcc42de3652ade7b0d1210897238c1a2941",
+        "feather/edit-3": "c074c8a662de5e606b8d052b443d2355b25cf7d0",
+        "feather/file": "0ed576fe2d11b56f8dca85030c60cd23408cee7f",
+        "feather/file-plus": "fbbfbe1341255dc4b5fee0a54195dd60e7c775c0",
+        "feather/file-text": "beaa388e1e4bc8ea2e068cd7e6a3f7ff478db769",
+        "feather/image": "dfa7ce369b3c93ecc1ad997dd7b8be4ae6410b95",
+        "feather/log-in": "cb214b9e6325d47703c52616a8639e21fe768fb6",
+        "feather/message-circle": "2c130a2cc14267748a01cc6a8042ba5473eb6cc8",
+        "feather/more-vertical": "f8b42cff542aa0a4ecc9fb2ed38e4a66bf1c55e4",
+        "feather/package": "85237e74a3a9976a9babd2712198073638d664d8",
+        "feather/plus": "5fa3e3c95f4e74650026a602971cb12b9e3658cd",
+        "feather/search": "f3998759c004f697d55aee496fbb1243ef0d1925",
+        "feather/settings": "1d22f702345238977226c7c8109df56e38ea3f79",
+        "feather/sliders": "e9ac16bb3419c81b40c09fccfba315a984270a94",
+        "feather/upload": "74db08cb2f42ad5d4a887443348daf19f7336aeb",
+        "feather/user": "2dd416fc5b28d47bb9c9a92040fc338d29c01718",
+        "feather/user-plus": "1cd8f7e8a4632f3df1367b02e128c3c460ac10cd",
+        "feather/x": "921d08c4c4548eaf3356969728b246c7f5adb449"
+      }
+    }
   }
 }

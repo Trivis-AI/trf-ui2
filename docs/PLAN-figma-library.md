@@ -75,7 +75,7 @@ Repo side, all in trf-ui2:
 
 ## Status
 
-Updated 2026-12-03.
+Updated 2026-12-04.
 
 - [x] Worktree, `scripts/figma-tokens.mjs`, `figma/tokens.json` (152 colours x 2 modes,
       radius, spacing, type, shadows), `scripts/figma-variables-js.mjs` (variable sync)
@@ -97,9 +97,14 @@ Updated 2026-12-03.
 - [ ] Phase 6 acceptance: a fresh chat in another profile, asked to draw a screen in Figma,
       finds and uses the library unaided.
 - [x] Phase 7: drift reminder in `/ui2-release` (never blocks a release).
-- [ ] Phase 4, mobile kits. Apple's "iOS and iPadOS 26" and "27" kits and Google's
-      "Material 3 Design Kit" are already available as libraries to the team's files, so no
-      duplicating is needed.
+- [x] Phase 4, mobile kits (2026-12-03): TRF Mobile iOS `AlqbRaudHlVZKwXjnTh8l8` and TRF
+      Mobile Android `Aq2pIBGomvQxh4WHanMCc3`, from trivisapp 2.3.0. Foundations, icons (35 SF
+      Symbols, 30 Feather), 25 components each, 5 templates in light and dark, cover and getting
+      started; keys in `library.json` under `mobile`. Apple's kit cannot be imported by plugins,
+      so iOS chrome is drawn; the M3 status bar is wrapped.
+- [x] Phase 4 hand-off: both files moved into the "Trivis design system" folder and published
+      (Jaak, 2026-12-04); library keys in `library.json`, components found by
+      `search_design_system` from the web file.
 - [ ] Phase 5, store screenshot frames.
 
 ## Notes

@@ -30,7 +30,7 @@
     "18-drift-backlog.md": "Drift findings across the consuming apps, and the sequence for draining them. CI is now gated in all 16 repos (how, and the two ways the generic recipe falls short); most remaining findings carry a visual decision and are not a sweep.",
     "19-app-scaffold.md": "Proposed template repo for a new TRF frontend. What it emits and why, after frontsupport shipped with three silent stylesheet defects and no AGENTS.md.",
     "PLAN-sonner-rollout.md": "Staging rollout plan for replacing react-hot-toast with the ui2 sonner Toaster: per-repo survey, waves, per-repo procedure, progress log.",
-    "20-figma.md": "ui2 in Figma: the TRF UI2 (web) library (variables, styles, icons, components, page templates), how to import from it by key (figma/library.json), rules for prototypes and store screenshots, recipes and pitfalls, keeping it in sync with tokens.css. Read before any Figma work.",
+    "20-figma.md": "ui2 in Figma: the TRF UI2 (web) library (variables, styles, icons, components, page templates) and the TRF Mobile iOS and Android kits for trivisapp, how to import from them by key (figma/library.json), rules for prototypes and store screenshots, recipes and pitfalls, keeping it in sync with tokens.css. Read before any Figma work.",
     "PLAN-figma-library.md": "Plan and status for the Figma side of the design system: web library, mobile kits, store screenshot frames, the figma-proto skill."
   },
   "components": {
