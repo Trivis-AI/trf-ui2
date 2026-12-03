@@ -2,16 +2,16 @@
 
 The design system has a Figma side: a library that mirrors `@trf/ui2` (tokens, icons,
 components, page templates), with mobile kits for trivisapp on iOS and Android and a file of
-store screenshot frames to follow. Use it whenever a task needs a picture rather than code: a
-quick prototype, an App Store or Google Play screenshot, a landing-page shot, a design to agree
-on before building.
+App Store and Google Play screenshots built from them. Use it whenever a task needs a picture
+rather than code: a quick prototype, an App Store or Google Play screenshot, a landing-page
+shot, a design to agree on before building.
 
 Code stays the source of truth. Figma is a mirror of it, synced from `src/styles/tokens.css`
 and the component sources. When Figma and code disagree, code wins and Figma gets fixed.
 
-> Status 2026-12-03: the web library is built from ui2 7.36.0 and published from the team
+> Status 2026-12-04: the web library is built from ui2 7.36.0 and published from the team
 > folder, and so are the iOS and Android kits, built from trivisapp 2.3.0 (see "Mobile kits"
-> below). Store frames are not started (`PLAN-figma-library.md`).
+> below). The store screenshots are built, in English and Estonian (see "Store screenshots").
 
 ## Where things are
 
@@ -20,8 +20,9 @@ and the component sources. When Figma and code disagree, code wins and Figma get
 | Figma team folder | "Trivis design system" in the Parik team (Professional plan, so no Code Connect). Figma now calls projects folders. |
 | Web library | TRF UI2 (web), file key `olMB05d1OwUqYZ0osEaehg`, https://www.figma.com/design/olMB05d1OwUqYZ0osEaehg |
 | Mobile kits | TRF Mobile iOS, file key `AlqbRaudHlVZKwXjnTh8l8`, https://www.figma.com/design/AlqbRaudHlVZKwXjnTh8l8 <br> TRF Mobile Android, file key `Aq2pIBGomvQxh4WHanMCc3`, https://www.figma.com/design/Aq2pIBGomvQxh4WHanMCc3 |
-| Store frames | TRF Store screenshots (not built yet) |
-| Manifest | `figma/library.json`: file keys, the ui2 version and tokens hash it was built from, the key, variants and properties of every component, and the key of every style and icon. The mobile kits are under `mobile.ios` and `mobile.android`, same shape. |
+| Store screenshots | TRF Store screenshots, file key `nsV99xhNMbJnzklH2OLwIa`, https://www.figma.com/design/nsV99xhNMbJnzklH2OLwIa (a working file, not a library) |
+| Manifest | `figma/library.json`: file keys, the ui2 version and tokens hash it was built from, the key, variants and properties of every component, and the key of every variable, style and icon. The mobile kits are under `mobile.ios` and `mobile.android`, same shape. The store file's pages, frames and exports are under `files.store`. |
+| Store build script | `scripts/figma-store-screens.js`, the `use_figma` script that builds the store frames |
 | Token export | `figma/tokens.json`, made by `node scripts/figma-tokens.mjs` |
 | Icon export | `figma/icons.json`, made by `node scripts/figma-icons.mjs` |
 | Variable sync | `node scripts/figma-variables-js.mjs` prints the `use_figma` script that upserts the variables |
@@ -89,6 +90,46 @@ Platform differences, as in the app:
   `services/translations.json`. Same invented companies as the web.
 - A TEXT component property has one default for all variants: do not bind one where variants
   need different copy (ChatBubble, Composer and GlassButton have none for that reason).
+- The Android GlassRow has no `Label` property (the iOS one has): set the characters of its
+  text layer named `label`.
+
+## Store screenshots
+
+TRF Store screenshots (`files.store` in `library.json`) holds the trivisapp listing images,
+English and Estonian. It uses the mobile kits for every screen and adds only the backdrop: a
+`Store` colour collection, `Store/*` text styles, and the bezels `Device/iPhone` and
+`Device/Android` on its Parts page.
+
+| Page | Frames | Drawn at | Export (set on each frame) |
+|---|---|---|---|
+| App Store | 5 EN, 5 ET | 550x1195 | PNG at width 1320, giving 1320x2868 (iPhone 6.9") |
+| Google Play | 5 EN, 5 ET | 675x1200 | JPG at width 1080, giving 1080x1920 (9:16) |
+| Google Play, feature graphic | EN, ET | 1024x500 | JPG at 1x |
+
+Store rules as checked on 2026-12-04: the App Store takes 1 to 10 iPhone screenshots, PNG or
+JPEG, and the 6.9" set covers the smaller iPhones. trivisapp has no `supportsTablet`, so there
+is no iPad set. Google Play wants phone screenshots at 9:16 and a 1024x500 feature graphic as
+JPEG or 24-bit PNG without alpha. The JPG export has no alpha, so it passes.
+
+- **Screens, the same five in each set:** 1 a conversation (an imported purchase invoice, the
+  reply, a proposed plan), 2 the empty chat with quick actions, 3 organizations, 4 recents,
+  5 settings in dark mode.
+- **Look, from the landing page** (`trivislanding/src/styles.css`, `:root`): `store/ink`
+  #131C22 behind, a `store/accent` #FA9600 glow behind the phone (ellipse, layer blur 150, 45%
+  opacity), captions in Inter Light like the hero title, the wordmark in Unbounded Light with
+  12% tracking. The screen's corners match the bezel's inner radius.
+- **Copy** is in the `S` table of the script: captions of two lines, screen texts from
+  `trivisapp/src/i18n/translations.ts`, the same invented companies. Roles stay "Owner" and
+  "Accountant" in Estonian too, because the app shows the role as the API returns it.
+- **Amounts and quantities use non-breaking spaces** (`1 071,36 €`, `120 m`),
+  or the text breaks inside a number.
+- **To rebuild or change copy:** edit the script, then paste the whole file as the code of
+  one `use_figma` call on the store file, with `PLATFORM` set to `ios` or `android`. It
+  replaces only its own sections on that page (on Google Play the feature graphics too) and
+  returns the new frame ids: put them into `files.store.frames`. The Cover holds copies of
+  three frames and does not follow a rebuild. For a one-off change, edit the frame in Figma.
+- **To upload:** select the frames of one set and export. Upload by hand in App Store Connect
+  and the Play Console, one language at a time. The Getting started page says the same.
 
 ## Starting a piece of Figma work
 
@@ -97,11 +138,13 @@ Platform differences, as in the app:
 3. Read `figma/library.json`. Import what you need by key rather than searching by name:
    `figma.importComponentSetByKeyAsync(key)` for a `"type": "set"` entry,
    `figma.importComponentByKeyAsync(key)` for a component or an icon,
-   `figma.importStyleByKeyAsync(key)` for a style. Variables: list them with
-   `figma.teamLibrary.getAvailableLibraryVariableCollectionsAsync()` and
-   `getVariablesInLibraryCollectionAsync(collectionKey)`, then
-   `figma.variables.importVariableByKeyAsync(key)`. To search it instead, pass its
-   `libraryKey` from the manifest to `search_design_system` as `includeLibraryKeys`.
+   `figma.importStyleByKeyAsync(key)` for a style,
+   `figma.variables.importVariableByKeyAsync(key)` for a variable (keys under `variables.keys`
+   and `mobile.<platform>.variables.keys`, by collection and name). Do not rely on
+   `figma.teamLibrary` for variables: it lists only libraries the file has already enabled, so
+   a new file sees none. An imported variable's collection, which dark mode needs, is
+   `getVariableCollectionByIdAsync(variable.variableCollectionId)`. To search instead, pass the
+   library's `libraryKey` from the manifest to `search_design_system` as `includeLibraryKeys`.
 4. Make your work in a new file in the team project (or in the file the task names), never
    inside the library file. Start from a template where one fits.
 
@@ -143,7 +186,8 @@ Platform differences, as in the app:
 
 ## Recipes and pitfalls
 
-From the landing-page shots (2026-11-30) and the library build (2026-12-03).
+From the landing-page shots (2026-11-30), the library build (2026-12-03) and the store
+screenshots (2026-12-04).
 
 - A `use_figma` script that throws leaves nothing behind, so a batch either lands whole or not
   at all. Keep each script to one page.
@@ -177,6 +221,11 @@ From the landing-page shots (2026-11-30) and the library build (2026-12-03).
 - Geist Mono joins `--` into one long dash. The API cannot switch ligatures off, so keep
   command-line flags out of canvas text.
 - The file thumbnail cannot be set by script: right-click the Cover frame, "Set as thumbnail".
+- **Faded iOS glass instances:** in another file, instances of the iOS kit components that
+  carry the `Glass/Regular` effect (GlassRow, OrgRow, GlassInput) come in with their fill at
+  20% while the main component has 100% (reported to Figma 2026-12-04). After placing them, set
+  each instance's `fills[0].opacity` back to its `mainComponent`'s; the store script's last
+  loop does this. Android has no glass and is not affected.
 - **2x export:** clone the frame, pin FILL-sized children to FIXED, `rescale(2)`, take
   `get_screenshot` with `maxDimension` 2880, delete the clone. For a narrow thumbnail, resize
   the clone to the target width first.

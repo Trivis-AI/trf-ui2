@@ -105,7 +105,15 @@ Updated 2026-12-04.
 - [x] Phase 4 hand-off: both files moved into the "Trivis design system" folder and published
       (Jaak, 2026-12-04); library keys in `library.json`, components found by
       `search_design_system` from the web file.
-- [ ] Phase 5, store screenshot frames.
+- [x] Phase 5, store screenshots (2026-12-04): file TRF Store screenshots
+      `nsV99xhNMbJnzklH2OLwIa`, in the team's drafts. App Store 6.9" (1320x2868 PNG) and Google
+      Play phone (1080x1920 JPG), five screens each in EN and ET, plus the 1024x500 feature
+      graphic in both languages, cover and getting started. Screens are kit instances, not
+      captures; the backdrop follows the landing page. Built by `scripts/figma-store-screens.js`,
+      which was run again from the committed file to prove it; ids in `library.json` under
+      `files.store`, kit variable keys added for both kits and the web library.
+- [ ] Phase 5 hand-off (Jaak): move the file into the "Trivis design system" folder, set the
+      Cover frame as thumbnail, read the Estonian captions.
 
 ## Notes
 
