@@ -23,9 +23,16 @@ import { tr } from "../../lib/i18n";
  * The first drag measures every column as rendered and from then on the table
  * is `table-layout: fixed` with a <colgroup>. Widths are stored as weights (the
  * pixel widths at the time of the drag) and resolved against the container on
- * every render, so the table still follows a narrower or wider screen; it
- * starts to scroll sideways only when every column is down to
- * `minColumnWidth`.
+ * every render, so the table still follows a narrower or wider screen.
+ *
+ * How it follows depends on `elasticColumns`. Without it every column grows
+ * and shrinks in proportion, and the table starts to scroll sideways only when
+ * every column is down to its minimum. That suits a table of text. A table of
+ * figures should name the column that can give (`elasticColumns={["description"]}`):
+ * the others then keep exactly the width they were dragged to, the elastic one
+ * takes whatever the screen adds or takes away, and when it is down to its
+ * minimum the table scrolls. An amount is never cut short because the window
+ * got narrower.
  */
 
 interface ResizeSession {
@@ -44,7 +51,39 @@ const TableSizingContext = React.createContext<TableSizing | null>(null);
 
 const NO_FIXED: Record<string, number> = {};
 
-const round1 = (n: number) => Math.round(n * 10) / 10;
+const NO_ELASTIC: string[] = [];
+
+// Stored widths are rounded up, never down: a column measured at exactly the
+// width of its widest figure must not come back a fraction narrower, or that
+// figure is cut with an ellipsis.
+const ceil2 = (n: number) => Math.ceil(n * 100 - 1e-6) / 100;
+
+// Divides `avail` over the weights in proportion, none below its floor. Once
+// all are at their floor the sum is larger than `avail`.
+function share(w: number[], floors: number[], avail: number): number[] {
+  const out = w.map(() => 0);
+  const held = w.map(() => false);
+  let left = Math.max(avail, floors.reduce((a, b) => a + b, 0));
+  let open = w.reduce((a, b) => a + b, 0);
+  for (let pass = 0; pass <= w.length; pass++) {
+    const scale = open > 0 ? left / open : 0;
+    let again = false;
+    w.forEach((x, i) => {
+      if (held[i]) return;
+      if (x * scale < floors[i]) {
+        held[i] = true;
+        out[i] = floors[i];
+        left -= floors[i];
+        open -= x;
+        again = true;
+      } else {
+        out[i] = x * scale;
+      }
+    });
+    if (!again) break;
+  }
+  return out;
+}
 
 interface ResolvedWidths {
   /** Pixel width per rendered column. */
@@ -60,7 +99,8 @@ function resolveWidths(
   fixed: Record<string, number>,
   weights: Record<string, number>,
   containerWidth: number,
-  min: number
+  minOf: (id: string) => number,
+  elastic: string[]
 ): ResolvedWidths {
   const flex = columns.filter((id) => !(id in fixed));
   const known = flex.map((id) => weights[id]).filter((w) => w > 0);
@@ -71,32 +111,32 @@ function resolveWidths(
   const sum = w.reduce((a, b) => a + b, 0) || 1;
   const fixedPx = columns.reduce((a, id) => a + (fixed[id] ?? 0), 0);
   const target = containerWidth - fixedPx;
+  // A column that was already narrower than the minimum ("#", a quantity)
+  // keeps its width as its floor.
+  const floors = w.map((x, i) => Math.min(x, minOf(flex[i])));
 
-  // Wider than the weights: every column grows in proportion. Narrower: they
-  // shrink in proportion too, but none below its floor, so a column that was
-  // already narrow ("#", a quantity) keeps its figures while the wide ones
-  // give way. Once all are at their floor the table stops and scrolls.
-  const floors = w.map((x) => Math.min(x, min));
-  const out = w.map(() => 0);
-  const held = w.map(() => false);
-  let avail = Math.max(target, floors.reduce((a, b) => a + b, 0));
-  let open = sum;
-  for (let pass = 0; pass <= w.length; pass++) {
-    const scale = open > 0 ? avail / open : 0;
-    let again = false;
-    w.forEach((x, i) => {
-      if (held[i]) return;
-      if (x * scale < floors[i]) {
-        held[i] = true;
-        out[i] = floors[i];
-        avail -= floors[i];
-        open -= x;
-        again = true;
-      } else {
-        out[i] = x * scale;
-      }
+  let out: number[];
+  let scale: number;
+  const giving = flex.map((id) => elastic.includes(id));
+  if (giving.some(Boolean)) {
+    // The elastic columns take the difference between the screen and the
+    // widths; every other column is exactly as wide as it was dragged. When
+    // the elastic ones are at their floor the table is wider than the screen.
+    const rigid = w.reduce((a, x, i) => (giving[i] ? a : a + x), 0);
+    const at = w.map((_, i) => i).filter((i) => giving[i]);
+    const shared = share(at.map((i) => w[i]), at.map((i) => floors[i]), target - rigid);
+    out = w.slice();
+    at.forEach((i, n) => {
+      out[i] = shared[n];
     });
-    if (!again) break;
+    scale = 1;
+  } else {
+    // Wider than the weights: every column grows in proportion. Narrower: they
+    // shrink in proportion too, but none below its floor, so the narrow ones
+    // keep their figures while the wide ones give way. Once all are at their
+    // floor the table stops and scrolls.
+    out = share(w, floors, target);
+    scale = out.reduce((a, b) => a + b, 0) / sum;
   }
   const px: Record<string, number> = {};
   for (const id of columns) if (id in fixed) px[id] = fixed[id];
@@ -105,7 +145,7 @@ function resolveWidths(
     px[id] = out[i];
     total += out[i];
   });
-  return { px, scale: (total - fixedPx) / sum, total };
+  return { px, scale, total };
 }
 
 function useElementWidth(ref: React.RefObject<HTMLElement | null>, active: boolean): number {
@@ -145,6 +185,21 @@ export interface TableProps extends React.HTMLAttributes<HTMLTableElement> {
   fixedColumns?: Record<string, number>;
   /** Narrowest a column can be dragged or squeezed, in px. Default 40. */
   minColumnWidth?: number;
+  /**
+   * Another minimum for single columns, by id: a field with a unit picker in
+   * it needs more than a column of figures.
+   */
+  minColumnWidths?: Record<string, number>;
+  /**
+   * The columns that take up the difference when the screen is wider or
+   * narrower than the widths add up to, usually the one free-text column:
+   * `["description"]`. The other columns then keep exactly the width they were
+   * dragged to, and the table scrolls sideways once the elastic ones are at
+   * their minimum. Use it in a table of figures, where a narrower window must
+   * not cut an amount short. Without it every column follows the screen in
+   * proportion.
+   */
+  elasticColumns?: string[];
 }
 
 function Table({
@@ -155,6 +210,8 @@ function Table({
   onColumnWidthsChange,
   fixedColumns = NO_FIXED,
   minColumnWidth = 40,
+  minColumnWidths = NO_FIXED,
+  elasticColumns = NO_ELASTIC,
   style,
   children,
   ...props
@@ -168,14 +225,15 @@ function Table({
   const sized =
     !!columns && !!weights && columns.some((id) => !(id in fixedColumns) && weights[id] > 0);
   const containerWidth = useElementWidth(wrapRef, sized);
+  const minOf = (id: string) => minColumnWidths[id] ?? minColumnWidth;
   const resolved =
     sized && columns && weights
-      ? resolveWidths(columns, fixedColumns, weights, containerWidth, minColumnWidth)
+      ? resolveWidths(columns, fixedColumns, weights, containerWidth, minOf, elasticColumns)
       : null;
 
   // Everything the handles need, read at drag time rather than captured.
-  const live = React.useRef({ columns, columnWidths, fixedColumns, resolved, minColumnWidth, onColumnWidthsChange });
-  live.current = { columns, columnWidths, fixedColumns, resolved, minColumnWidth, onColumnWidthsChange };
+  const live = React.useRef({ columns, columnWidths, fixedColumns, elasticColumns, resolved, minOf, onColumnWidthsChange });
+  live.current = { columns, columnWidths, fixedColumns, elasticColumns, resolved, minOf, onColumnWidthsChange };
 
   const sizing = React.useMemo<TableSizing | null>(() => {
     if (!columns || !onColumnWidthsChange) return null;
@@ -194,7 +252,7 @@ function Table({
       reset: () => live.current.onColumnWidthsChange?.({}),
       start: (column) => {
         const { left, right } = sides(column);
-        const { columns: cols = [], columnWidths: stored = {}, fixedColumns: fixed, resolved: now, minColumnWidth: min } = live.current;
+        const { columns: cols = [], columnWidths: stored = {}, fixedColumns: fixed, resolved: now, minOf: min } = live.current;
         if (right.length === 0) return null;
         // Bring every weight to today's pixels: the rendered widths for the
         // columns on screen, the same scale for the hidden ones, so they keep
@@ -211,6 +269,21 @@ function Table({
           });
         }
         if ([...left, ...right].some((id) => !(base[id] > 0))) return null;
+        if (!now) {
+          // A fixed column is declared, not measured, and rarely to the
+          // fraction of a pixel it rendered at. The elastic columns take the
+          // difference, so the widths add up to the table from the first
+          // drag on and nothing else moves.
+          const table = wrapRef.current?.querySelector("table")?.getBoundingClientRect().width ?? 0;
+          const fixedPx = cols.reduce((a, id) => a + (fixed[id] ?? 0), 0);
+          let over = Object.values(base).reduce((a, w) => a + w, fixedPx) - table;
+          for (const id of live.current.elasticColumns) {
+            if (!table || !(base[id] > 0) || id in fixed) continue;
+            const give = Math.min(over, base[id] - Math.min(min(id), base[id]));
+            base[id] -= give;
+            over -= give;
+          }
+        }
         // The session keeps its own latest weights, so end() never depends
         // on a render having happened in between.
         let moved: Record<string, number> | null = null;
@@ -227,7 +300,7 @@ function Table({
             let want = Math.abs(dx);
             for (const id of givers) {
               if (want <= 0) break;
-              const take = Math.min(want, Math.max(0, base[id] - Math.min(min, base[id])));
+              const take = Math.min(want, Math.max(0, base[id] - Math.min(min(id), base[id])));
               next[id] = base[id] - take;
               next[grow] += take;
               want -= take;
@@ -238,7 +311,7 @@ function Table({
           end: () => {
             if (!moved) return;
             const out: Record<string, number> = {};
-            for (const [id, w] of Object.entries(moved)) out[id] = round1(w);
+            for (const [id, w] of Object.entries(moved)) out[id] = ceil2(w);
             moved = null;
             setDrag(null);
             live.current.onColumnWidthsChange?.(out);

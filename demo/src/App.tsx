@@ -1214,6 +1214,7 @@ function ColumnLayoutDemo() {
       <div className="mb-2 flex items-center justify-between">
         <Text size="sm" tone="muted">
           Drag a header edge to move width between two columns; double-click it for automatic widths.
+          The description follows the window, the figures keep their width.
         </Text>
         <TableColumnOptions
           iconOnly
@@ -1232,6 +1233,8 @@ function ColumnLayoutDemo() {
           columnWidths={layout.widths}
           onColumnWidthsChange={layout.setWidths}
           fixedColumns={{ actions: 60 }}
+          elasticColumns={["description"]}
+          minColumnWidths={{ description: 120 }}
         >
           <TableHeader>
             <TableRow>

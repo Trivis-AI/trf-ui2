@@ -79,7 +79,8 @@ in their browser. Three parts, all optional on their own:
 - `Table` takes the widths: `columns` (the rendered column ids, left to right), `columnWidths`
   and `onColumnWidthsChange`. Each `<TableHead column="id">` then gets a drag handle on its
   right edge. A column that must keep its width (a pinned actions column) goes in
-  `fixedColumns` with its pixel width.
+  `fixedColumns` with its pixel width. A table of figures names the column that follows the
+  screen in `elasticColumns`, see below.
 
 ```tsx
 const layout = useColumnLayout("purchase-invoice-rows", {
@@ -94,6 +95,7 @@ const visible = layout.order.filter((id) => layout.visibility[id] !== false);
   onReset={layout.reset} canReset={layout.customized} />
 
 <Table columns={[...visible, "actions"]} fixedColumns={{ actions: 96 }}
+  elasticColumns={["description"]}
   columnWidths={layout.widths} onColumnWidthsChange={layout.setWidths}>
   <TableHeader>
     <TableRow>
@@ -113,11 +115,22 @@ How the widths behave:
 - **Dragging an edge moves width across it.** The column beside the edge grows and the columns
   on the other side give the width up, the nearest first, each down to `minColumnWidth`
   (40px). The table keeps its width, so the handle stays under the pointer and the page does
-  not start to scroll sideways. The last column has no handle.
-- **Widths are weights, not pixels.** They are resolved against the container on every
-  render, so the table follows a wider or narrower screen (the AI panel opening). Columns
-  that were already narrow keep their width when it shrinks; the table scrolls only when
-  every column is at its minimum.
+  not start to scroll sideways. The last column has no handle. `minColumnWidths` sets another
+  minimum for single columns: `{ qty: 104 }` for a quantity field with its unit inside.
+- **The table still follows the screen** (a narrower window, the AI panel opening). How is
+  your choice:
+  - **With `elasticColumns`** (a table of figures, every rows table): the named columns,
+    usually `["description"]`, take whatever the screen adds or takes away. Every other
+    column keeps exactly the width it was dragged to, so an amount is never cut short
+    because the window got narrower. When the elastic columns are down to their minimum
+    the table scrolls sideways.
+  - **Without it** (a table of text): the widths are weights and every column grows and
+    shrinks in proportion. Columns that were already narrow keep their width; the table
+    scrolls only when every column is at its minimum. A column sized exactly to its widest
+    figure loses a little at the first narrowing and shows an ellipsis, which is why
+    figures want the mode above.
+- **A fixed column's width is yours to declare.** If it is not exactly what the cell rendered
+  at, the elastic columns take the difference on the first drag and nothing else moves.
 - **Fixed layout clips.** Content no longer pushes a column wider, so cells get
   `overflow: hidden`. Put `truncate` on text cells. `max-w-*` on a cell has no effect once
   the table is sized.
