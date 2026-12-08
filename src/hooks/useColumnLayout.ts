@@ -11,7 +11,8 @@ import * as React from "react";
  *
  * localStorage, not a cookie: the layouts of every table would not fit one
  * cookie, and a cookie travels with every request. It is per browser and per
- * origin, so every TRF app on the domain sees the same key.
+ * origin, and each TRF app has its own origin (purchase.trf.is), so an app
+ * sees only its own tables' layouts. That is enough: a table lives in one app.
  *
  * Stored as the hidden ids rather than a full visibility map, so a column the
  * table gains later still appears for people who already have a layout stored.

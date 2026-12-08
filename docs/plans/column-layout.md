@@ -1,8 +1,8 @@
 # Column layout people set themselves: plan and status
 
-Status 2026-12-08: built in task worktrees `table-column-layout` (trf-ui2, frontpurchase, services),
-nothing committed, nothing released. ui2 checked in the kitchen sink ("Column layout"); the
-frontpurchase page builds against the local ui2 but has not been looked at signed in.
+Status 2026-12-08: on staging (trf.is). ui2 v7.37.0, services v7.16.155 (the one new text),
+frontpurchase v7.27.3. Checked in the kitchen sink ("Column layout") before release; the purchase
+invoice page itself has not been looked at signed in yet. Not in production.
 
 ## The ask
 
@@ -46,8 +46,9 @@ order is also different from ours.
 
 ## Left to do
 
-1. Jaak looks at the purchase invoice page locally, signed in.
-2. Commit, release ui2, land the services text, bump and ship frontpurchase to staging.
+1. Jaak looks at a purchase invoice on purchase.trf.is: drag, reorder, reload, reset; check the
+   actions column on a draft (fixed at 104px once widths are set, an estimate).
+2. Production after that look: ui2, services and frontpurchase.
 3. Merit's default column order for purchase rows, from Tom: set it in `ROW_COLUMN_META`
    (frontpurchase `InvoiceEdit.tsx`).
 4. The other six tables: sales invoice rows (frontinvoices `InvoiceRowsSection.tsx`, an editable
