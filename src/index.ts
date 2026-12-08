@@ -387,8 +387,13 @@ export {
   TableHead,
   TableCell,
   TableCaption,
+  type TableProps,
+  type TableHeadProps,
   type TableCellProps,
 } from "./components/ui/table";
+// A table's column order, visibility and dragged widths, remembered per browser.
+export { useColumnLayout, loadColumnLayout, saveColumnLayout, clearColumnLayout } from "./hooks/useColumnLayout";
+export type { ColumnLayout, ColumnLayoutState, ColumnLayoutDefaults } from "./hooks/useColumnLayout";
 
 // Financial statement renderer (balance sheet / income statement).
 export { StatementTable } from "./components/statement-table";

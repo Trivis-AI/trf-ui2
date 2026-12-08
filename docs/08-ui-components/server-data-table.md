@@ -22,7 +22,7 @@ router URL adapter.
 | `useTableQuery` | hook | Owns page/sort/filter/search state, debounces search, optionally syncs to the URL. Produces a `queryKey` + `params` for the fetcher. Does not fetch. |
 | `createHistoryUrlState` | factory | Default zero-dependency URL adapter (History API). Apps can pass a react-router adapter instead. |
 | `TableSearch` | component | Debounced quick-filter input. Toolbar-left. `pageFocus` gives it the cursor when the page opens (on by default through `TablePage.search`). |
-| `TableColumnOptions<TData>` | component | Menu to hide/show and reorder columns. Toolbar-right. |
+| `TableColumnOptions<TData>` | component | Menu to hide/show and reorder columns. Toolbar-right. `onReset` adds "Reset to default". Keep its state in `useColumnLayout` (see [table.md](./table.md)) so the layout is remembered per browser. |
 | `TablePagination` | component | The footer: "Page X of Y", "N total", Prev/Next. |
 | `TableFilterBar` | component | Wraps filter controls with uniform spacing and an auto "Clear" button. Pass `defaultView` for the star that saves the current filters. |
 | `TableFilterNotice` | component | The strip that says a filter is on, how many rows match, and how many are hidden. Goes in `TablePage.notice`. |

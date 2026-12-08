@@ -73,6 +73,7 @@
     "createHistoryUrlState": "08-ui-components/server-data-table.md",
     "TableSearch": "08-ui-components/server-data-table.md",
     "TableColumnOptions": "08-ui-components/server-data-table.md",
+    "useColumnLayout": "08-ui-components/table.md",
     "TablePagination": "08-ui-components/server-data-table.md",
     "TableFilterBar": "08-ui-components/server-data-table.md",
     "TableProgress": "08-ui-components/server-data-table.md",

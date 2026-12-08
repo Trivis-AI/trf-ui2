@@ -21,6 +21,7 @@ import {
   ChevronRight,
   GripVertical,
   ListFilter,
+  RotateCcw,
   SlidersHorizontal,
   Star,
   X,
@@ -130,6 +131,13 @@ export interface TableColumnOptionsProps {
   viewOptions?: React.ReactNode;
   /** Heading above `viewOptions`. Default "View". */
   viewOptionsLabel?: React.ReactNode;
+  /**
+   * Shows "Reset to default" under the column list: back to the app's default
+   * order, visibility and widths (useColumnLayout's `reset`).
+   */
+  onReset?: () => void;
+  /** False greys the reset out, when the layout is the default already. Default true. */
+  canReset?: boolean;
   className?: string;
 }
 
@@ -200,6 +208,8 @@ export function TableColumnOptions({
   iconOnly = false,
   viewOptions,
   viewOptionsLabel = tr("<trn-ui-view-options>", "View"),
+  onReset,
+  canReset = true,
   className,
 }: TableColumnOptionsProps) {
   const sensors = useSensors(
@@ -269,6 +279,21 @@ export function TableColumnOptions({
             </div>
           </SortableContext>
         </DndContext>
+        {onReset && (
+          <>
+            <Separator className="my-2" />
+            <Button
+              variant="ghost"
+              size="sm"
+              className="w-full justify-start"
+              disabled={!canReset}
+              onClick={onReset}
+            >
+              <RotateCcw />
+              {tr("<trn-layout-reset>", "Reset to default")}
+            </Button>
+          </>
+        )}
       </PopoverContent>
     </Popover>
   );
