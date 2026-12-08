@@ -1,0 +1,2230 @@
+{
+  "$comment": "Keys of the TRF UI2 (web) Figma library, for agents that import by key. How to use: docs/20-figma.md. Regenerate the keys after rebuilding components; check token drift with node scripts/figma-tokens.mjs --check.",
+  "files": {
+    "web": {
+      "name": "TRF UI2 (web)",
+      "fileKey": "olMB05d1OwUqYZ0osEaehg",
+      "url": "https://www.figma.com/design/olMB05d1OwUqYZ0osEaehg",
+      "published": true,
+      "folder": "Trivis design system (Parik team)",
+      "libraryKey": "lk-acc4d20d35bfc64133ae1b567bd33cdadfb6e0ac85b55e39637d0ea676de3a6df4ec58db9267d9846f709499a762a4e0b7e1006b21cd820950af3113f00db135",
+      "pages": {
+        "Cover": "0:1",
+        "Getting started": "2:187",
+        "Colors": "2:189",
+        "Typography": "2:190",
+        "Icons": "2:191",
+        "Buttons": "2:193",
+        "Badges": "2:194",
+        "Inputs": "2:195",
+        "Selection controls": "2:196",
+        "Surfaces": "2:197",
+        "Navigation": "2:198",
+        "Feedback": "2:199",
+        "Overlays": "2:200",
+        "Table": "2:201",
+        "Page layout": "2:202",
+        "Templates": "2:204"
+      }
+    },
+    "ios": {
+      "name": "TRF Mobile iOS",
+      "fileKey": "AlqbRaudHlVZKwXjnTh8l8",
+      "url": "https://www.figma.com/design/AlqbRaudHlVZKwXjnTh8l8",
+      "published": true,
+      "folder": "Trivis design system (Parik team)",
+      "libraryKey": "lk-90ddd08a66a28853d910dd0efae40703490d52e40f06b00ae84753fcff3affbb7ef23b924c3b52c44a2255cb93b538af79ee3074111dd714c0f1b153a4bbb971",
+      "frame": "402x874",
+      "pages": {
+        "Cover": "0:1",
+        "Getting started": "3:2",
+        "Foundations": "3:3",
+        "Icons": "3:4",
+        "Components": "3:5",
+        "Templates": "3:6"
+      }
+    },
+    "android": {
+      "name": "TRF Mobile Android",
+      "fileKey": "Aq2pIBGomvQxh4WHanMCc3",
+      "url": "https://www.figma.com/design/Aq2pIBGomvQxh4WHanMCc3",
+      "published": true,
+      "folder": "Trivis design system (Parik team)",
+      "libraryKey": "lk-95dba29acad54eae57e5c75d59fdc0e9f2c315292ab2337127d001306cfed4a6c426446a39bd9442ed5ab7c5534ec20583cd90e092d5105611b25b37f876b68d",
+      "frame": "412x917",
+      "pages": {
+        "Cover": "0:1",
+        "Getting started": "2:2",
+        "Foundations": "2:3",
+        "Icons": "2:4",
+        "Components": "2:5",
+        "Templates": "2:6"
+      }
+    },
+    "storeScreenshots": null,
+    "store": {
+      "name": "TRF Store screenshots",
+      "fileKey": "nsV99xhNMbJnzklH2OLwIa",
+      "url": "https://www.figma.com/design/nsV99xhNMbJnzklH2OLwIa",
+      "library": false,
+      "folder": null,
+      "$comment": "Not a library. Store frames built from the mobile kits by scripts/figma-store-screens.js, which replaces its own sections, so frame ids change on every rebuild. How to use: docs/20-figma.md, section Store screenshots.",
+      "pages": {
+        "Cover": "0:1",
+        "Getting started": "2:2",
+        "App Store": "2:3",
+        "Google Play": "2:4",
+        "Parts": "2:5"
+      },
+      "variables": {
+        "collection": "Store (local)",
+        "names": [
+          "store/ink",
+          "store/ink-deep",
+          "store/on-dark",
+          "store/accent",
+          "store/device",
+          "store/device-edge"
+        ],
+        "source": "trivislanding src/styles.css :root (--ink, --ink-deep, --on-dark-rgb, --accent-rgb); device colours are hardware"
+      },
+      "styles": [
+        "Store/Caption App Store",
+        "Store/Caption Google Play",
+        "Store/Wordmark",
+        "Store/Tagline",
+        "Store/Cover title",
+        "Store/Note"
+      ],
+      "components": {
+        "Device/iPhone": "2:17",
+        "Device/Android": "2:22"
+      },
+      "frames": {
+        "appStore": {
+          "size": "550x1195",
+          "export": "PNG, width 1320 (1320x2868, iPhone 6.9\")",
+          "sections": {
+            "EN": "9:857",
+            "ET": "9:1278"
+          },
+          "EN": {
+            "1 Conversation": "9:858",
+            "2 Quick actions": "9:932",
+            "3 Organizations": "9:1003",
+            "4 Recents": "9:1104",
+            "5 Settings dark": "9:1179"
+          },
+          "ET": {
+            "1 Conversation": "9:1279",
+            "2 Quick actions": "9:1352",
+            "3 Organizations": "9:1422",
+            "4 Recents": "9:1521",
+            "5 Settings dark": "9:1596"
+          }
+        },
+        "googlePlay": {
+          "size": "675x1200",
+          "export": "JPG, width 1080 (1080x1920, 9:16)",
+          "sections": {
+            "EN": "10:1015",
+            "ET": "10:1451"
+          },
+          "EN": {
+            "1 Conversation": "10:1016",
+            "2 Quick actions": "10:1093",
+            "3 Organizations": "10:1167",
+            "4 Recents": "10:1271",
+            "5 Settings dark": "10:1349"
+          },
+          "ET": {
+            "1 Conversation": "10:1452",
+            "2 Quick actions": "10:1528",
+            "3 Organizations": "10:1601",
+            "4 Recents": "10:1703",
+            "5 Settings dark": "10:1781"
+          }
+        },
+        "featureGraphic": {
+          "size": "1024x500",
+          "export": "JPG, 1x",
+          "section": "10:1883",
+          "EN": "10:1884",
+          "ET": "10:1902"
+        },
+        "cover": "8:833",
+        "gettingStarted": "8:1106"
+      }
+    }
+  },
+  "builtFrom": {
+    "ui2Version": "7.36.0",
+    "builtOn": "2026-12-03"
+  },
+  "tokens": {
+    "sha256": "c9fa28c396d251a0806e8f7c9ea29629c1d3085fe9267be605d8c58244ed4780",
+    "source": "src/styles/tokens.css"
+  },
+  "variables": {
+    "$comment": "Import by key: figma.variables.importVariableByKeyAsync(keys[collection][name]). figma.teamLibrary lists only the libraries a file has enabled, so in a new file it returns nothing (checked 2026-12-04).",
+    "collections": {
+      "Color": {
+        "key": "7cd0c6515b95bf39915fce8a2ee75c635758b4bb",
+        "modes": [
+          "Light",
+          "Dark"
+        ],
+        "count": 152
+      },
+      "Size": {
+        "key": "1f5d33f29206031c3fa90855eaf8728ecf6cf509",
+        "modes": [
+          "Value"
+        ],
+        "count": 27
+      }
+    },
+    "keys": {
+      "Color": {
+        "color/background": "35de3e5161293aed45cf81997cf984bbedbb6958",
+        "color/foreground": "9e1d60d490b56ad76e23e022f16fe769af7246ca",
+        "color/card": "b2ef5e5609ca69b5943ac079aeda5387090034f2",
+        "color/card-foreground": "70b0d6628803a76fd7dc629d5d4c0edc1877a868",
+        "color/popover": "2bfd5d225d7514d045df0953a9350c4ad5547de7",
+        "color/popover-foreground": "f8b9c23f2593ef64122a054a1aabcd54d9ef0249",
+        "color/primary": "beced813010f30e0e85bdfa5a4edb0b72520b531",
+        "color/primary-foreground": "def62a3a54f1712814f069867ae2ae4be2a2580d",
+        "color/secondary": "6dc24fbe72577f71e27e2684112c9f9c2ff2d871",
+        "color/secondary-foreground": "6606433dbb593ee5001d6be4b0ce1cd9da16bb97",
+        "color/muted": "3e4815b7c8862b50a670097d7f4dd5ec8e27019d",
+        "color/sunken": "a1c33fe757867d00360ccb3fb8d3f8d29191f453",
+        "color/table-head": "2e2ecb73cc794a5e3e0b0ea55a312f826db15af6",
+        "color/muted-foreground": "775d8e04c47cf043d4610b3e5ad52d2bbdbe6fe2",
+        "color/code": "08f7a4e0a143c3f2d53ddc134cb67893540b3d98",
+        "syntax/keyword": "c7f56cc54d84e8f5ab851707fd28ec54faff1314",
+        "syntax/string": "a0eb21f20506a95cd35b0adf83b72bb385f6e99c",
+        "syntax/number": "6505817f87b31dfd470b826f6b952ce326bf9804",
+        "syntax/comment": "de661eb97ef00abffd2226460d803d94b68002da",
+        "syntax/function": "62129aec0d2efcb1a92dcd971fcde8916cd76292",
+        "syntax/type": "3278a1e3025b059903796b5f8936a201bcbf1abd",
+        "syntax/punctuation": "52cd5ee2c4432c5347c0885fd620fd0021a37aa9",
+        "color/accent": "93759b85abb80367006fc38fb16d278a4cfa8f1c",
+        "color/accent-foreground": "81e4b8698502068ea9613e617255f8aba83fdf1e",
+        "color/destructive": "4082e60fc1e68966821d61b8197daf86c855a6b7",
+        "color/destructive-foreground": "3bb5bdd48e69fddfe776c2c0d5cff1e34c99ff97",
+        "color/success": "54dacad8a3f50435b96a948a15c8abd07643e64f",
+        "color/success-foreground": "45f952cbb95bcd3fbc1930e9116f7fadb802ad7b",
+        "color/warning": "841badd926b645e39a7cf18bf33a15ed0343124c",
+        "color/warning-foreground": "a2ea76cea9c76393c6b874334688c115c8411cde",
+        "color/change": "92473bf5143d774d8596db02913b6ddc28fc69fc",
+        "color/border": "67c6bf2408dd0fdf2d7976029f18feb6d68b0b4c",
+        "color/input": "ed98cca3716e6ff3535e335b92c8f163a9059ffe",
+        "color/ring": "d4493c5e82dae7311af6bfacfaf97e3b2a78abdd",
+        "color/sidebar": "843c6fb138bec7eb783086f665b388a01b7c02f6",
+        "color/field": "aa41d0a2305f9f99b15b728ebab9a37011ae1271",
+        "color/sidebar-field": "52979d3293b6ed8b88fd357d825b59c9b5c31211",
+        "color/input-focus": "5740c5bf907b0c611fb4f8d01b784d0823d426ce",
+        "color/field-focus": "893656f3fa30016f455fc43f2bf5f0b21b73e97f",
+        "color/sidebar-field-focus": "0e67bfbd7912810e1dc56f779f1483503dad30f3",
+        "color/field-ring": "55261715061c0090e87f6b6ef0d7d6793f54cb8e",
+        "color/field-ring-offset": "a2c37560fae6b12888de698f2a913857a02655b9",
+        "color/cell-ring": "139587f85d93ebb0b3882a3d314c76d825fb4f8e",
+        "color/composer-focus": "9350bfbc7aec3a7bedb12353cdc0acebe0caac6e",
+        "chart/1": "72cd6f8aab4288470c7a600e02e07af9d02222c6",
+        "chart/2": "e85fe1f198dfd14ce2035e3d4fd174d6946ee60b",
+        "chart/3": "e20d479221c28d504832d689f85b3b1168a0bc11",
+        "chart/4": "47d3615c577d56984f272d22ec7a32acc6bff02a",
+        "chart/5": "d6bed19385342e6d11c9365c071c1e56dae38671",
+        "swatch/gray": "08f3a2e0f262fa633fea621cbcf985b98152759c",
+        "swatch/red": "2a1adb73d5aeac18eb92b29be92c88c085a9e0ed",
+        "swatch/orange": "84ac519414213c9cfe6633f178ddf4098e8fc36f",
+        "swatch/yellow": "fa5b9b1bf672cfe068146ec1f8c7c3a30ac8e24e",
+        "swatch/lime": "4e67ae1f88ab3aaef624167abc2a6005bb274a99",
+        "swatch/green": "07099437395a9ae59f0f20dfc68587a9863ee311",
+        "swatch/teal": "eafe5ca56bfa12bcf4af9a3c7470bf3d143529fd",
+        "swatch/cyan": "93dcc357e9a0be6cd85cdc9482adf73f07c72fc1",
+        "swatch/blue": "7fe26ff7af6f71589b6fc53048024dff7c060f1c",
+        "swatch/purple": "6dc40bf7e7f27e4017279e2c701ebeebf0066be0",
+        "swatch/pink": "720ce43d8d4334aed2437a62af9e9052715ec7b6",
+        "menu/gray": "30efe946fd81de4e3c3423c479eef6c91e6ab010",
+        "menu/red": "c9197531379cd7ce01eadc434bba8b4a6eff2433",
+        "menu/orange": "d2e2b5503748c7db3f29640c5002dc13c36e1934",
+        "menu/yellow": "540b2f7799fc018170a482edeff75755148df15e",
+        "menu/green": "8a8143041f3d48cbaec595a3b54ae9653a0767b1",
+        "menu/teal": "7c0d094797881fa8aa9f204558fbcafba314d869",
+        "menu/cyan": "ae79f0346b6899a84729baf56abe645ea15b5d6f",
+        "menu/blue": "4dcaf232de25a62f8ce55acaec4e7b0bd93dc6ef",
+        "menu/violet": "b232f140974899b319604c8a3315634eedeba16d",
+        "menu/purple": "aadc9c2545ad31bf289f3ecfc48dcce09bd06824",
+        "menu/magenta": "3fdc713672973141be3bf80fdcf7d2ed2e9eefde",
+        "derived/warning-text": "437667ffe063345379b5c80800c0ab52bb88affb",
+        "alpha/muted-30": "dfacb76901bbbb65b21c874bcdd7f399f251c65c",
+        "alpha/muted-40": "b20d2a541ac810fa14161884f0d2bed2e906d0ac",
+        "alpha/muted-50": "be84dd62325276c66dac1039860671d201e997bd",
+        "alpha/muted-60": "00dc4cadb8bb9de776e36c0c0fa96280cea5bd8e",
+        "alpha/muted-foreground-40": "850570a3bf8ee8c5ae4f058d3020ca364147b908",
+        "alpha/muted-foreground-50": "59cefd4a9044a9ba84bbf7cd3397d182895f795a",
+        "alpha/primary-5": "86118580547d7618959864d0543fb74680ade190",
+        "alpha/primary-10": "14cef30e5a4f5a0382f9766e3b54dc580bc91659",
+        "alpha/primary-15": "31c8bfb9bf3b2cb2be14e59525f4ffcce1bddc41",
+        "alpha/primary-30": "1dc2859e19fc9f4078435f150d2f347473387b16",
+        "alpha/primary-40": "e306291ff481f5b985519fc89d3ea2c40eaba98c",
+        "alpha/primary-90": "7cbb43113edc98360849a076fb62407310e042e3",
+        "alpha/destructive-10": "ddd1ae6c94b4e160a55e2f6fe45e7187f9dcebe2",
+        "alpha/destructive-12": "5d1709fda02520a2837ea95bcfb809e1da28928b",
+        "alpha/destructive-15": "68e821f16e246d33876c55446a228783a26b3273",
+        "alpha/destructive-16": "92002532d597cb0cb8bc9dc20ab7cf2a6f554ca5",
+        "alpha/destructive-30": "c1f433fa0eab3094e0668bf2e42806588b5ec5c5",
+        "alpha/destructive-40": "26727e05d16dc2bf36611f78acbe84d12bac7d0e",
+        "alpha/destructive-80": "201e71378cd114889406fee944b66143a9442447",
+        "alpha/destructive-90": "a8a8edeb700503d2ee0898c41b459a9772c58505",
+        "alpha/success-10": "4c0b03dc4af52bbce5a3a6a7f54eadc520c3f6f8",
+        "alpha/success-15": "e4cba72e6e32cac7450016900966fa2c39828ee9",
+        "alpha/success-40": "cf69d6f0ff9ac3e73d6d855a601c022ab920a712",
+        "alpha/success-90": "95acde370bb58cd743026dd91c630068a35be77f",
+        "alpha/warning-10": "568caad483358e008764158b656e374e32ba5078",
+        "alpha/warning-15": "16e8b6617869abd596571b77c502ee4110c6a00b",
+        "alpha/warning-25": "fd26b9cdd2102f61ee8835813c8162b721d77c9d",
+        "alpha/warning-30": "7966d11ad404ac5c48fc5b0fd83452f5a0090b9a",
+        "alpha/warning-35": "cd8a7fd958ea72630c37d8431abe9f8b2eaa2168",
+        "alpha/warning-50": "cf38e4d900a3e2641f87b6975a42043af2009d06",
+        "alpha/border-50": "0c209e73baf0558cfbcbc2efb7660d60d373b160",
+        "alpha/foreground-90": "114cf086f3d1614d08b4ed91d5059a16460f6290",
+        "alpha/background-40": "5b0ecda11910a0c8c083101eeb9eeb8d1d4af660",
+        "alpha/background-70": "8f8adfd947422e815f5b4a647b0a34fb4efb1d61",
+        "alpha/background-80": "e6ab57638a49ffd6bd62b72402c86ae244432056",
+        "alpha/swatch-gray-12": "3a90d3464eed4c2154060eae03b7312340241f78",
+        "alpha/swatch-red-12": "9c11a43513c9e5297bd1f07fe915d598fbb6468f",
+        "alpha/swatch-orange-12": "88abe5cd66514a98c9168476d129e0005be67b09",
+        "alpha/swatch-yellow-12": "c3f798cf50057b9f594d151f686fcf09f301f847",
+        "alpha/swatch-lime-12": "8ddd492492bfee6ee68dfe90a188d225d884dcf4",
+        "alpha/swatch-green-12": "b0297ada6609cd0ea6a74bc952bbf0f997059714",
+        "alpha/swatch-teal-12": "b927b4f7c6988020ddd113b53605d4a73a3af350",
+        "alpha/swatch-cyan-12": "eae49f4bf325b3fda295b589247ecbb2c171b625",
+        "alpha/swatch-blue-12": "0998b493316208ce02e3262eeab5f0401c817545",
+        "alpha/swatch-purple-12": "24b3ace78fd4704de741189e7cbdc523c81cec5c",
+        "alpha/swatch-pink-12": "fb739bd474fe58cf34cc46eae627fe3126d48f56",
+        "color/overlay": "779df4920e0d2d33aa73748db652428a388bc80c",
+        "alpha/menu-gray-12": "dd7c2d083d1780789d7f838b8f95a24a6a597ce4",
+        "alpha/menu-gray-14": "88ff0357c5f8d4d6ad0ab054fe5211c91b6e5852",
+        "alpha/menu-gray-22": "4b80dd2e03c7cb0598e58753f6ecfdb7a8454390",
+        "alpha/menu-red-12": "a8d5beab33b254214d984bf3c38300a43a2d91d7",
+        "alpha/menu-red-14": "2182b8b9bf94a28a8564308ddcee2511ec8339a2",
+        "alpha/menu-red-22": "9781df8a229d0690e0413515ea870bceba44909a",
+        "alpha/menu-orange-12": "53dd0782b9f4b1510d41a1d982fbc68c8b90dc40",
+        "alpha/menu-orange-14": "907599f38fee472e7e2d627d166b67f97eb37b5b",
+        "alpha/menu-orange-22": "f462ffd06f2343ce0ac7e51578eaed9a8334b209",
+        "alpha/menu-yellow-12": "f16973d8d62a22017476df58db8db443a46b48cd",
+        "alpha/menu-yellow-14": "012e2f860699b67ad07f0992b56a1605db0eecb4",
+        "alpha/menu-yellow-22": "bf41033a2be5407f682a4940c02b0a29e5c8fc56",
+        "alpha/menu-green-12": "5db6733dd0055ed425645a2956a4cacabce9b9b4",
+        "alpha/menu-green-14": "ade29a4535748a638325c1fadcab4fc0d56207e7",
+        "alpha/menu-green-22": "787dbdb6eae1c3a7aeab68f896060f42051ec2cc",
+        "alpha/menu-teal-12": "cca83afc03c53f63d1f3b46ed209acdd3fb01ace",
+        "alpha/menu-teal-14": "1dd0860f845fc3746b114a9e4464b0a8c5cf07cc",
+        "alpha/menu-teal-22": "c2aeff381f2be2ce4720e32027316a65a5ff89d6",
+        "alpha/menu-cyan-12": "48360b247fea0d3af3e9547b0bbb85d74fabd8be",
+        "alpha/menu-cyan-14": "a6cf2a915e953ccfa2b3fa8d452d68b68ba5b7dd",
+        "alpha/menu-cyan-22": "1614ea2461d8e16f6fe0ab126093a14dae66fed2",
+        "alpha/menu-blue-12": "a3bc71e63a5106475f0dc5f83b4092d8c7a91e25",
+        "alpha/menu-blue-14": "c98907058947a1b0b60bf35cc8835e73da3e3247",
+        "alpha/menu-blue-22": "41d8775542b2eca53dcead5a42cfb3dfbbbb12e8",
+        "alpha/menu-violet-12": "c1cf96a7162f9188dd41b1e3267488d75cd0a03a",
+        "alpha/menu-violet-14": "63358758a175a90b6bc7e65dfd729b8f3a3a239c",
+        "alpha/menu-violet-22": "e7e09a0e3860420ac344e9b28135dd6d332a00f9",
+        "alpha/menu-purple-12": "f733f629120946ce6f62de153bcf621fdf4b6b9a",
+        "alpha/menu-purple-14": "a7d9636f114633f9a335a664344e995ebc2a3bb4",
+        "alpha/menu-purple-22": "fb924fdf2c2ea41b40a34da0ee430598f3161b80",
+        "alpha/menu-magenta-12": "e23b5522269c6e2a18cc8f31ca6411fd1e3e7194",
+        "alpha/menu-magenta-14": "bf82307e9b42c2ede4aa579f490b5ab3949c25d7",
+        "alpha/menu-magenta-22": "5cb6d20868cf11136600f736207ed077fdde80c4"
+      },
+      "Size": {
+        "radius/sm": "5da66fc2b68dec87a2b01739b5b74ee6e058d2d3",
+        "radius/md": "737f22a0444e2f71b0e02db045b89fda2c2d48c3",
+        "radius/lg": "4dc84a393029cc4f5597f782ca8e271d9e1c8b7f",
+        "radius/xl": "8802c5092d82584d1671963fcfa273223e260444",
+        "radius/2xl": "b826bbddc274f367958ff11eeb48d4e172b75df5",
+        "radius/full": "c9d8305b0ffdda02d04162f81ef1b142965bc087",
+        "space/0": "f8073ecff1cf0cf3ea30d19f970f844b99dbac50",
+        "space/0_5": "8fe9bf343fb5662a84c7e7a630bf4af0757c9cdd",
+        "space/1": "91e624ebc6f551fd940380d046b19e2cc428adc2",
+        "space/1_5": "d3e59d37aa12b57fa29ac4623a9e3eb359319e84",
+        "space/2": "5d9e31717c08d7c536725723cabe06e0b75d0ae8",
+        "space/2_5": "b5459d8ebb1279d0aed9db7c660039030f9bbbe7",
+        "space/3": "3f5c50c8370ca7b102a79b0e05c0e0f97aee5186",
+        "space/3_5": "1b078bd423dd4b0d7206eb2f9a3fbac4160d8a4e",
+        "space/4": "70fde7e9462fc4371903cb67e3e0a285243f0f8f",
+        "space/5": "dec616532b091acfadfb9b8b31b575601dd1dd0c",
+        "space/6": "943de530f773666313f51b5d38a37afc35790e04",
+        "space/7": "151095d7f6870627a486c7db08b61bd59d37f158",
+        "space/8": "c7e4a1c7c3d9ddded88b466186e2f6c35d90cf39",
+        "space/9": "f39cd500fd9227bb8d1258ffae2123a5dcdc8138",
+        "space/10": "b0b136927c03b65c81bc711bb6f2309537cd207d",
+        "space/11": "d4685e05f54cc136e35036452612c3edae38876d",
+        "space/12": "183f1de0f9b29cf2921bca3b08931c2186b17873",
+        "space/14": "80e37b26dd1ddfbb12a4bf0edfa1db1c5a4eacfe",
+        "space/16": "2bb3915d63a8c5f138eb94702b07473434864dd1",
+        "space/20": "7e545947182810b634b2ae73caed681621209e37",
+        "space/24": "339eb9a1d4379e00096669b55b8fd56bcea99fee"
+      }
+    }
+  },
+  "styles": {
+    "text": {
+      "Heading/H1": "7e30d64d8a2100b5e030a32b77f814d75e925b47",
+      "Heading/H2": "7863f29d68eecb3ef011ba3054d8b135cb42375a",
+      "Heading/H3": "5955afc79536a27e1a220d6465329f3c24a3f0fa",
+      "Text/xs/normal": "03345162a66b81779c91c736c3416c5c6d3f7232",
+      "Mono/xs/normal": "4e7b22d051ccd2762ee315e6c9201f53c64f8e92",
+      "Text/xs/medium": "74478960f3c0de2314712bd32b4ec977f10e9643",
+      "Mono/xs/medium": "b175d42f3f0f804bd702fed1db260741df8b92c2",
+      "Text/xs/semibold": "cd7ae0698067c23a7144cbc50c86773b7f0f08bb",
+      "Mono/xs/semibold": "ca1b00140fd1801a83ba009cbd063e382f8a939b",
+      "Text/sm/normal": "c2de42b2648113bf926331f518876a84acd3fece",
+      "Mono/sm/normal": "c06f034fcf83207da8bcf93497858402a84ae156",
+      "Text/sm/medium": "9b8fd5d00deea540dbc1dfc306fe4db9afaa8144",
+      "Mono/sm/medium": "e3236bd042b34232181cac5afab1aabae394b434",
+      "Text/sm/semibold": "5e179b2201c09054cd2be6429c4676ad24b18700",
+      "Mono/sm/semibold": "e0cecbe39297df3be416fc62d2ca5e2df9622bf4",
+      "Text/base/normal": "dddce4e06c998bb6c49799a976d177693c45fb85",
+      "Mono/base/normal": "ad9037bea9c36271bfa6e8bf4edc2818a6b2bc0b",
+      "Text/base/medium": "6b2ffe3721d0b83d538e569842e439fb49e394ac",
+      "Mono/base/medium": "e94528c865a47d71ba18fc860f6302b7050bf8c4",
+      "Text/base/semibold": "bc87ff98f288ec4a85de60366a82c0ae190252fc",
+      "Mono/base/semibold": "189f3cf07a084863bdd0ec60c5b113f147f11bfe",
+      "Text/lg/normal": "5092f186dc3c72addcb82a8bcab8a10339dd0258",
+      "Mono/lg/normal": "112786efb2df7a82d21b6182bc57b1f5c3b0bd26",
+      "Text/lg/medium": "d2a754eb8296a129d93549824b77e5cb9ee6a71f",
+      "Mono/lg/medium": "19dfbf41339f5bf3e363d95ce5f2f6fadcd59180",
+      "Text/lg/semibold": "cdf4c3a92228a61f9ceccb576a6b0bb800ebce7b",
+      "Mono/lg/semibold": "a83722e9dd655554e36f81ae2d665a7dc2fe1eaa",
+      "Display/2xl/light": "e319238c4f6eb224da0f15689430e98ff5c72b80",
+      "Display/xl/semibold": "fa85314a42159313b6e00f35b436a7f23d8a3cfa",
+      "Display/2xl/semibold": "0afb5a12ff0641f741310472903b97ab5f97efde",
+      "Display/3xl/semibold": "69180a95af99905ce097a92714d33991ca857bd2"
+    },
+    "effect": {
+      "Shadow/2xs": "6c24b04b1a3a3e40d51b894a05ec17b870df5065",
+      "Shadow/xs": "83da9f7012985280498984531f3523399d0760e0",
+      "Shadow/sm": "dcff164016642d05c6671a38cd225dbe9132dbf5",
+      "Shadow/md": "8456bb5f7995ee9f4b937e0fbd240cd36ae811c1",
+      "Shadow/lg": "acb8d885c13d6f322b3b67ba7b3e2261b663c347",
+      "Shadow/xl": "a17fc322e4c2f5e0fdba422e9b3a12e9347d9794",
+      "Shadow/2xl": "dbbd7f76aa453493b14dce86f83aa63c462767dd"
+    }
+  },
+  "components": {
+    "Button": {
+      "type": "set",
+      "key": "ba42f4bf2dc01445455483a9a150455a5651e733",
+      "id": "6:128",
+      "page": "Buttons",
+      "code": "<Button variant size>",
+      "variants": {
+        "Variant": [
+          "primary",
+          "secondary",
+          "destructive",
+          "success",
+          "inverse",
+          "ghost",
+          "link"
+        ],
+        "Size": [
+          "sm",
+          "md",
+          "lg"
+        ]
+      },
+      "props": [
+        "Label:text",
+        "Leading icon:boolean",
+        "Icon:swap",
+        "Trailing icon:boolean",
+        "Trailing:swap"
+      ]
+    },
+    "IconButton": {
+      "type": "set",
+      "key": "6c87e5cbb088499410b81428c89a85efd2aa618e",
+      "id": "6:165",
+      "page": "Buttons",
+      "code": "<Button size=\"icon\">",
+      "variants": {
+        "Variant": [
+          "primary",
+          "secondary",
+          "destructive",
+          "success",
+          "inverse",
+          "ghost"
+        ],
+        "Size": [
+          "icon",
+          "icon-xs"
+        ]
+      },
+      "props": [
+        "Icon:swap"
+      ]
+    },
+    "Badge": {
+      "type": "set",
+      "key": "241cf28e1e8ac0214e4a46706838afb3a0aa103b",
+      "id": "7:50",
+      "page": "Badges",
+      "code": "<Badge>",
+      "variants": {
+        "Variant": [
+          "default",
+          "secondary",
+          "success",
+          "warning",
+          "destructive",
+          "outline"
+        ],
+        "Size": [
+          "default",
+          "sm"
+        ]
+      },
+      "props": [
+        "Label:text",
+        "Show icon:boolean",
+        "Icon:swap"
+      ]
+    },
+    "StatusBadge": {
+      "type": "set",
+      "key": "1d694048bcadd2abc83e8353204985a657d99bee",
+      "id": "7:66",
+      "page": "Badges",
+      "code": "<StatusBadge tone>",
+      "variants": {
+        "Tone": [
+          "neutral",
+          "info",
+          "success",
+          "warning",
+          "error"
+        ]
+      },
+      "props": [
+        "Label:text"
+      ]
+    },
+    "ColorBadge": {
+      "type": "set",
+      "key": "bd81b005ef9c481a570d2003279c0fdee07555a0",
+      "id": "7:100",
+      "page": "Badges",
+      "code": "<ColorBadge color>",
+      "variants": {
+        "Color": [
+          "gray",
+          "red",
+          "orange",
+          "yellow",
+          "lime",
+          "green",
+          "teal",
+          "cyan",
+          "blue",
+          "purple",
+          "pink"
+        ]
+      },
+      "props": [
+        "Label:text"
+      ]
+    },
+    "ActionPill": {
+      "type": "set",
+      "key": "c8eb52682a62d61c07eed6f939d13448e043adba",
+      "id": "7:121",
+      "page": "Badges",
+      "code": "<ActionPill>",
+      "variants": {
+        "Variant": [
+          "default",
+          "selected",
+          "primary",
+          "warning",
+          "destructive"
+        ]
+      },
+      "props": [
+        "Label:text",
+        "Show icon:boolean",
+        "Icon:swap"
+      ]
+    },
+    "Input": {
+      "type": "set",
+      "key": "8bbf935622d711d381a92f97d2e749cd2b0f0586",
+      "id": "8:14",
+      "page": "Inputs",
+      "code": "<Input variant>",
+      "variants": {
+        "Variant": [
+          "default",
+          "quiet"
+        ],
+        "State": [
+          "Placeholder",
+          "Filled",
+          "Focus"
+        ]
+      },
+      "props": [
+        "Value:text",
+        "Placeholder:text"
+      ]
+    },
+    "Textarea": {
+      "type": "set",
+      "key": "286802ad1275ca1a3996ab452db414f2e9393ad3",
+      "id": "8:21",
+      "page": "Inputs",
+      "code": "<Textarea>",
+      "variants": {
+        "State": [
+          "Placeholder",
+          "Filled",
+          "Focus"
+        ]
+      },
+      "props": [
+        "Value:text",
+        "Placeholder:text"
+      ]
+    },
+    "SearchInput": {
+      "type": "set",
+      "key": "c1bd3c85e5eef274756028425ffe2892957f02ef",
+      "id": "8:38",
+      "page": "Inputs",
+      "code": "<SearchInput>",
+      "variants": {
+        "State": [
+          "Placeholder",
+          "Filled",
+          "Focus"
+        ]
+      },
+      "props": [
+        "Value:text",
+        "Placeholder:text"
+      ]
+    },
+    "Select": {
+      "type": "set",
+      "key": "75381af96e3671b5783c19ba862882eca164fde7",
+      "id": "8:51",
+      "page": "Inputs",
+      "code": "<Select> trigger",
+      "variants": {
+        "State": [
+          "Placeholder",
+          "Selected",
+          "Open"
+        ]
+      },
+      "props": [
+        "Value:text",
+        "Placeholder:text"
+      ]
+    },
+    "Field": {
+      "type": "set",
+      "key": "ba1300e6f1d9a09cebc93efdda68f9ae6343f3fc",
+      "id": "8:66",
+      "page": "Inputs",
+      "code": "<Field label description error required>",
+      "variants": {
+        "State": [
+          "Default",
+          "Error"
+        ]
+      },
+      "props": [
+        "Label:text",
+        "Required:boolean",
+        "Show help:boolean",
+        "Help:text",
+        "Error:text"
+      ]
+    },
+    "Checkbox": {
+      "type": "set",
+      "key": "05d954c0b2143cb00e5462a52c38bf243182f6a3",
+      "id": "8:84",
+      "page": "Selection controls",
+      "code": "<Checkbox>",
+      "variants": {
+        "State": [
+          "Unchecked",
+          "Checked",
+          "Indeterminate"
+        ]
+      },
+      "props": [
+        "Label:text",
+        "Show label:boolean"
+      ]
+    },
+    "Switch": {
+      "type": "set",
+      "key": "616d0af571fd5bb1fdf422f2bc71e9cfd2dcf332",
+      "id": "8:93",
+      "page": "Selection controls",
+      "code": "<Switch>",
+      "variants": {
+        "State": [
+          "Off",
+          "On"
+        ]
+      },
+      "props": [
+        "Label:text",
+        "Show label:boolean"
+      ]
+    },
+    "Radio": {
+      "type": "set",
+      "key": "ea93a60d3b6925064244941f28452b8ded3481cf",
+      "id": "8:101",
+      "page": "Selection controls",
+      "code": "<RadioGroupItem>",
+      "variants": {
+        "State": [
+          "Off",
+          "On"
+        ]
+      },
+      "props": [
+        "Label:text",
+        "Show label:boolean"
+      ]
+    },
+    "Card": {
+      "type": "component",
+      "key": "483e026dd4613522d1771c15c654853f115ed57d",
+      "id": "9:3",
+      "page": "Surfaces",
+      "code": "<Card> with CardHeader, CardContent, CardFooter",
+      "props": [
+        "Title:text",
+        "Description:text",
+        "Show description:boolean",
+        "Show header:boolean",
+        "Show footer:boolean"
+      ],
+      "note": "Detach to put real content in the content slot."
+    },
+    "StatTile": {
+      "type": "component",
+      "key": "e4c6c0d51ccac90d33910462066d640a7f514ca4",
+      "id": "9:26",
+      "page": "Surfaces",
+      "code": "<StatTile label value sub>",
+      "props": [
+        "Label:text",
+        "Value:text",
+        "Sub:text",
+        "Show sub:boolean"
+      ]
+    },
+    "Separator": {
+      "type": "component",
+      "key": "a525f60aad997cc159b4e6c3dbe24028c65632cd",
+      "id": "9:30",
+      "page": "Surfaces",
+      "code": "<Separator>",
+      "props": []
+    },
+    "Alert": {
+      "type": "set",
+      "key": "d00f74e18786757fbe5f700f542094751dc62c9e",
+      "id": "9:55",
+      "page": "Feedback",
+      "code": "<Alert variant>",
+      "variants": {
+        "Variant": [
+          "default",
+          "destructive",
+          "success",
+          "warning"
+        ]
+      },
+      "props": [
+        "Title:text",
+        "Show title:boolean",
+        "Description:text"
+      ]
+    },
+    "Tooltip": {
+      "type": "component",
+      "key": "120939a68197ffecaf08fa1f2988d711882cae9c",
+      "id": "9:56",
+      "page": "Feedback",
+      "code": "<Tooltip>",
+      "props": [
+        "Label:text"
+      ]
+    },
+    "EmptyState": {
+      "type": "component",
+      "key": "d968a793f74d7d74d325b829cb4a3730a18fec05",
+      "id": "9:58",
+      "page": "Feedback",
+      "code": "<EmptyState icon title description action>",
+      "props": [
+        "Title:text",
+        "Description:text",
+        "Show action:boolean",
+        "Icon:swap"
+      ]
+    },
+    "MenuItem": {
+      "type": "set",
+      "key": "4727d4fb78fe19b1a83180da0945d8b7a6b33f03",
+      "id": "10:22",
+      "page": "Overlays",
+      "code": "<DropdownMenuItem>",
+      "variants": {
+        "State": [
+          "Default",
+          "Highlighted",
+          "Destructive",
+          "Destructive highlighted"
+        ]
+      },
+      "props": [
+        "Label:text",
+        "Show icon:boolean",
+        "Icon:swap",
+        "Shortcut:text",
+        "Show shortcut:boolean"
+      ]
+    },
+    "MenuLabel": {
+      "type": "component",
+      "key": "4904b578a31707042a9c227ecd1f1b44cfb8562b",
+      "id": "10:25",
+      "page": "Overlays",
+      "code": "<DropdownMenuLabel>",
+      "props": [
+        "Label:text"
+      ]
+    },
+    "DropdownMenu": {
+      "type": "component",
+      "key": "d162972861be0b761fdb34c17b1a8d1a6af7ca0b",
+      "id": "10:27",
+      "page": "Overlays",
+      "code": "<DropdownMenuContent>",
+      "props": [],
+      "note": "A composed example; detach to change the items."
+    },
+    "Dialog": {
+      "type": "component",
+      "key": "02dd49537bf9fbc53091cbab35247063bc69d46f",
+      "id": "10:56",
+      "page": "Overlays",
+      "code": "<Dialog> content",
+      "props": [
+        "Title:text",
+        "Description:text",
+        "Show description:boolean",
+        "Show body:boolean",
+        "Show close:boolean"
+      ]
+    },
+    "DialogOverlay": {
+      "type": "component",
+      "key": "65a970ae2f2c93a13a1d343fba02e55e2b869e71",
+      "id": "10:81",
+      "page": "Overlays",
+      "code": "<DialogOverlay> bg-black/50",
+      "props": []
+    },
+    "TabItem": {
+      "type": "set",
+      "key": "00af4940169c6109509631f170ca02663528fd3e",
+      "id": "14:6",
+      "page": "Navigation",
+      "code": "<TabsTrigger>",
+      "variants": {
+        "State": [
+          "Active",
+          "Inactive"
+        ]
+      },
+      "props": [
+        "Label:text"
+      ]
+    },
+    "Tabs": {
+      "type": "component",
+      "key": "01018863b23e6c1ad7893dce26133d202c7e33ea",
+      "id": "14:7",
+      "page": "Navigation",
+      "code": "<TabsList>",
+      "props": [],
+      "note": "Four tabs; detach to change the count."
+    },
+    "SidebarItem": {
+      "type": "set",
+      "key": "832119a1395254748e2b9f2217893045fb7593b3",
+      "id": "14:55",
+      "page": "Navigation",
+      "code": "<SidebarMenuButton>",
+      "variants": {
+        "Level": [
+          "Top",
+          "Sub"
+        ],
+        "State": [
+          "Default",
+          "Open",
+          "Has active",
+          "Active",
+          "Group"
+        ]
+      },
+      "props": [
+        "Label:text",
+        "Icon:swap",
+        "Show count:boolean",
+        "Count:text"
+      ],
+      "note": "Six combinations exist: Top x (Default, Open, Has active), Sub x (Default, Active, Group). Green tone; recolour with menu/<tone> and alpha/menu-<tone>-12/14."
+    },
+    "Avatar": {
+      "type": "component",
+      "key": "e422acf664930f21a629e30b894cda3247e2127c",
+      "id": "14:56",
+      "page": "Navigation",
+      "code": "<Avatar name size=28>",
+      "props": [
+        "Initial:text"
+      ]
+    },
+    "Sidebar": {
+      "type": "component",
+      "key": "1b57552ddddd3e79a8bb330b1b484301bdf18db4",
+      "id": "14:58",
+      "page": "Navigation",
+      "code": "trf-app-shell AppShellLayout sidebar",
+      "props": [
+        "Org name:text",
+        "Subtitle:text"
+      ],
+      "note": "256 x 900, the real default menu from services, Sales open on Invoices."
+    },
+    "TableHead": {
+      "type": "set",
+      "key": "18476b4dcff63b84b106751869a8be975916481a",
+      "id": "16:10",
+      "page": "Table",
+      "code": "<TableHead>",
+      "variants": {
+        "Align": [
+          "Left",
+          "Right"
+        ]
+      },
+      "props": [
+        "Label:text",
+        "Divider:boolean"
+      ]
+    },
+    "TableCell": {
+      "type": "set",
+      "key": "02e7c82c21634e08f48c8a72c4ac30adf53caf30",
+      "id": "16:37",
+      "page": "Table",
+      "code": "<TableCell>",
+      "variants": {
+        "Type": [
+          "Text",
+          "Number",
+          "Muted",
+          "Status",
+          "Footer",
+          "Footer number"
+        ]
+      },
+      "props": [
+        "Value:text",
+        "Divider:boolean",
+        "Row border:boolean"
+      ]
+    },
+    "TableExample": {
+      "type": "component",
+      "key": "797650648001d90e34f616522f12ee7eec4e20ba",
+      "id": "16:38",
+      "page": "Table",
+      "code": "a sales invoice list",
+      "props": []
+    },
+    "ShellBar": {
+      "type": "component",
+      "key": "19e7688d922618119124b23fb4e9a359b1692189",
+      "id": "17:2",
+      "page": "Page layout",
+      "code": "trf-app-shell breadcrumb bar",
+      "props": [
+        "App:text",
+        "Section:text",
+        "Leaf:text",
+        "Show leaf:boolean"
+      ]
+    },
+    "PageHeader": {
+      "type": "component",
+      "key": "7e8896955633348cbab239ceea9ae55a1009ffe8",
+      "id": "17:10",
+      "page": "Page layout",
+      "code": "<PageHeader title description actions>",
+      "props": [
+        "Title:text",
+        "Description:text",
+        "Show description:boolean",
+        "Show actions:boolean"
+      ]
+    },
+    "RecordHeader": {
+      "type": "component",
+      "key": "1810ca0e75fa92f2098199af404c22a0325c8752",
+      "id": "17:33",
+      "page": "Page layout",
+      "code": "<RecordHeader title badges facts>",
+      "props": [
+        "Title:text",
+        "Show status:boolean",
+        "Fact 1 label:text",
+        "Fact 1 value:text",
+        "Fact 2 label:text",
+        "Fact 2 value:text",
+        "Fact 3 label:text",
+        "Fact 3 value:text",
+        "Fact 4 label:text",
+        "Fact 4 value:text"
+      ]
+    }
+  },
+  "templates": {
+    "$comment": "Frames on the Templates page, 1440x900, built only from library instances. Duplicate one as a starting point.",
+    "List page": "18:180",
+    "Record page": "19:1484",
+    "Dashboard": "19:1826",
+    "Dialog over page": "18:691",
+    "List page (dark)": "18:1132"
+  },
+  "icons": {
+    "$comment": "Lucide, 16px, one vector named 'stroke'. Import with importComponentByKeyAsync(key).",
+    "Archive": "b0162beee4f982079ab75d04e58636353a195dde",
+    "ArrowDown": "d04058bc83f9d095ed2ce460e3dacac305957e09",
+    "ArrowDownLeft": "3e623d16bb101ef5fcd3841ff30e6b5077e51cb1",
+    "ArrowLeft": "2d54b03f72d2ab76ed5b79536978d2a40111c4ee",
+    "ArrowLeftRight": "7d1123af021cb8e82dfb86fcd6d34e237453594d",
+    "ArrowRight": "0dcc5b6ccea2d031f3ceb50c925a27e842d7ae2c",
+    "ArrowRightLeft": "a334b068276a101120d8d39daf1c8e12e7d958c8",
+    "ArrowUp": "e1be5c27b210e6c383180c86f038cf31d2d5390c",
+    "ArrowUpRight": "08f0001aeada64e5bc1f476529aaa611f4d62ef0",
+    "BadgeDollarSign": "1ebfaf95bb67062972bf27c53dc24f678725b8b5",
+    "Ban": "a072b35aa6f2083aae5000e94b82a672b34b7324",
+    "Banknote": "ba204ebb9e0c3109f0e4d3faa9e2a275b5acff6b",
+    "Bell": "d5cd2144f3f568db7d87ce9371f7372afc5e737f",
+    "Bold": "5f308e7bd580fc50c1ba05bccb94087abbe5a891",
+    "BookOpen": "ec5d51bd97e25637ef8150bd344941dfaa8f764b",
+    "BookUser": "509534050eac992348b4c0aee8ba95d5b76bea39",
+    "Bot": "af3368a0f89523aaee2df9d3e6124ceae177d5aa",
+    "Boxes": "e3f9a845d9c0012aa656ca88e718356fc0851f87",
+    "Briefcase": "7b72762a4c19db041dab6db69aab3f4a39ddeb9d",
+    "Building2": "2c4d413784e1e53e48ba0cd9e33e79ca447483fa",
+    "Calendar": "465766b54483d85f27c17180e00e301b8352e26b",
+    "CalendarClock": "bedc457ec4b389dedd6d82d01eb602e1ab012108",
+    "Camera": "73426fb1e4a516deec12a19c4e49c7b3d220d427",
+    "ChartArea": "f7d578b01d44bcb0d8f1f70a32272e6d6eb2ba8c",
+    "ChartBarBig": "c91e49b635d08ac23b1ea94bbf3af2285bba111c",
+    "ChartColumn": "f7ac3db905e933e5bf25bd7a4e78b09b29a5beb7",
+    "ChartLine": "0c9a568e2634245a44939a2431fe0163ac31108a",
+    "ChartNoAxesColumn": "6d5424bc3165ddfc26565274ea655ee84c0554db",
+    "ChartPie": "3ed23a0ac7587911542c5f459c2b7d3c0ecfbbe3",
+    "Check": "0672e113271557650c7466c26eee30cc13d51381",
+    "ChevronDown": "32898d04b8f90f30312c79a873cc68da010e5c64",
+    "ChevronLeft": "92d7f4c7177c8448011fa68032369ed0e41c6d2e",
+    "ChevronRight": "d13f09a58b0e3502334373f0360f02cb0729302a",
+    "ChevronsUpDown": "ab182badebca8e242b630f3016c43e053f8f8dbe",
+    "ChevronUp": "a74a29bc29fefa658806e9b1b71f362129781d37",
+    "Circle": "e432d21a33a17bc64ba2fbe3e3eed07f40f63a03",
+    "CircleAlert": "a2266ece9403d46b9e044a9935c735828232b565",
+    "CircleCheck": "9548f41d021cd1bfc16afb8fe556cba217f8b6ff",
+    "CirclePile": "854ebc4fd8359b7bbe1a6c9ec3bd7094e194f7bb",
+    "CircleQuestionMark": "c56cb60a66061de947d405516ae24c4eb9273a2e",
+    "CircleX": "2c7ae1106d19059a55256fa73d25f660256adc72",
+    "ClipboardCheck": "a91334e6de2fb578e3194db68d81ebae0493dd39",
+    "Clock": "1619b11b11645051c5716a2f59d3c61df4416c37",
+    "Code": "90a9e8067fb1aabc6810d008e27447f0d53035aa",
+    "Coins": "25c7c230d385a5c27246a98fb98cb860508c919b",
+    "Columns3Cog": "dae8017f0c96019a160ac2a8a466bf80ac34c40a",
+    "Copy": "15451cca3a05cc715cbbbe4c14633024a2af6d60",
+    "CornerDownLeft": "ce80e1cfb18cc32fd3da8c67f308ad8b5b9fec09",
+    "CreditCard": "d194d92b5e5db0ff00874538cc0095f1d11f3738",
+    "Crosshair": "e89c81e1cf0a8a0bc56a6dd1a98b630f9514d855",
+    "Delete": "71e8708175219831a08515657f4b003da01350a4",
+    "Download": "2a74fb6f717affe5f8ac1c239a1caf315d893f4b",
+    "Ellipsis": "8e4509c57f78343fdaea8b685266145fca1bc7ea",
+    "ExternalLink": "000fa3ad345ab725843d7534cb5d73e76dfb237f",
+    "Eye": "1f535177c732c5eddebb596bd3ab6d96363684dc",
+    "FileDown": "e35895311106c07df8be55ac310e6a4545740459",
+    "FileExclamationPoint": "42dba0453304e730b5acd536f21168df906b6d48",
+    "FilePlus": "328b23f5c7a2de25ec8751f24684425199639141",
+    "FileText": "1dd71cb0e50e1563ffcdf97d7777d0dd2c3d257b",
+    "FlaskConical": "36aea6f5fd7d5e24054c3c369c22472abba8cb8d",
+    "FolderPlus": "a6aca9609712df78d2b78c0c3355c5aa56940d64",
+    "Footprints": "2aa21c8de5bf1fc7b3af3cc09f31919d8e45f6c8",
+    "Funnel": "9afedb560e08dfc892297a02def958d155aeb0f3",
+    "Gauge": "c276950fedf04f15e5383ee23b99b762c903467a",
+    "Gift": "46ca2722b9a2ef4320579bb2ec0eec2c753ba048",
+    "Globe": "b78fdc8b8ee36d3be4c8f072bc732cd29db28ab2",
+    "GripVertical": "8b0d445abca43bbbb23ef5e27d11ed0ba830d942",
+    "Hand": "74a19f5cc0328a40912667301cb8434c72e17740",
+    "Handshake": "15b8aaa3d41aac440e94edc44e74c4455f03da43",
+    "Headset": "1e91776d3873cb7f98e8f0d614a761f9620deea0",
+    "History": "d4a5cac03ae9fba46a059ccb6b0954fad0248e0b",
+    "House": "5c86f5d5d8462727f8cd3dd5e1cf466aa2f4e3fd",
+    "ImageOff": "657cdb5aa02127aefbe5e69b58bb13152d50c230",
+    "ImagePlus": "60c2cdda9ab63e705399760c748c88249dc9ede3",
+    "Inbox": "49c67c0673099c011f81eda7401251d0905fb15f",
+    "Info": "74b1019e87e36410c1c2598ead3cfa6d9eddd9ea",
+    "Italic": "7aedf2e74cb5470c206c9517ddfbdb7168db8718",
+    "KeyRound": "d169c0af8350bba118975c8b42ae68cfec751368",
+    "Landmark": "23cf11284665d77c918bcea35b3df83bdac029f9",
+    "Layers": "153be96f6b1f26fd7e9428b949435b1ee6c97a96",
+    "LayoutGrid": "5a9acf8a6b70c9f9b30359317477d39c811339c8",
+    "Lightbulb": "f5bf6e25755d5e6ede46330ddedbc570c582480d",
+    "Link2": "ae4559c0f06351006659eabfd21cb27f7dad05e7",
+    "Link2Off": "549fdc79e9638704b36e9ac1e19d06977a9d23db",
+    "List": "4f7b55e3d4e87f1a60faa76af7c8b61f1a6e3803",
+    "ListFilter": "160a5d1b28eecc33f77d443be6baca60463fb59d",
+    "ListOrdered": "fcb95e5965624859f7994d52e873fefbd5401773",
+    "LoaderCircle": "0495975230f4ec2ca9b851a71cf9c2190d0201d9",
+    "Lock": "7f613baa2789c9e495aa7b95ac9809e60c7bb4fa",
+    "LogOut": "8ef1d50f7e2c35e23d33812f0e734705dfa22605",
+    "Mail": "982a7a2458a1dd19a321184ba44eddaf7848c307",
+    "Maximize": "f5226fd13b5cd69b268db82fe9544a9d27babfed",
+    "Maximize2": "22e0ea365d41d777f3d771edfdf73e8ee556aa59",
+    "Menu": "36c952c5bd9da48530ac7845a76064aba15b7a11",
+    "MessageCircleQuestionMark": "cac3aca582d2c9953e5022fd1700763c0014a22e",
+    "MessageSquareText": "5b13b8796feb6e037cfdf77f3d6c7f45e43f83c8",
+    "MessageSquareWarning": "592087b7f6e55876242825a463fbd8c30120a4d0",
+    "Mic": "8749342df1f9815c84e2ddf6b679d1f9f8eb355b",
+    "Minimize": "567badf0d5a5c310a7e78440f7c5a139f793df85",
+    "Minimize2": "2600348106eb117157c261430939a8b3e2c65f0c",
+    "Minus": "64f192b778dba391c92cd55c7701cb847f2356e4",
+    "Monitor": "d88fa30fc30f5e6394d22f394890e19602df951e",
+    "Moon": "a63139dda1e5bc280f649377640605ef474d0ed7",
+    "MousePointerClick": "cb646d2e88e8c30e43cf481d14b9aa273a0eedee",
+    "MoveRight": "0d41ad857231f5ebe895c1c4ada5355fbbe43c4a",
+    "Network": "e48b2b9b08bb5bafe7ffb0a6a60e0fbfaf304c11",
+    "Package": "9bc4f2e372584e8d1d76eb925f5282c2c6520f3e",
+    "PackagePlus": "b8aa85d2d70282c4d29eda96568cff21da54a672",
+    "Palette": "7cb0d043fa407829a626ad6f5aa78b651656d94f",
+    "PanelLeftClose": "25eead6c8a4dd63d6ca8c91605afdb553d89fe6a",
+    "PanelLeftOpen": "88fdd13841993ad0a986e68fc59ef34419b5e2da",
+    "Paperclip": "bd29c611de2973141fa738128f0416d525e8f0df",
+    "Pencil": "0e5c0e7d8c3bc1aa124de963a5976790795a2151",
+    "PenLine": "8d261e60cb2b2e79ae3aa6f202b6617ae6855bf2",
+    "Percent": "7a58293a013d77fef3d216dae8bf1f0d90df0603",
+    "Phone": "d76e258de078736b2a613332f21d2031f77e2d04",
+    "Play": "336257b6c021dceca4de6685ca39b3db31347173",
+    "Plus": "8cb82f03efc93a04fcf55ca35ee213071c9ff38e",
+    "Printer": "d1bbe48f0a69b5bdd4314da718d863d9747fb42e",
+    "QrCode": "94d79fc1a8734c8eda5694f0f2a24d9cba3d077a",
+    "Quote": "7ead45dcc608fc8e8dbceadb0b0def58b65e91e7",
+    "Radar": "0faaa71d21ad7e373f615f87e666c18e3adbfd86",
+    "Receipt": "6559d21818c87350099320d1616fa9cbfb1b9d33",
+    "ReceiptText": "dfee7c8705dc4fd1b8332c6498c2c1b5101ced52",
+    "RefreshCw": "c6596a212bd3cb146c88d63dc89796296f974499",
+    "RotateCcw": "06d2aca1b6d90ad342e4f68f1b2704f8fa158d8c",
+    "ScrollText": "55b2f086c4265f85b2e0d9e844a680e7c42e185b",
+    "Search": "7e7a2c60dce0bce6ca932e929f7eb3629b2088ef",
+    "SearchX": "131cff2d480795605c8a544ea99809dd5d5f1f5b",
+    "Send": "d5ef6c20e4d14a8fad4ab794d7db9335aab90960",
+    "SendHorizontal": "c304d18adb59ef0759989bed8ac84474f054c201",
+    "Settings": "af967eaffd53211edfcf0b5126d2a7f1db545f8b",
+    "Settings2": "cc8a2c2f51365d10711ef176aa8d3ad26a0da8b9",
+    "ShieldAlert": "acc314ce242c898023dc0db48e5fba2b9d58f848",
+    "ShieldCheck": "d01a0daf0f32dfc55b01937daea57c4a71c50a2c",
+    "Shuffle": "7f12c9e5eb804d77bc9f8262790bd9adcca884c2",
+    "Signature": "1c9a83dbb383bcf6f9ecc9cae20d856f4d24a760",
+    "SlidersHorizontal": "9a603d22cd326703b71b500799bd46343c0e3bf6",
+    "Sparkles": "5300942ed25cc33ccb7cf0066faff035d7d9c518",
+    "Square": "368ca60709d7f9976d501882e6f25accde2e85bd",
+    "SquareCode": "2675d530d4c7cb8087f1a8575be68bf34614fd11",
+    "Star": "db95e237a43e420e1b39732be246333998d06dc4",
+    "StickyNote": "3a3ce18e06f9a3d92bc3c3fa167bdada97146638",
+    "Store": "7702a89cf0c3b6502ea41e6acb68d7815aaabebd",
+    "Sun": "4e8268b711ed87daaed3a62a91bb5ca6b7ddbc1e",
+    "Table2": "6034c9de4baba98e18ebb6df9864933332d76b69",
+    "Tags": "2527de95b4188bbc5b1677102cb06bded53a6528",
+    "TextAlignCenter": "1e39b1504c96abf6b62967efce3bf8a0599689a0",
+    "TextAlignEnd": "1496e5f1c8c9072e454ebeee8fb86548441227fd",
+    "TextAlignStart": "e67b9cb7c5c8dfd01f75fc0147adef11b2f4bd2c",
+    "Trash2": "0c02e369e118ddc54cdaf6219e69f4a6385a542a",
+    "TrendingDown": "cf7d4385bac202c9c61134b056391b4ddd2f7154",
+    "TrendingUp": "757c7886432b2313b7094bc617178db9eaa0d1b3",
+    "TriangleAlert": "2b6099b60987cd49034a6952b4c97ef6ec6b0666",
+    "Upload": "1edd9dabbfc5748eea19ba8c04879bb40828b992",
+    "User": "483eb7b825f725dab9a2e8ef2ee8bce2bd57cda2",
+    "UserPlus": "380f5ae03178b11c245c5a7712ff55fbefd87564",
+    "UserRound": "02798bdb077e84ce58ee03248915b3d16b9e064f",
+    "Users": "c9372dc6d1157d4f9ea4f281133f8c210af244ac",
+    "Volume2": "eedc6bfd36f8512f143f0126ebed341c89bf8eaa",
+    "VolumeX": "9f5baa00143237baed6838bb8eaf16566261a67f",
+    "Wallet": "e2f9c3653eb9baae5be0e453ba9b7c8f34057d26",
+    "Warehouse": "c0523a4610769e80485a8dee90c8e61975217843",
+    "X": "5f11a8e484aea0e8a1bc256f760dda0f32f1dec2",
+    "Zap": "63f429b1a469aba9406584078c35cbecd4afbe69"
+  },
+  "mobile": {
+    "$comment": "Keys of the TRF Mobile iOS and Android kits (trivisapp). Same import calls as the web library; how to use: docs/20-figma.md, section Mobile kits. Component descriptions in Figma name the trivisapp file and values.",
+    "builtFrom": {
+      "app": "trivisapp",
+      "version": "2.3.0",
+      "expoSdk": 54,
+      "builtOn": "2026-12-03",
+      "sources": [
+        "src/constants/theme.ts",
+        "src/components/themed-text.tsx",
+        "src/components/glass.tsx",
+        "src/components/chat/*",
+        "src/i18n/translations.ts"
+      ]
+    },
+    "ios": {
+      "variables": {
+        "$comment": "Import by key: figma.variables.importVariableByKeyAsync(keys[collection][name]).",
+        "collections": {
+          "Color": {
+            "key": "a27269af069471cf0ee8937bd15a4baeb9cc18e7",
+            "modes": [
+              "Light",
+              "Dark"
+            ],
+            "count": 44
+          },
+          "Size": {
+            "key": "23febb7b79269f5e9ea9ad68d19683a6b8421679",
+            "modes": [
+              "Value"
+            ],
+            "count": 20
+          }
+        },
+        "keys": {
+          "Color": {
+            "color/text": "bf9c8b6c4fe2a673a2426a328516c399b380e5c7",
+            "color/text-secondary": "af2d5b764899105cb58601b7039b3e0dcbb64bfb",
+            "color/background": "3a39a464b776c6c111c51da191dee59a2fc784d4",
+            "color/background-element": "9ed40a8b1ff66837a2b71df50e180e69e9592577",
+            "color/background-selected": "96630255bc9df19b3774f7b69cdc54e71f2324ac",
+            "color/brand": "dae78e8c9337c1faccb329617270959aba64fca0",
+            "color/danger": "2465c9ea96e4dcd7970201c778fef3fa56e71078",
+            "color/success": "0919a5bcebca2d8b42e4474cc685a199968264c3",
+            "color/on-tint": "a21271ec6cc5c52bfbc0d5f193d9ec87a39d3bba",
+            "overlay/veil": "3e0245b0348e46919a7d9a96a862d94f56c18b3b",
+            "overlay/chip": "9df77c2b6c17d6887b18ace2115e4a335d33c167",
+            "overlay/success-tint": "006eb5bba40b6f6e5da1659d40933a8d1cae654f",
+            "chat/error-bubble": "20b4e86d0c2eddcfec8dec0d399030b6e19fefb4",
+            "chat/error-text": "c159335e55d524a23fb1321d96b9a3d7e96169ed",
+            "camera/shutter": "71a2aa6e0b26e9fa6b4c49027aad3bf79d2778d6",
+            "chart/1": "f81b41f732b070c92afedfe2c129644b3ddd11a3",
+            "chart/2": "5b7407a05735b6af2fc6a2d9413a4c21569b4f82",
+            "chart/3": "832aba85eb808b532b137ea719cb21896eed9ed0",
+            "chart/4": "023d2a03b8051a9ecfec9dc689d43c2ca497fa11",
+            "chart/5": "f43875fe58fcefacecd65b4251bb4014fccd1636",
+            "avatar/red/fill": "140c46fc1614ee6cb8f93558b975f1a583feefa7",
+            "avatar/red/border": "5f2cf07420663ea278b84de548ab1fcd6099de24",
+            "avatar/orange/fill": "28db740e53fc04c8080b63a4f4a64cce4983bff9",
+            "avatar/orange/border": "02af74f70505c4260e10ce52283f2a48cad09976",
+            "avatar/amber/fill": "521f0c2a84eca138a3d46d480c31683fe31824f7",
+            "avatar/amber/border": "847f545c21a579332c09820a64f27e5c5c7f9ae7",
+            "avatar/lime/fill": "9559e2b8a924358e73edae5b66be723bce66129f",
+            "avatar/lime/border": "0d77ca332eeadde83c059f9d0ba3165cb4e60980",
+            "avatar/green/fill": "8bfc687d951a93026fe417d55cd7ab8bfecddd04",
+            "avatar/green/border": "9ed4fc758e8d11e6e461eb00e1aa00aef494855d",
+            "avatar/teal/fill": "76340dffb0467068b189cceed5b1d616b837a847",
+            "avatar/teal/border": "215cb873f78687321085e7c5b416d737d5a5b142",
+            "avatar/cyan/fill": "1dce57077fd2990a30d6ce3ad9916dd24a480dda",
+            "avatar/cyan/border": "1489326548539e3b11c795764ff8c5fc0ccae876",
+            "avatar/blue/fill": "4f3003dce1eed9c923a1486383b9aa8f93511947",
+            "avatar/blue/border": "f0e944f9cefc5bd10df90ef81a1917903cff7294",
+            "avatar/indigo/fill": "28ee6cb8939a3f2da0002031c16fba9e94435806",
+            "avatar/indigo/border": "6f8c0b0062dd54fc15383ed0e5a7b3b8db1d7e83",
+            "avatar/purple/fill": "c4dee16d2919839251148375db2be0e6e76f0e15",
+            "avatar/purple/border": "d4d5663b81559ff0e963c4f9a43a91c5c7b88666",
+            "avatar/pink/fill": "0051b5a86ec8fda29434964171813ebb418db306",
+            "avatar/pink/border": "2552723d5f60ca32a5a006f8dea0c2439ec7ea54",
+            "apple-button/background": "4f63384ff9ed5b1305840e4130a9f99f67c21ae0",
+            "apple-button/foreground": "0049721805481610aed1851ce57068cd99e9e3a4"
+          },
+          "Size": {
+            "spacing/half": "ef8d6fa861d02cabe447567bd3436c95cc19f918",
+            "spacing/one": "2ff9f48e2d425b0cfbb23e76b685d513d08495a7",
+            "spacing/two": "52df150bb1172c31cbc7c8ef4697aad58417b3c1",
+            "spacing/three": "474e4826718993f0d45f93ff50b8f125544b6234",
+            "spacing/four": "0c7d5bcd16664057fc817c4e435842f2b3f56d55",
+            "spacing/five": "c7d49f585c98581d1674c82d0e0001de05b58a85",
+            "spacing/six": "b06c62b239c8229172ef9c9a5bca697bc8450d46",
+            "radius/sm": "88d15cda506ab703fc58d554bd3714d07a8610e5",
+            "radius/md": "8d8d9c6eeccc9089eef71ef1dfca1e2fe59b994d",
+            "radius/lg": "07560f869d79bc127dd2a7cabe2cc2799ea569f4",
+            "radius/pill": "9a1cd83f2049fe9fe9e0bee60bc35ac3bab0cc11",
+            "icon/sm": "18d2bd98dd2970a4ef7ff7e61e355bfdd5160268",
+            "icon/md": "3c09391df62a33ec5efb74181770d3bdc9d3f28e",
+            "icon/lg": "e6dbde45d3b464cad331e9726843a77410281c69",
+            "size/control-height": "1479aad30b6b3efa068da5a51f7a011543a9ef55",
+            "size/row-padding": "bd22781f4ba5d0b067d3dd58f6dfd4b62a138dfd",
+            "size/doc-row-width": "5d6d4eb89ca21ff1adfc15ae715e621cc562a69a",
+            "size/attachment-width": "89032bb247ad101a7b11a6e43d9372ff7eed3d79",
+            "avatar/row": "8d0b6e47daa71f0ee3d76ed8818207806c83d9f1",
+            "avatar/header": "e203d585f6df114ac00844d2404bf10bbb5182af"
+          }
+        }
+      },
+      "styles": {
+        "text": {
+          "Title": "986582189d17fe881e16e87c25bd55744f0847b6",
+          "Subtitle": "a2f7c59461fad71a65a5cd864c5bc0a2215adf2c",
+          "Heading": "0568c962de4deae7fe1d9ff9712f24abc34d47cc",
+          "Body": "34c0b9aaa976466ec3fbbc5179051d8aee14c0d5",
+          "Body semibold": "f78741bc256ac4e358754f7ae04b3489d8536f42",
+          "Prose": "d73646ffb29669e722ae321f2e3ebd605d51b425",
+          "Message": "28bc8f82a2fd443a8a2695452c5571c65f41912f",
+          "Button": "a1e5f941f794e465b590a7d008079db4f1a9643d",
+          "Input": "6ddb855dc6477f1f096f11e0ec08beb8dd701098",
+          "Error": "94c516d4a50d3c8eace57e5666b43e6bad8c5ba2",
+          "Small": "86673275edb39af21df79e102400a36b5df26c3f",
+          "Small light": "e235c6242a0badbc78b0d558eee846be80d80003",
+          "Small bold": "f65d5e93b8685cbfb4a6a3d8e9411e0d46d1b8c1",
+          "Link": "5e2378a2c2b96ee890bf7d9ed0ec8c07fbfdada4",
+          "Tag": "730edeaf1f0f417c368214a76fe46b5de2cb89eb",
+          "Code": "f87070e73d83108ce70d6d332e7c48330fc72433"
+        },
+        "effect": {
+          "Glass/Regular": "1297d0ad46dd514a90a9ff1fa10e047e49dbbd76"
+        }
+      },
+      "components": {
+        "iOS/Status bar": {
+          "type": "component",
+          "key": "3bce4fd14869090511cff67680604f3a09a82b84",
+          "id": "8:4",
+          "code": "system chrome, 402x62",
+          "props": [
+            "Dynamic Island:boolean",
+            "Time:text"
+          ]
+        },
+        "iOS/Home indicator": {
+          "type": "component",
+          "key": "25bbb14bfa1411e56982ab48b68fdaeb5c2bd374",
+          "id": "8:17",
+          "code": "system chrome, 402x34"
+        },
+        "IconButton": {
+          "type": "set",
+          "key": "cdb4b1f28bde1643a25ea4cdfeaf4e5a85c9a2c2",
+          "id": "8:33",
+          "code": "glass.tsx <IconButton sf feather tint dimmed>",
+          "variants": {
+            "Style": [
+              "Glass",
+              "Brand"
+            ],
+            "State": [
+              "Default",
+              "Dimmed"
+            ]
+          },
+          "props": [
+            "Icon:swap"
+          ]
+        },
+        "GlassButton": {
+          "type": "set",
+          "key": "ad33aae81d92f074c0367105daed9efbef7c1133",
+          "id": "8:40",
+          "code": "glass.tsx <GlassButton label tint>",
+          "variants": {
+            "Style": [
+              "Glass",
+              "Brand",
+              "Danger"
+            ]
+          }
+        },
+        "Chip": {
+          "type": "set",
+          "key": "cb5b2c38fe80be6809c8569b5c6027474a283f2e",
+          "id": "8:45",
+          "code": "glass.tsx <Chip label active>",
+          "variants": {
+            "Active": [
+              "false",
+              "true"
+            ]
+          },
+          "props": [
+            "Label:text"
+          ]
+        },
+        "GlassRow": {
+          "type": "set",
+          "key": "265e1511d52db48b493b5c5c2c214c168bc1ef1b",
+          "id": "8:58",
+          "code": "glass.tsx <GlassRow tint selected>",
+          "variants": {
+            "Style": [
+              "Default",
+              "Brand",
+              "Selected"
+            ]
+          },
+          "props": [
+            "Icon:swap",
+            "Label:text"
+          ]
+        },
+        "OptionRow": {
+          "type": "set",
+          "key": "6600312e4d7bae2b98aa1f05a093cb71474d5ede",
+          "id": "8:75",
+          "code": "glass.tsx <OptionRow>",
+          "variants": {
+            "Trailing": [
+              "Chevron",
+              "Check"
+            ]
+          },
+          "props": [
+            "Icon:swap",
+            "Label:text",
+            "Detail:text",
+            "Show detail:boolean"
+          ]
+        },
+        "GlassInput": {
+          "type": "component",
+          "key": "0bcad5915dce6fb2e2013e754bdaf4cce29ead92",
+          "id": "8:76",
+          "code": "glass.tsx <GlassInput>",
+          "props": [
+            "Icon:swap",
+            "Value:text",
+            "Leading icon:boolean"
+          ]
+        },
+        "SectionHeading": {
+          "type": "component",
+          "key": "c014285833d56e2cb6b60664759045fa0fbfee59",
+          "id": "8:80",
+          "code": "settings.tsx section heading",
+          "props": [
+            "Label:text"
+          ]
+        },
+        "Composer": {
+          "type": "set",
+          "key": "a3f52bdc68324922d4a45bd05370cd2ddec80d63",
+          "id": "9:40",
+          "code": "chat/Composer.tsx",
+          "variants": {
+            "State": [
+              "Empty",
+              "Typing"
+            ]
+          }
+        },
+        "ChatBubble": {
+          "type": "set",
+          "key": "1a93e78905c5c494f44ef3618b83da054b1d5181",
+          "id": "9:49",
+          "code": "chat/ChatBubble.tsx <ChatBubble role tone>",
+          "variants": {
+            "Role": [
+              "User",
+              "AI"
+            ],
+            "Tone": [
+              "Default",
+              "Error",
+              "Success"
+            ]
+          }
+        },
+        "DocRow": {
+          "type": "component",
+          "key": "edadf29eef2fbf39676ef1b71a2031c61ed05118",
+          "id": "9:50",
+          "code": "chat/DocRow.tsx",
+          "props": [
+            "Icon:swap",
+            "Label:text"
+          ]
+        },
+        "UploadProgress": {
+          "type": "component",
+          "key": "af0a832e13adaa5f7ea5c1675070cf93e2973ba3",
+          "id": "9:54",
+          "code": "chat/UploadProgress.tsx",
+          "props": [
+            "Label:text",
+            "Percent:text"
+          ]
+        },
+        "TypingIndicator": {
+          "type": "component",
+          "key": "b983ae8c52102f9a37738b7798abe488ebb7f842",
+          "id": "9:62",
+          "code": "chat/TypingIndicator.tsx"
+        },
+        "CardSection": {
+          "type": "component",
+          "key": "8cb6b8c0f1b9a50d2433e4146e1d120cc8983132",
+          "id": "9:66",
+          "code": "chat/CardSurface.tsx <CardSection>",
+          "props": [
+            "Title:text",
+            "Body:text"
+          ]
+        },
+        "PlanCard": {
+          "type": "set",
+          "key": "be79cedf45db99cfa26cea8d2a5b0b0d151b6754",
+          "id": "9:92",
+          "code": "chat/PlanCardView.tsx",
+          "variants": {
+            "State": [
+              "Proposed",
+              "Approved"
+            ]
+          },
+          "props": [
+            "Title:text",
+            "Description:text"
+          ]
+        },
+        "OrgAvatar": {
+          "type": "set",
+          "key": "6cfd7daa4a323f94453eb0edc31bcb3d4b0691c7",
+          "id": "10:77",
+          "code": "OrgAvatar.tsx <OrgAvatar size>",
+          "variants": {
+            "Color": [
+              "red",
+              "orange",
+              "amber",
+              "lime",
+              "green",
+              "teal",
+              "cyan",
+              "blue",
+              "indigo",
+              "purple",
+              "pink"
+            ],
+            "Size": [
+              "40",
+              "28"
+            ]
+          },
+          "props": [
+            "Initial:text"
+          ]
+        },
+        "OrgTag": {
+          "type": "set",
+          "key": "25de133860cb668e9ffac675367924db841ee705",
+          "id": "10:100",
+          "code": "OrgTag.tsx",
+          "variants": {
+            "Color": [
+              "red",
+              "orange",
+              "amber",
+              "lime",
+              "green",
+              "teal",
+              "cyan",
+              "blue",
+              "indigo",
+              "purple",
+              "pink"
+            ]
+          },
+          "props": [
+            "Tag:text"
+          ]
+        },
+        "OrgIdentity": {
+          "type": "component",
+          "key": "3f753b7699a87f0520697c4ecf1d437e696f84c9",
+          "id": "10:101",
+          "code": "OrgIdentity.tsx",
+          "props": [
+            "Name:text",
+            "Tag:boolean"
+          ],
+          "exposed": [
+            "avatar",
+            "tag"
+          ]
+        },
+        "ChatHeader": {
+          "type": "component",
+          "key": "2c5df51d17b8d4080a93198cc46f0b4068a14da6",
+          "id": "10:107",
+          "code": "app/(app)/_layout.tsx ChatHeader",
+          "exposed": [
+            "identity"
+          ]
+        },
+        "NavBar": {
+          "type": "set",
+          "key": "3efe506fc2c280d3ff70927b6d571e4037ba679d",
+          "id": "10:143",
+          "code": "menu.tsx top row (Menu), native stack header (Stack)",
+          "variants": {
+            "Style": [
+              "Menu",
+              "Stack"
+            ]
+          },
+          "props": [
+            "Action:boolean"
+          ]
+        },
+        "RecentRow": {
+          "type": "set",
+          "key": "ccaef0eedfdfe016f2b75abeaa92fbb6fd17f557",
+          "id": "10:154",
+          "code": "app/(app)/menu.tsx recents row",
+          "variants": {
+            "Selected": [
+              "false",
+              "true"
+            ]
+          },
+          "props": [
+            "Title:text",
+            "Detail:text",
+            "Date:text",
+            "Show detail:boolean"
+          ]
+        },
+        "MoreButton": {
+          "type": "component",
+          "key": "43358648ee145a675961e6ae05da218b4591a680",
+          "id": "10:155",
+          "code": "app/(app)/menu.tsx More",
+          "props": [
+            "Label:text"
+          ]
+        },
+        "DetailRow": {
+          "type": "component",
+          "key": "f67b4e8067d4162797fada75c88796111024f07f",
+          "id": "10:157",
+          "code": "app/(app)/settings.tsx detail row",
+          "props": [
+            "Label:text",
+            "Value:text",
+            "Copy:boolean"
+          ]
+        },
+        "OrgRow": {
+          "type": "set",
+          "key": "f227628e9da5b5b1a54ee60c67b71e0e0a640f88",
+          "id": "10:204",
+          "code": "app/(app)/organizations.tsx row",
+          "variants": {
+            "Selected": [
+              "false",
+              "true"
+            ]
+          },
+          "props": [
+            "Name:text",
+            "Role:text",
+            "Tag:boolean"
+          ],
+          "exposed": [
+            "avatar",
+            "tag"
+          ]
+        }
+      },
+      "templates": {
+        "$comment": "Frames on the Templates page, built only from kit instances; '/ Dark' has the Color collection's Dark mode set on the frame.",
+        "Chat / Empty": "11:2",
+        "Chat / Conversation": "11:84",
+        "Recents": "11:151",
+        "Organizations": "11:220",
+        "Settings": "11:324",
+        "Chat / Empty / Dark": "11:415",
+        "Chat / Conversation / Dark": "11:427",
+        "Recents / Dark": "11:439",
+        "Organizations / Dark": "11:454",
+        "Settings / Dark": "11:462"
+      },
+      "icons": {
+        "$comment": "SF Symbols traced from the system font, 24px, one vector named 'glyph' bound to color/text. Mockups only, under Apple's SF Symbols licence. Import with importComponentByKeyAsync(key).",
+        "sf/arrow.down.circle": "b9026a7ac0f247b272514034873a14587ca9922f",
+        "sf/arrow.down.doc": "85b99587f571724493ce6e428f4142f6f506e4e5",
+        "sf/arrow.right.square": "0f7c82c90d05897c9a21fe0a9c53602b38f138b9",
+        "sf/arrow.up": "19d8429bdd4978deed1b728f9ddff884e561feb6",
+        "sf/arrow.up.arrow.down": "64941b6eb17bc677da2b5900d7d73b304f66fed6",
+        "sf/briefcase": "51c38155f360e9ee5fd84907c92fd723157f4ed5",
+        "sf/bubble.left": "3e975b5add56865e293fe82ad5ec379d4566fdd8",
+        "sf/camera": "fe50ba788e5f0555746807b741d8889f9f9e39d0",
+        "sf/cellularbars": "826d3b0b9fa741d0397594164feb1d0017232de1",
+        "sf/checkmark": "1419132561fd485a4348ea65c213990ed5945529",
+        "sf/checkmark.circle": "341c661ae2954032a9da1dff68927edd0dc5d4dd",
+        "sf/chevron.down": "bbe6e7a3ac95a4ef30b4ad1113168d9371970371",
+        "sf/chevron.left": "4c8e5af45b7b9105e84739c1a60b7fb5c8ab369f",
+        "sf/chevron.right": "12ec313acdec6dc661266c704b90693f9da7ab63",
+        "sf/clock": "74dcce11aac012fafba36677ce543a55e382b0e1",
+        "sf/clock.arrow.circlepath": "f5e08872cb0465adce7cf244d760930d7c535d71",
+        "sf/creditcard": "f37124ecb11493818a6ea8e01c6739498a8cedf5",
+        "sf/doc": "08ffd4e209621e5313edc1fe0a447deb53b4e52d",
+        "sf/doc.badge.plus": "681572019c5855463d5fef3910ee9a6b44f40e3b",
+        "sf/doc.on.doc": "09374808f1f104c8f3f120fdc3150739820bc2f4",
+        "sf/doc.text": "41540a63001bd453e20d366933e4d877a6d6c5b6",
+        "sf/ellipsis": "b306324bca2330adf18464874dbc316c00bdb0ca",
+        "sf/gearshape": "d479d30f16c75c59f0a868653aeeaa7e6e943428",
+        "sf/magnifyingglass": "5f5301244b1457a0128376cfc77be80250f5ebee",
+        "sf/pencil": "66fe9a23dc8be20a8dcd2b638ecfebbcae98cc1e",
+        "sf/person.badge.plus": "1e8c5c4b34ec6398e76dc17115dd6b59849f357d",
+        "sf/person.circle": "0e895dac2f6d7002fb441898f569e927e0be1815",
+        "sf/photo": "2ca1f05a6788a504a90a108e2f0b700acca155d0",
+        "sf/photo.on.rectangle": "619e469e1c2d2c8b37420c3380419c312fd83384",
+        "sf/plus": "5ff456ec25f4618ade2c561119bad08fbc45cdbb",
+        "sf/shippingbox": "3d172c2a544115b4c1e9ca7d1fb36d18fe84025b",
+        "sf/square.and.arrow.up": "9f58fd0748c2badaacbcda5316f93ca9e655426c",
+        "sf/square.and.pencil": "a3aa36879a5ccf02481c5435c872cae6a4af3187",
+        "sf/wifi": "1ddf30c732aabbc605445cd00ec2a21d5dc866d0",
+        "sf/xmark": "0c1e57ec775f842c9f9ac3a8f716b4d6ac159a8a"
+      }
+    },
+    "android": {
+      "variables": {
+        "$comment": "Import by key: figma.variables.importVariableByKeyAsync(keys[collection][name]).",
+        "collections": {
+          "Color": {
+            "key": "6e8898f2c83ff79201dadc229a48398ed0528851",
+            "modes": [
+              "Light",
+              "Dark"
+            ],
+            "count": 42
+          },
+          "Size": {
+            "key": "8e6ac9b78d113f26f234e12407fb9ec738ce488f",
+            "modes": [
+              "Value"
+            ],
+            "count": 20
+          }
+        },
+        "keys": {
+          "Color": {
+            "color/text": "7c38ba52bc3e3f6c67e261789c1c7d2bcb1b5e4f",
+            "color/text-secondary": "18a867dd1a02b9dd2f0331dca1ff63c48a5480b4",
+            "color/background": "2d1374e100154b93d8dc368dc50c045c84af1e33",
+            "color/background-element": "4772107dd2643d0411a5138b4bb9272dc014417b",
+            "color/background-selected": "066ce39bdc97784891cab3bf687ef32ecbf16416",
+            "color/brand": "f044f43d7c39a37ae520fe5fa325cec29a721d43",
+            "color/danger": "d0ab6f654a244c38b40173d00c397e198f9b705b",
+            "color/success": "0cbaaad53bbce19f0ccf47a65f579164dc9d8c35",
+            "color/on-tint": "90fcdb5c44eb6f87e7887a70c6973611e06da8fb",
+            "overlay/veil": "015f852d0c31b4454cd26ef556ef72fd2de44b07",
+            "overlay/chip": "333c69e2475e7b812dfc27ba6877c43d319aacdd",
+            "overlay/success-tint": "364d354ff43555d54d3f7e4aebfd62442e2cd571",
+            "chat/error-bubble": "697626dc59efec67a61ef4b71593f491d57983cd",
+            "chat/error-text": "7bd8417d9926a21e03ee9fb933048c018401c3fc",
+            "camera/shutter": "25ca5c47b5f962f8651b772a9508fe0b141399c3",
+            "chart/1": "f2496010e3172ae4048a938f8bbb30c6789edbdb",
+            "chart/2": "2b74aac7d4ae5589da563c35ed7ebd7d21fbfb34",
+            "chart/3": "4ebab8115b9a791017bebf28a7a687f7b653461d",
+            "chart/4": "393a94122bacbaeb853d41080d6df46565779c8a",
+            "chart/5": "e2b18ce94a34bc5a2e4c51e3e34db6c79bdf05fd",
+            "avatar/red/fill": "9e0064487fcabc7b80daa3a928aa18c57b525a1b",
+            "avatar/red/border": "fcbe6455e386941bd29c5a22760da842c6e05719",
+            "avatar/orange/fill": "d5232bb8f2a21694a595e2e84a936dea0ede5ab1",
+            "avatar/orange/border": "10c0f17cbe5fe67ba893c605161546563ec3a5ed",
+            "avatar/amber/fill": "e3ab4c75e29801a1b850c2afa3f7fa412e23b13a",
+            "avatar/amber/border": "522c4f74971d5893606e933aa24638d7b2a329d7",
+            "avatar/lime/fill": "e383f00be71aaad6aba7dbc33e46c7623f37df53",
+            "avatar/lime/border": "fb6007a5cc38de2fff3b024cdc2caf2f8e1d7969",
+            "avatar/green/fill": "e45d3cb6362b3807158d294b497344e0be4c3486",
+            "avatar/green/border": "86c81247caf578a80b8094371ac1abf9517b942e",
+            "avatar/teal/fill": "86e1bdb158eac949d78de6621411676cd9cee168",
+            "avatar/teal/border": "87e42f098755fc894410bc5c3582efcc5060e49f",
+            "avatar/cyan/fill": "176ab2610f5a3b6f7417ae65abae664a9c17b39c",
+            "avatar/cyan/border": "c356f7ae2a1063ebb65907fd7c07a93303a44434",
+            "avatar/blue/fill": "fb78ecf6a660f9079528bfe0c2219d7a6da54942",
+            "avatar/blue/border": "9c1774ed89a1bf05ee88ef90882c18c7055edb8f",
+            "avatar/indigo/fill": "dca48c5183ee59ef8845609960cb27b230ef0573",
+            "avatar/indigo/border": "554d521a6110a7a0445c89003a2329a554c6804c",
+            "avatar/purple/fill": "be175b4755163bc642d2cd8ab9b4cccd267e32b1",
+            "avatar/purple/border": "e01d19285430130b573f030949d79971f31bb5a3",
+            "avatar/pink/fill": "5717ffcc6ca6c9c2b862fb2d701773d6a19b7039",
+            "avatar/pink/border": "5912c1b5456d7feaadb0fd03716bcb391bb851cc"
+          },
+          "Size": {
+            "spacing/half": "f5d41a39e28cd9c02ea5c6b9054268b384e4af32",
+            "spacing/one": "9519d669fbb899c41dca409d7cd524e9e7742ba5",
+            "spacing/two": "2f198fe66b8e166a7b84c06e76c60e694a4e6648",
+            "spacing/three": "77c95719ad4d5451f8f3cec4a77bc0e14559737d",
+            "spacing/four": "c1883fe60fcf3eff220f5efd1a4b63a633465c46",
+            "spacing/five": "14828b39b9d9f9747c5e02d4e230178e1be9184f",
+            "spacing/six": "fc5c9fec4e8a6bfcabbff407a8ac648c94cf758b",
+            "radius/sm": "e7a639386bb5ebffd4359bc2a563b0a155e20cdc",
+            "radius/md": "be176c4e8921ba6e1fb7ec13fdfbea81772a11a8",
+            "radius/lg": "eaf0db05d9b03e40a09d1849fec2c30da72a4a25",
+            "radius/pill": "5d86430e107e2adb825d7555e0aeda0966d1540d",
+            "icon/sm": "25978c5fbff17e19e0fad6e6238154b296bbba93",
+            "icon/md": "5acfde5ddd8d168900b4c2abdbcda70ff5fb0796",
+            "icon/lg": "f3f434068d3cefedeff7b60df062c7db142edb71",
+            "size/control-height": "55a388114f6e38b652e409c40f7bfb2ceae58765",
+            "size/row-padding": "c41d399505165b6e86d39221d3187c7b288958d9",
+            "size/doc-row-width": "693c922bca5da710328ff3ba7019d4ea99392635",
+            "size/attachment-width": "4017fef66e9238f5cb23283e8ab0cbcf16d20ae8",
+            "avatar/row": "74d38d73d48e85bb9f7be3006bc0abab2e8ec13a",
+            "avatar/header": "13eaf8abe9fdce4fa04a941517fc4afd0b28a5be"
+          }
+        }
+      },
+      "styles": {
+        "text": {
+          "Title": "ea73a69610b750b3ccaefe824cdb3e0a70c43631",
+          "Subtitle": "12c0be2c36278afeb213618e311c232d66c5856f",
+          "Heading": "2498014cc040ea8ebe0e301fd50ad73a0047cdb6",
+          "Body": "c4caef72319da61dd69a5119ccee71dbe6fd9164",
+          "Body semibold": "10c7bdbb970032ca856b3cc01dcdd7471b3c1312",
+          "Prose": "567f6028bd6112ca690fe38ca50dd54fa67683f5",
+          "Message": "0b9257348923d5a27f5ef7432d74da348a1030a8",
+          "Button": "f77cc2d291fa946d900812dddfe40a4f7fbce298",
+          "Input": "f2efde2c1ccd420ab100fbae51d00ba4a894fdac",
+          "Error": "16530494415647d369f1d4e32045a6aa6bd66cc1",
+          "Small": "e74549f0020aa333e9cdb243da682453f38b76cf",
+          "Small light": "32946a52f8fde219f27fddc69bfd36bf06db77f1",
+          "Small bold": "14214cbce6f441e82c45a4c5237b96c096627858",
+          "Link": "e99a562f6cb42448e8d91aa4452b76268a406e2e",
+          "Tag": "470fbd27124884dcd31733343bb959e7ce9dd78b",
+          "Code": "3bd9d01332ed2a9bc071d6345a278bc2eb21a104"
+        }
+      },
+      "components": {
+        "Android/Status bar": {
+          "type": "component",
+          "key": "1d4c0f2ff5eb76a2db5a44b58af8f92c9f3afa35",
+          "id": "5:18",
+          "code": "system chrome, 412x52, wraps the M3 kit status bar"
+        },
+        "Android/Gesture bar": {
+          "type": "component",
+          "key": "e5a6328a25dea34d3b7f815960af5f395a3af3a6",
+          "id": "5:34",
+          "code": "system chrome, 412x24"
+        },
+        "IconButton": {
+          "type": "set",
+          "key": "ae2341f4366d36bf969957e127af6323602a7916",
+          "id": "5:50",
+          "code": "glass.tsx <IconButton sf feather tint dimmed>",
+          "variants": {
+            "Style": [
+              "Solid",
+              "Brand"
+            ],
+            "State": [
+              "Default",
+              "Dimmed"
+            ]
+          },
+          "props": [
+            "Icon:swap"
+          ]
+        },
+        "GlassButton": {
+          "type": "set",
+          "key": "ed40f89abeef6ac1871829cd7a1184648ffcd801",
+          "id": "5:57",
+          "code": "glass.tsx <GlassButton label tint>",
+          "variants": {
+            "Style": [
+              "Solid",
+              "Brand",
+              "Danger"
+            ]
+          }
+        },
+        "Chip": {
+          "type": "set",
+          "key": "0bc4a4e2b5a98d0e9ab2bc3de0d09def8cf6b215",
+          "id": "5:62",
+          "code": "glass.tsx <Chip label active>",
+          "variants": {
+            "Active": [
+              "false",
+              "true"
+            ]
+          },
+          "props": [
+            "Label:text"
+          ]
+        },
+        "GlassRow": {
+          "type": "set",
+          "key": "29abcf2386e0eab2bb38e061ff6388a030de3e8a",
+          "id": "5:75",
+          "code": "glass.tsx <GlassRow tint selected>",
+          "variants": {
+            "Style": [
+              "Default",
+              "Brand",
+              "Selected"
+            ]
+          },
+          "props": [
+            "Icon:swap"
+          ],
+          "note": "The label is a plain text layer named \"label\", not a TEXT property (the iOS GlassRow has Label). Set it with characters."
+        },
+        "OptionRow": {
+          "type": "set",
+          "key": "2856b5e79b3d74d205fe49cee0b0fe18724464f8",
+          "id": "5:92",
+          "code": "glass.tsx <OptionRow>",
+          "variants": {
+            "Trailing": [
+              "Chevron",
+              "Check"
+            ]
+          },
+          "props": [
+            "Icon:swap",
+            "Label:text",
+            "Detail:text",
+            "Show detail:boolean"
+          ]
+        },
+        "GlassInput": {
+          "type": "component",
+          "key": "22a49f0b1313ac52356698f581f87e35cce50be6",
+          "id": "5:93",
+          "code": "glass.tsx <GlassInput>",
+          "props": [
+            "Icon:swap",
+            "Value:text",
+            "Leading icon:boolean"
+          ]
+        },
+        "SectionHeading": {
+          "type": "component",
+          "key": "be28b5515f8f9fb6c52abd4f09f57d03667269b5",
+          "id": "5:97",
+          "code": "settings.tsx section heading",
+          "props": [
+            "Label:text"
+          ]
+        },
+        "Composer": {
+          "type": "set",
+          "key": "7394a8292cd746a0b47e35e3065608daa62f4770",
+          "id": "5:125",
+          "code": "chat/Composer.tsx",
+          "variants": {
+            "State": [
+              "Empty",
+              "Typing"
+            ]
+          }
+        },
+        "ChatBubble": {
+          "type": "set",
+          "key": "8cb04c8cc24d3c775213fd0dbe6a1d6b8d8e4406",
+          "id": "5:134",
+          "code": "chat/ChatBubble.tsx <ChatBubble role tone>",
+          "variants": {
+            "Role": [
+              "User",
+              "AI"
+            ],
+            "Tone": [
+              "Default",
+              "Error",
+              "Success"
+            ]
+          }
+        },
+        "DocRow": {
+          "type": "component",
+          "key": "b8cd93e7fa2d9c19b2eb3c4c813beb61d0153847",
+          "id": "5:135",
+          "code": "chat/DocRow.tsx",
+          "props": [
+            "Icon:swap",
+            "Label:text"
+          ]
+        },
+        "UploadProgress": {
+          "type": "component",
+          "key": "2dd40c9bf46ee40927874049c012165bab650dce",
+          "id": "5:139",
+          "code": "chat/UploadProgress.tsx",
+          "props": [
+            "Label:text",
+            "Percent:text"
+          ]
+        },
+        "TypingIndicator": {
+          "type": "component",
+          "key": "00e4c6674bd6376a1c69b18c807592ab3d9b42d4",
+          "id": "5:147",
+          "code": "chat/TypingIndicator.tsx"
+        },
+        "CardSection": {
+          "type": "component",
+          "key": "d80b62d45ac7a1b6732132eaa8d6e0f5d73d69d8",
+          "id": "5:151",
+          "code": "chat/CardSurface.tsx <CardSection>",
+          "props": [
+            "Title:text",
+            "Body:text"
+          ]
+        },
+        "PlanCard": {
+          "type": "set",
+          "key": "d6367dbca718e665a5a780fac44710498d79a7f7",
+          "id": "5:177",
+          "code": "chat/PlanCardView.tsx",
+          "variants": {
+            "State": [
+              "Proposed",
+              "Approved"
+            ]
+          },
+          "props": [
+            "Title:text",
+            "Description:text"
+          ]
+        },
+        "OrgAvatar": {
+          "type": "set",
+          "key": "44a3fcc5570f0890ac0c0aa002cf44347ae4edb6",
+          "id": "6:89",
+          "code": "OrgAvatar.tsx <OrgAvatar size>",
+          "variants": {
+            "Color": [
+              "red",
+              "orange",
+              "amber",
+              "lime",
+              "green",
+              "teal",
+              "cyan",
+              "blue",
+              "indigo",
+              "purple",
+              "pink"
+            ],
+            "Size": [
+              "40",
+              "28"
+            ]
+          },
+          "props": [
+            "Initial:text"
+          ]
+        },
+        "OrgTag": {
+          "type": "set",
+          "key": "a730fe7eaf7ab0d2ceee4a1a89ca5627f81abf72",
+          "id": "6:112",
+          "code": "OrgTag.tsx",
+          "variants": {
+            "Color": [
+              "red",
+              "orange",
+              "amber",
+              "lime",
+              "green",
+              "teal",
+              "cyan",
+              "blue",
+              "indigo",
+              "purple",
+              "pink"
+            ]
+          },
+          "props": [
+            "Tag:text"
+          ]
+        },
+        "OrgIdentity": {
+          "type": "component",
+          "key": "9433d194f46c60a1f660d2b1beb301f9b079c6b8",
+          "id": "6:113",
+          "code": "OrgIdentity.tsx",
+          "props": [
+            "Name:text",
+            "Tag:boolean"
+          ],
+          "exposed": [
+            "avatar",
+            "tag"
+          ]
+        },
+        "ChatHeader": {
+          "type": "component",
+          "key": "aed75f1f2b0dce97cba7c01cfb3d6732bebfc03e",
+          "id": "6:119",
+          "code": "app/(app)/_layout.tsx ChatHeader",
+          "exposed": [
+            "identity"
+          ]
+        },
+        "NavBar": {
+          "type": "set",
+          "key": "b9ef84516733d71976c075841abc67b5ef6e1fcd",
+          "id": "6:154",
+          "code": "menu.tsx top row (Menu), native stack header (Stack)",
+          "variants": {
+            "Style": [
+              "Menu",
+              "Stack"
+            ]
+          },
+          "props": [
+            "Action:boolean"
+          ]
+        },
+        "RecentRow": {
+          "type": "set",
+          "key": "4dd0a6ec7ebda75b28e022990400ec78fd5b43a7",
+          "id": "6:165",
+          "code": "app/(app)/menu.tsx recents row",
+          "variants": {
+            "Selected": [
+              "false",
+              "true"
+            ]
+          },
+          "props": [
+            "Title:text",
+            "Detail:text",
+            "Date:text",
+            "Show detail:boolean"
+          ]
+        },
+        "MoreButton": {
+          "type": "component",
+          "key": "fe0aa71368a8b357ad89be4a4665bcc710b0611c",
+          "id": "6:166",
+          "code": "app/(app)/menu.tsx More",
+          "props": [
+            "Label:text"
+          ]
+        },
+        "DetailRow": {
+          "type": "component",
+          "key": "96cdf0fd69256c9ab0f89bfb0bf8ef8f8c8f2233",
+          "id": "6:168",
+          "code": "app/(app)/settings.tsx detail row",
+          "props": [
+            "Label:text",
+            "Value:text",
+            "Copy:boolean"
+          ]
+        },
+        "OrgRow": {
+          "type": "set",
+          "key": "c53d4e4423606e9bf5776f729b2aa048d676b953",
+          "id": "6:215",
+          "code": "app/(app)/organizations.tsx row",
+          "variants": {
+            "Selected": [
+              "false",
+              "true"
+            ]
+          },
+          "props": [
+            "Name:text",
+            "Role:text",
+            "Tag:boolean"
+          ],
+          "exposed": [
+            "avatar",
+            "tag"
+          ]
+        }
+      },
+      "templates": {
+        "$comment": "Frames on the Templates page, built only from kit instances; '/ Dark' has the Color collection's Dark mode set on the frame.",
+        "Chat / Empty": "7:2",
+        "Chat / Conversation": "7:99",
+        "Recents": "7:169",
+        "Organizations": "7:241",
+        "Settings": "7:347",
+        "Chat / Empty / Dark": "7:441",
+        "Chat / Conversation / Dark": "7:453",
+        "Recents / Dark": "7:465",
+        "Organizations / Dark": "7:480",
+        "Settings / Dark": "7:488"
+      },
+      "icons": {
+        "$comment": "Feather from the app's @expo/vector-icons font, 24px, one vector named 'glyph' bound to color/text. Import with importComponentByKeyAsync(key).",
+        "feather/arrow-up": "70eca0cf52dd942c709be51754eb732b4769b6b4",
+        "feather/briefcase": "a11c271bfebbc8d5e6e622c8c7b2579827d5aeb6",
+        "feather/camera": "80532cb3c4e84da5b92c509e7abb54d79420c5a6",
+        "feather/check": "024cca397ba8739ee70a9d3953822748de1a9c53",
+        "feather/check-circle": "2b9ea2098d21ee1fcdb7cca5097e1b0e0f7f0c23",
+        "feather/chevron-down": "6dc88c59d76c293acb3af9af9e8931cca470be13",
+        "feather/chevron-left": "6778777f1d8a622cc0af06625ae3f0fc3836d2a4",
+        "feather/chevron-right": "4e5883a5ae9b2e7f83d9e33524528544c26bed23",
+        "feather/clock": "18a33b98473af258d30a4f5c2872da37f87453d2",
+        "feather/copy": "c295f8c83b147d3d403cf9f345da9eec2228b3a7",
+        "feather/credit-card": "11d93405e61699e9cef3c9fc26720cde6adfee89",
+        "feather/download": "b6f146fe68e2e776ff41f050a8fc6c1ed60dbc2e",
+        "feather/edit": "3d8f4dcc42de3652ade7b0d1210897238c1a2941",
+        "feather/edit-3": "c074c8a662de5e606b8d052b443d2355b25cf7d0",
+        "feather/file": "0ed576fe2d11b56f8dca85030c60cd23408cee7f",
+        "feather/file-plus": "fbbfbe1341255dc4b5fee0a54195dd60e7c775c0",
+        "feather/file-text": "beaa388e1e4bc8ea2e068cd7e6a3f7ff478db769",
+        "feather/image": "dfa7ce369b3c93ecc1ad997dd7b8be4ae6410b95",
+        "feather/log-in": "cb214b9e6325d47703c52616a8639e21fe768fb6",
+        "feather/message-circle": "2c130a2cc14267748a01cc6a8042ba5473eb6cc8",
+        "feather/more-vertical": "f8b42cff542aa0a4ecc9fb2ed38e4a66bf1c55e4",
+        "feather/package": "85237e74a3a9976a9babd2712198073638d664d8",
+        "feather/plus": "5fa3e3c95f4e74650026a602971cb12b9e3658cd",
+        "feather/search": "f3998759c004f697d55aee496fbb1243ef0d1925",
+        "feather/settings": "1d22f702345238977226c7c8109df56e38ea3f79",
+        "feather/sliders": "e9ac16bb3419c81b40c09fccfba315a984270a94",
+        "feather/upload": "74db08cb2f42ad5d4a887443348daf19f7336aeb",
+        "feather/user": "2dd416fc5b28d47bb9c9a92040fc338d29c01718",
+        "feather/user-plus": "1cd8f7e8a4632f3df1367b02e128c3c460ac10cd",
+        "feather/x": "921d08c4c4548eaf3356969728b246c7f5adb449"
+      }
+    }
+  }
+}

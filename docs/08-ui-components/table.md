@@ -64,6 +64,70 @@ their popup is up.
 keeps the input's height. Demo: "Line items" in the kitchen sink; `EditableGrid` is built the
 same way.
 
+### Column layout: order, visibility and widths people set themselves
+
+A rows table (invoice rows, purchase rows) can let each person arrange it, and remember that
+in their browser. Three parts, all optional on their own:
+
+- `useColumnLayout(key, { order, hidden })` holds the order, the visibility and the dragged
+  widths, and stores them in `localStorage` under `trf.table-columns.<key>` on every change.
+  Per browser, not per person or organisation. Nothing is written until something changes, so
+  a person who never touches the layout follows the app's defaults as they evolve; a column
+  the table gains later is appended and takes its default visibility.
+- `TableColumnOptions` is the menu for order and visibility. Give it `onReset={layout.reset}`
+  and `canReset={layout.customized}` for a "Reset to default" line.
+- `Table` takes the widths: `columns` (the rendered column ids, left to right), `columnWidths`
+  and `onColumnWidthsChange`. Each `<TableHead column="id">` then gets a drag handle on its
+  right edge. A column that must keep its width (a pinned actions column) goes in
+  `fixedColumns` with its pixel width.
+
+```tsx
+const layout = useColumnLayout("purchase-invoice-rows", {
+  order: COLUMNS.map((c) => c.id),
+  hidden: ["dimensions"],
+});
+const visible = layout.order.filter((id) => layout.visibility[id] !== false);
+
+<TableColumnOptions iconOnly columns={options}
+  visibility={layout.visibility} onVisibilityChange={layout.setVisibility}
+  order={layout.order} onOrderChange={layout.setOrder}
+  onReset={layout.reset} canReset={layout.customized} />
+
+<Table columns={[...visible, "actions"]} fixedColumns={{ actions: 96 }}
+  columnWidths={layout.widths} onColumnWidthsChange={layout.setWidths}>
+  <TableHeader>
+    <TableRow>
+      {visible.map((id) => <TableHead key={id} column={id}>{label(id)}</TableHead>)}
+      <TableHead column="actions" />
+    </TableRow>
+  </TableHeader>
+  …
+</Table>
+```
+
+How the widths behave:
+
+- **Until somebody drags, nothing changes.** The table keeps its automatic layout. The first
+  drag measures every column as rendered; from then on the table is `table-layout: fixed`
+  with a `<colgroup>`.
+- **Dragging an edge moves width across it.** The column beside the edge grows and the columns
+  on the other side give the width up, the nearest first, each down to `minColumnWidth`
+  (40px). The table keeps its width, so the handle stays under the pointer and the page does
+  not start to scroll sideways. The last column has no handle.
+- **Widths are weights, not pixels.** They are resolved against the container on every
+  render, so the table follows a wider or narrower screen (the AI panel opening). Columns
+  that were already narrow keep their width when it shrinks; the table scrolls only when
+  every column is at its minimum.
+- **Fixed layout clips.** Content no longer pushes a column wider, so cells get
+  `overflow: hidden`. Put `truncate` on text cells. `max-w-*` on a cell has no effect once
+  the table is sized.
+- **Double-click a handle** for automatic widths again. The handle is a separator and takes
+  the arrow keys.
+
+Use the same `key` for the same table everywhere it renders, and a different one per table.
+Demo: "Column layout" in the kitchen sink. The server-driven lists (`ServerDataTable`) take
+order and visibility from the same hook; dragged widths there are not built yet.
+
 ## Tier 2 — `DataTable` (TanStack-powered)
 
 For **interactive** tables: sorting, filtering, column reorder, inline editing. Built on

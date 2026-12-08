@@ -29,7 +29,9 @@
     "17-app-layout-conventions.md": "Suite-wide app layout/nav rules: page width (TablePage full / Page xl via router helper), shell breadcrumbs instead of inline back links (ShellCrumb), useBlocker dirty guard, list-page recipe, QueryClient defaults, icons-not-glyphs, where the cursor starts on a page (usePageFocus).",
     "18-drift-backlog.md": "Drift findings across the consuming apps, and the sequence for draining them. CI is now gated in all 16 repos (how, and the two ways the generic recipe falls short); most remaining findings carry a visual decision and are not a sweep.",
     "19-app-scaffold.md": "Proposed template repo for a new TRF frontend. What it emits and why, after frontsupport shipped with three silent stylesheet defects and no AGENTS.md.",
-    "PLAN-sonner-rollout.md": "Staging rollout plan for replacing react-hot-toast with the ui2 sonner Toaster: per-repo survey, waves, per-repo procedure, progress log."
+    "PLAN-sonner-rollout.md": "Staging rollout plan for replacing react-hot-toast with the ui2 sonner Toaster: per-repo survey, waves, per-repo procedure, progress log.",
+    "20-figma.md": "ui2 in Figma: the TRF UI2 (web) library (variables, styles, icons, components, page templates) and the TRF Mobile iOS and Android kits for trivisapp, the TRF Store screenshots file (App Store and Google Play, EN and ET) and its build script, how to import from them by key (figma/library.json), rules for prototypes and store screenshots, recipes and pitfalls, keeping it in sync with tokens.css. Read before any Figma work.",
+    "PLAN-figma-library.md": "Plan and status for the Figma side of the design system: web library, mobile kits, store screenshot frames, the figma-proto skill."
   },
   "components": {
     "AppShell": "08-ui-components/sidebar.md",
@@ -71,6 +73,7 @@
     "createHistoryUrlState": "08-ui-components/server-data-table.md",
     "TableSearch": "08-ui-components/server-data-table.md",
     "TableColumnOptions": "08-ui-components/server-data-table.md",
+    "useColumnLayout": "08-ui-components/table.md",
     "TablePagination": "08-ui-components/server-data-table.md",
     "TableFilterBar": "08-ui-components/server-data-table.md",
     "TableProgress": "08-ui-components/server-data-table.md",
@@ -153,6 +156,18 @@
     "TableCard": "08-ui-components/cards.md",
     "RadioCard": "08-ui-components/cards.md",
     "StepCard": "08-ui-components/step-card.md",
+    "FocusLayout": "08-ui-components/focus-flow.md",
+    "StepProgress": "08-ui-components/focus-flow.md",
+    "CountdownButton": "08-ui-components/focus-flow.md",
+    "SegmentedControl": "08-ui-components/focus-flow.md",
+    "SetupChecklist": "08-ui-components/focus-flow.md",
+    "ProgressRing": "08-ui-components/focus-flow.md",
+    "PlanCard": "08-ui-components/focus-flow.md",
+    "AddOnRow": "08-ui-components/focus-flow.md",
+    "IbanInput": "08-ui-components/focus-flow.md",
+    "isValidIban": "08-ui-components/focus-flow.md",
+    "ImageUpload": "08-ui-components/focus-flow.md",
+    "FileDropRow": "08-ui-components/focus-flow.md",
     "ChatMessage": "08-ui-components/chat.md",
     "TypingIndicator": "08-ui-components/chat.md",
     "ChatComposer": "08-ui-components/chat.md",
@@ -234,6 +249,7 @@
     "14-migration-guide.md": "ready",
     "15-migration-infra.md": "ready",
     "18-drift-backlog.md": "ready",
-    "19-app-scaffold.md": "draft"
+    "19-app-scaffold.md": "draft",
+    "20-figma.md": "ready"
   }
 }

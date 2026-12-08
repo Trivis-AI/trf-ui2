@@ -956,6 +956,79 @@
 @theme {
   --animate-table-progress: table-progress 1.15s ease-in-out infinite;
 }
+
+/*
+ * CountdownButton: the fill that runs across a button which is about to press itself.
+ * The component sets the duration; with reduced motion it never counts at all.
+ */
+@theme {
+  --animate-countdown-fill: countdown-fill 5s linear both;
+}
+/*
+ * FocusLayout: the column of a step coming in, from the right going forward and from the
+ * left going back. Short and small on purpose: it says "next", it is not a show.
+ */
+@theme {
+  --animate-step-in: step-in 0.32s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-step-in-back: step-in-back 0.32s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@keyframes step-in {
+  from {
+    opacity: 0;
+    transform: translateX(1.5rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes step-in-back {
+  from {
+    opacity: 0;
+    transform: translateX(-1.5rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .animate-step-in,
+  .animate-step-in-back {
+    animation: none;
+  }
+}
+/*
+ * A part of a page that appears or changes in place (the add-ons under a newly chosen plan,
+ * a detail a switch opens): it fades in and rises a few pixels, so the change is seen
+ * happening instead of being there at once.
+ */
+@theme {
+  --animate-rise-in: rise-in 0.28s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.375rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .animate-rise-in {
+    animation: none;
+  }
+}
+@keyframes countdown-fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
 @keyframes table-progress {
   0% {
     transform: translateX(-100%);

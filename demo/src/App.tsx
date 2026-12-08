@@ -30,7 +30,7 @@ import {
   Logo, PageHeader, RecordHeader, SelectionBarAction, SelectionBarFacts, SelectionBarGroup, QuantityInput, Row, Stack, StepCard, StatTile, CountRow, DeadlineItem, Meter, Text, RadioGroup, RadioGroupItem, Select, SelectContent,
   SelectItem, SelectTrigger, SelectValue, SimpleSelect, Separator, Skeleton, Spinner, StatusBadge, type StatusTone,
   ColorBadge, ColorSwatchPicker, SWATCH_COLORS, type SwatchColor, Switch, Tabs, TabsContent, TabsList,
-  TabsTrigger, Table, TableBody, TableCell,
+  TabsTrigger, Table, TableBody, TableCell, useColumnLayout,
   TableFooter, TableHead, TableHeader, TableRow, Textarea, Tooltip, TooltipContent,
   TooltipProvider, TooltipTrigger,
   ChartContainer, ChartTooltip, ChartTooltipContent, ChartLegend, ChartLegendContent, type ChartConfig,
@@ -55,6 +55,10 @@ import {
 } from "./mock/server";
 import type { LiveChange } from "@trf/ui2";
 import { useMockQuery } from "./mock/use-mock-query";
+import {
+  CountdownButtonDemo, FileDropRowDemo, FocusLayoutDemo, IbanInputDemo, PlanCardDemo, SegmentedControlDemo,
+  SetupChecklistDemo, StepProgressDemo,
+} from "./focus-flow-demos";
 
 /* ------------------------------------------------------------------ helpers */
 
@@ -1171,6 +1175,95 @@ function EditableGridDemo() {
         restores the saved value; dates and booleans commit on change. “+ Column” adds a typed
         column.
       </Text>
+    </div>
+  );
+}
+
+/* ------------------------------------------- section: Column layout (rows) */
+
+// A rows table the reader arranges: hide and reorder in the menu, drag a header
+// edge for width, and useColumnLayout remembers all three in this browser.
+const ROW_COLUMNS = [
+  { id: "position", label: "#", hideable: false },
+  { id: "description", label: "Description", hideable: false },
+  { id: "account", label: "Account" },
+  { id: "qty", label: "Qty" },
+  { id: "price", label: "Price" },
+  { id: "net", label: "Net" },
+  { id: "vat", label: "VAT" },
+  { id: "total", label: "Total" },
+  { id: "project", label: "Project" },
+];
+const ROW_FIGURES = new Set(["qty", "price", "net", "vat", "total"]);
+const ROW_DATA: Record<string, string>[] = [
+  { position: "1", description: "Office rent, Narva mnt 7, December", account: "4110 Rent", qty: "1", price: "1450.00", net: "1450.00", vat: "348.00", total: "1798.00", project: "Office" },
+  { position: "2", description: "Electricity", account: "4120 Utilities", qty: "812", price: "0.14", net: "113.68", vat: "27.28", total: "140.96", project: "Office" },
+  { position: "3", description: "Cleaning service, twice a week, including windows on the street side", account: "4130 Maintenance", qty: "8", price: "35.00", net: "280.00", vat: "67.20", total: "347.20", project: "Office" },
+];
+
+function ColumnLayoutDemo() {
+  const layout = useColumnLayout("demo-rows", {
+    order: ROW_COLUMNS.map((c) => c.id),
+    hidden: ["project"],
+  });
+  const visible = layout.order.filter((id) => layout.visibility[id] !== false);
+  const label = (id: string) => ROW_COLUMNS.find((c) => c.id === id)?.label;
+
+  return (
+    <div className="w-full max-w-4xl">
+      <div className="mb-2 flex items-center justify-between">
+        <Text size="sm" tone="muted">
+          Drag a header edge to move width between two columns; double-click it for automatic widths.
+        </Text>
+        <TableColumnOptions
+          iconOnly
+          columns={ROW_COLUMNS}
+          visibility={layout.visibility}
+          onVisibilityChange={layout.setVisibility}
+          order={layout.order}
+          onOrderChange={layout.setOrder}
+          onReset={layout.reset}
+          canReset={layout.customized}
+        />
+      </div>
+      <div className="overflow-hidden rounded-lg border border-border">
+        <Table
+          columns={[...visible, "actions"]}
+          columnWidths={layout.widths}
+          onColumnWidthsChange={layout.setWidths}
+          fixedColumns={{ actions: 60 }}
+        >
+          <TableHeader>
+            <TableRow>
+              {visible.map((id) => (
+                <TableHead key={id} column={id} className={ROW_FIGURES.has(id) ? "text-right" : undefined}>
+                  {label(id)}
+                </TableHead>
+              ))}
+              <TableHead column="actions" />
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {ROW_DATA.map((row) => (
+              <TableRow key={row.position}>
+                {visible.map((id) => (
+                  <TableCell
+                    key={id}
+                    className={cn("max-w-72 truncate", ROW_FIGURES.has(id) && "text-right font-mono tabular-nums")}
+                  >
+                    {row[id]}
+                  </TableCell>
+                ))}
+                <TableCell className="py-0">
+                  <Button variant="ghost" size="icon" aria-label="Edit">
+                    <Pencil />
+                  </Button>
+                </TableCell>
+              </TableRow>
+            ))}
+          </TableBody>
+        </Table>
+      </div>
     </div>
   );
 }
@@ -3683,6 +3776,14 @@ const GROUPS: GroupDef[] = [
       { id: "radiocard", label: "Radio card", render: () => <RadioCardDemo /> },
       { id: "palette-picker", label: "Palette picker", render: () => <PalettePickerDemo /> },
       { id: "stepcard", label: "Step card", render: () => <StepCardDemo /> },
+      { id: "focus-layout", label: "Focus layout", render: () => <FocusLayoutDemo /> },
+      { id: "step-progress", label: "Step progress", render: () => <StepProgressDemo /> },
+      { id: "countdown-button", label: "Countdown button", render: () => <CountdownButtonDemo /> },
+      { id: "segmented-control", label: "Segmented control", render: () => <SegmentedControlDemo /> },
+      { id: "setup-checklist", label: "Setup checklist, progress ring", render: () => <SetupChecklistDemo /> },
+      { id: "plan-card", label: "Plan card, add-on row", render: () => <PlanCardDemo /> },
+      { id: "iban-image", label: "IBAN input, image upload", render: () => <IbanInputDemo /> },
+      { id: "file-drop-row", label: "File drop row", render: () => <FileDropRowDemo /> },
       { id: "dashboard-primitives", label: "Dashboard primitives", render: () => <DashboardPrimitivesDemo /> },
       { id: "scrollbars", label: "Scrollbars", render: () => <ScrollbarsDemo /> },
       { id: "attachment", label: "Attachment", render: () => <AttachmentDemo /> },
@@ -3792,6 +3893,9 @@ const GROUPS: GroupDef[] = [
       },
       {
         id: "line-items", label: "Line items", render: () => <LineItemsDemo />,
+      },
+      {
+        id: "column-layout", label: "Column layout (resize, reorder, remember)", render: () => <ColumnLayoutDemo />,
       },
       {
         id: "tablecard", label: "Table card", render: () => (
