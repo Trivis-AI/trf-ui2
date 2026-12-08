@@ -55,6 +55,10 @@ import {
 } from "./mock/server";
 import type { LiveChange } from "@trf/ui2";
 import { useMockQuery } from "./mock/use-mock-query";
+import {
+  CountdownButtonDemo, FileDropRowDemo, FocusLayoutDemo, IbanInputDemo, PlanCardDemo, SegmentedControlDemo,
+  SetupChecklistDemo, StepProgressDemo,
+} from "./focus-flow-demos";
 
 /* ------------------------------------------------------------------ helpers */
 
@@ -3772,6 +3776,14 @@ const GROUPS: GroupDef[] = [
       { id: "radiocard", label: "Radio card", render: () => <RadioCardDemo /> },
       { id: "palette-picker", label: "Palette picker", render: () => <PalettePickerDemo /> },
       { id: "stepcard", label: "Step card", render: () => <StepCardDemo /> },
+      { id: "focus-layout", label: "Focus layout", render: () => <FocusLayoutDemo /> },
+      { id: "step-progress", label: "Step progress", render: () => <StepProgressDemo /> },
+      { id: "countdown-button", label: "Countdown button", render: () => <CountdownButtonDemo /> },
+      { id: "segmented-control", label: "Segmented control", render: () => <SegmentedControlDemo /> },
+      { id: "setup-checklist", label: "Setup checklist, progress ring", render: () => <SetupChecklistDemo /> },
+      { id: "plan-card", label: "Plan card, add-on row", render: () => <PlanCardDemo /> },
+      { id: "iban-image", label: "IBAN input, image upload", render: () => <IbanInputDemo /> },
+      { id: "file-drop-row", label: "File drop row", render: () => <FileDropRowDemo /> },
       { id: "dashboard-primitives", label: "Dashboard primitives", render: () => <DashboardPrimitivesDemo /> },
       { id: "scrollbars", label: "Scrollbars", render: () => <ScrollbarsDemo /> },
       { id: "attachment", label: "Attachment", render: () => <AttachmentDemo /> },

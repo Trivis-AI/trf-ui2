@@ -282,6 +282,28 @@ export type { ConfirmDialogProps, ConfirmOptions } from "./components/ui/confirm
 export { StepCard } from "./components/step-card";
 export type { StepCardProps } from "./components/step-card";
 
+// Focus flows: a page for one task without the shell (first-run setup, a payment).
+export { FocusLayout, FocusLayoutChip } from "./components/focus-layout";
+export type { FocusLayoutProps, FocusLayoutChipProps } from "./components/focus-layout";
+export { StepProgress } from "./components/step-progress";
+export type { StepProgressProps, StepProgressStep } from "./components/step-progress";
+export { CountdownButton } from "./components/countdown-button";
+export type { CountdownButtonProps } from "./components/countdown-button";
+export { SegmentedControl } from "./components/segmented-control";
+export type { SegmentedControlProps, SegmentedControlOption } from "./components/segmented-control";
+export { ProgressRing } from "./components/progress-ring";
+export type { ProgressRingProps } from "./components/progress-ring";
+export { SetupChecklist, SetupChecklistGroup, SetupChecklistItem, SetupChecklistDone } from "./components/setup-checklist";
+export type { SetupChecklistProps, SetupChecklistGroupProps, SetupChecklistItemProps, SetupChecklistDoneProps } from "./components/setup-checklist";
+export { PlanCard } from "./components/plan-card";
+export type { PlanCardProps } from "./components/plan-card";
+export { AddOnRow } from "./components/add-on-row";
+export type { AddOnRowProps } from "./components/add-on-row";
+export { IbanInput, isValidIban, isFullLengthIban, formatIban, normalizeIban } from "./components/iban-input";
+export type { IbanInputProps } from "./components/iban-input";
+export { ImageUpload } from "./components/image-upload";
+export type { ImageUploadProps } from "./components/image-upload";
+
 export { InfoGrid, InfoField } from "./components/info-grid";
 export type { InfoGridProps, InfoFieldProps } from "./components/info-grid";
 
@@ -362,6 +384,8 @@ export { useScrollbarActivity, installScrollbarActivity } from "./hooks/useScrol
 // TablePage does it for its search, the shell's menu search is the fallback.
 export { usePageFocus, canTakePageFocus, FOCUS_FALLBACK_ATTR } from "./hooks/usePageFocus";
 
+export { FileDropRow } from "./components/file-drop-row";
+export type { FileDropRowProps } from "./components/file-drop-row";
 export { AttachmentDropzone } from "./components/attachment-dropzone";
 export type { AttachmentDropzoneProps, AttachmentDropzoneFile } from "./components/attachment-dropzone";
 
