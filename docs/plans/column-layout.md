@@ -5,6 +5,11 @@ list. ui2 v7.37.0 (trivis merged), frontpurchase v7.27.3 (release pull request #
 staging first. The one new text is on services main (v7.16.155 on staging) and left for Tom's next
 services release; until then the handle's screen-reader label is English.
 
+Sales invoice rows, 2026-12-08: built and checked locally, not committed. Two worktrees named
+`table-column-layout` hold it: trf-ui2 (elastic columns, per-column minimums) and frontinvoices
+(`InvoiceRowsSection.tsx`, package pinned to v7.37.0 for now). To ship: release ui2 with the table
+change, bump frontinvoices to that tag, staging, Jaak's test, production.
+
 ## The ask
 
 Tom, 2026-12-08: on purchase invoice rows people want to change the column widths and the column
@@ -33,6 +38,13 @@ order is also different from ours.
   `purchase-invoice-rows`; the list uses the hook under its old key `purchase-invoices`;
   `lib/tableColumns.ts` is deleted.
 - services: one new text, `<trn-ui-resize-column>`, in all eleven languages.
+- Not committed yet, for sales invoice rows:
+  - `Table` gains `elasticColumns` and `minColumnWidths` (see the decisions below).
+  - frontinvoices `InvoiceRowsSection.tsx`: order and hidden columns under the key
+    `sales-invoice-rows`, shared by the draft and the confirmed view. Widths are per view: the
+    draft's under the same key, the confirmed view's under `sales-invoice-rows-confirmed`. Reset
+    clears both. `elasticColumns={['description']}`; a draft's columns go down to 64px, the
+    quantity to 104px (it holds the unit), the description to 160px.
 
 ## Decisions taken while building
 
@@ -44,6 +56,16 @@ order is also different from ours.
   as soon as the neighbour was a narrow figure column.
 - Widths are weights resolved against the container, so a layout made on a wide screen still fits
   with the AI panel open.
+- Elastic columns, found on sales rows. That table gives the description every spare pixel, so
+  each figure column is exactly as wide as its widest amount. In proportion mode any loss cut the
+  amounts with an ellipsis: on the first drag (the actions column was declared half a pixel wider
+  than it rendered) and on every narrower window. With `elasticColumns` the named column takes the
+  difference, the others keep their exact width, and the table scrolls once the elastic column is
+  at its minimum. Stored widths are rounded up to two decimals for the same reason. Proportion
+  mode is unchanged for tables that do not name an elastic column.
+- Sales rows keep widths per view. A draft's cells are fields (quantity with its unit, the tax
+  rate picker) and a confirmed row's are figures, so a width dragged on one would squeeze the
+  other.
 
 ## Left to do
 
@@ -51,8 +73,10 @@ order is also different from ours.
 2. services to production with Tom's next release (carries `<trn-ui-resize-column>`).
 3. Merit's default column order for purchase rows, from Tom: set it in `ROW_COLUMN_META`
    (frontpurchase `InvoiceEdit.tsx`).
-4. The other six tables: sales invoice rows (frontinvoices `InvoiceRowsSection.tsx`, an editable
-   table, so check the inputs in narrow columns), then the five lists.
-5. Dragged widths in `TableView` / `ServerDataTable` (the lists). Not built: those tables size
+4. Sales invoice rows: commit and ship (see the status above). Then the five lists.
+5. Purchase rows: add `elasticColumns={['description']}` with the next ui2 bump there. Its
+   columns have spare width, so the first drag does not cut anything, but a narrower window
+   still shrinks the amounts in proportion.
+6. Dragged widths in `TableView` / `ServerDataTable` (the lists). Not built: those tables size
    columns through `meta.width` and have their own overflow handling, which the fixed layout has
    to be fitted into.
