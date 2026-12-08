@@ -5,11 +5,9 @@ list. ui2 v7.37.0 (trivis merged), frontpurchase v7.27.3 (release pull request #
 staging first. The one new text is on services main (v7.16.155 on staging) and left for Tom's next
 services release; until then the handle's screen-reader label is English.
 
-Sales invoice rows, 2026-12-08: on staging (trf.is), not in production. ui2 v7.39.0 (elastic
-columns, per-column minimums), frontinvoices v7.12.82. Checked on a local page with sample data,
-not on the real page signed in: that is Jaak's staging test. Then production: ui2 `main` into
-`trivis`, frontinvoices the same way (check `origin/trivis..origin/main` first for what else
-rides along).
+Sales invoice rows, 2026-12-08: in production. ui2 v7.39.0 (elastic columns, per-column minimums,
+`main` merged into `trivis`), frontinvoices v7.12.82 (release pull request #37). Jaak tested on
+staging first.
 
 ## The ask
 
@@ -74,8 +72,7 @@ order is also different from ours.
 2. services to production with Tom's next release (carries `<trn-ui-resize-column>`).
 3. Merit's default column order for purchase rows, from Tom: set it in `ROW_COLUMN_META`
    (frontpurchase `InvoiceEdit.tsx`).
-4. Sales invoice rows: Jaak's staging test, then production (see the status above). Then the
-   five lists.
+4. Done: sales invoice rows. Next the five lists.
 5. Purchase rows: add `elasticColumns={['description']}` with the next ui2 bump there. Its
    columns have spare width, so the first drag does not cut anything, but a narrower window
    still shrinks the amounts in proportion.
