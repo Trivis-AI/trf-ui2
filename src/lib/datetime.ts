@@ -45,8 +45,14 @@ const LANG_LOCALE: Record<string, string> = {
   lt: "lt-LT",
 };
 
-// Org country (OrganizationClaim.Country, full English name) → locale fallback.
+// Org country (OrganizationClaim.Country) → locale fallback. Tokens carry the
+// ISO 3166-1 alpha-2 code today ("EE"); older ones the full English name.
+// Without the code an Estonian org with no account language fell back to the
+// browser's region and showed US dates (10/27/2026) — payroll walk 2026-12-09.
 const COUNTRY_LOCALE: Record<string, string> = {
+  EE: "et-EE",
+  LV: "lv-LV",
+  LT: "lt-LT",
   Estonia: "et-EE",
   Latvia: "lv-LV",
   Lithuania: "lt-LT",
@@ -209,7 +215,8 @@ export function dateTimePrefsFromToken(token: string | null | undefined): DateTi
       o?: { c?: string };
     };
     const fromAccount = canonicalize(claims?.a?.l);
-    const country = (claims?.o?.c ?? "").trim();
+    const rawCountry = (claims?.o?.c ?? "").trim();
+    const country = rawCountry.length === 2 ? rawCountry.toUpperCase() : rawCountry;
     return {
       locale: fromAccount ?? COUNTRY_LOCALE[country],
       dateFormat: asDatePreset(claims?.a?.df),
