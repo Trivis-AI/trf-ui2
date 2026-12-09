@@ -131,6 +131,7 @@ export function SegmentedControlDemo() {
 
 export function SetupChecklistDemo() {
   const [done, setDone] = useState<Record<string, boolean>>({ company: true, plan: true });
+  const [wideOpen, setWideOpen] = useState(true);
   const items: [string, string, string, string][] = [
     ["company", "Company details", "", "Taken from the business register."],
     ["iban", "Bank account", "1 min", "Shown on every invoice you send."],
@@ -157,11 +158,13 @@ export function SetupChecklistDemo() {
           </SetupChecklist>
         </CardContent>
       </Card>
-      {/* On a wide page: groups side by side, each group's done items folded into one line. */}
+      {/* On a wide page: groups side by side, each group's done items folded into one line, and the whole list folds under its header. */}
       <Card className="w-full">
         <CardContent className="pt-6">
-          <SetupChecklist columns title="Get Trivis ready" description="When you have time. Done things tick themselves." done={3} total={9}>
+          <SetupChecklist columns title="Get Trivis ready" done={3} total={9} open={wideOpen} onOpenChange={setWideOpen}>
             <SetupChecklistGroup label="The basics">
+              {/* One click, nothing to explain: a plain row with its button at the right. */}
+              <SetupChecklistItem title="Make your first invoice" action={<Button size="sm">New sales invoice</Button>} />
               <SetupChecklistItem title="Logo on invoices" hint="1 min"><span>A PNG or SVG works best.</span></SetupChecklistItem>
               <SetupChecklistItem title="Invoices from your own email" hint="2 min"><span>Connect Microsoft 365 or Google.</span></SetupChecklistItem>
               <SetupChecklistDone label="Done" items={["Company details", "Bank account", <a key="plan" href="#setup-checklist" className="underline-offset-4 hover:underline">Plan: Standard</a>]} />

@@ -105,11 +105,26 @@ put it in a `Card`, a popover or a page section.
 An item with children opens and closes on click (pass `open` and `onOpenChange` to control it).
 `done` should come from real data, not from the click.
 
+A list that should fold away rather than disappear takes `open` and `onOpenChange` on
+`SetupChecklist`: the header (ring and title) becomes the button, with a chevron, and stays
+when the list is folded. Remember the choice where the host remembers such things.
+
+An item that is one click and needs no explaining takes `action` in place of children: a
+small button at the right end of a plain row that does not open.
+
+```tsx
+<SetupChecklistItem title="Make your first invoice" done={hasInvoice}
+  action={<Button size="sm" asChild><a href={newInvoice}>New invoice</a></Button>} />
+```
+
 To keep a long list short:
 
 - `columns` on `SetupChecklist` lays the groups side by side where the list itself has the
   room (two from about 670 px wide, three from about 1020 px). It measures the list, not the
-  window, so it is safe beside a menu or a side panel.
+  window, so it is safe beside a menu or a side panel. The groups run down each column in
+  their order, and the columns are balanced by how many rows each group has (its items and
+  its done line), so a short group sits under another instead of leaving a gap beside a
+  long one. Opening an item does not move any group to another column.
 - `SetupChecklistDone` folds a group's done items into one line: one tick and the titles.
   Put it last in the group, after the items still to do, and give it only the done ones.
   A title can be a link when the done thing can still be changed.
