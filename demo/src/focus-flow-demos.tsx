@@ -299,6 +299,7 @@ export function IbanInputDemo() {
 export function FileDropRowDemo() {
   const [state, setState] = useState<"idle" | "busy" | "done">("idle");
   const [name, setName] = useState("");
+  const [many, setMany] = useState<string[]>([]);
   return (
     <Stack gap={3} className="w-full max-w-2xl">
       <FileDropRow
@@ -316,6 +317,14 @@ export function FileDropRowDemo() {
         }}
       />
       <Text size="sm" tone="muted">Takes one file by drop or from the picker. It does not upload: the caller does, and says what became of the file.</Text>
+      <FileDropRow
+        title={many.length ? `${many.length} files taken` : "Your supplier invoices"}
+        hint={many.length ? many.join(", ") : "PDFs or pictures, as many as you have. Drop them here or choose them."}
+        browseLabel="Choose files"
+        accept=".pdf,.png,.jpg,.jpeg"
+        onFiles={(files) => setMany(files.map((f) => f.name))}
+      />
+      <Text size="sm" tone="muted">With onFiles it takes several files at once, by drop or from the picker.</Text>
     </Stack>
   );
 }

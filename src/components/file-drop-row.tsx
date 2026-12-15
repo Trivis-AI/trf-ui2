@@ -13,7 +13,12 @@ export interface FileDropRowProps {
   /** The picker button's label ("Choose a file"). */
   browseLabel: React.ReactNode;
   /** The one file dropped or picked. Uploading it is the caller's work. */
-  onFile: (file: File) => void;
+  onFile?: (file: File) => void;
+  /**
+   * Takes several files at once (a pile of supplier invoices): every fitting file dropped or
+   * picked, in one call. With it the picker allows a multiple choice and `onFile` is not called.
+   */
+  onFiles?: (files: File[]) => void;
   /** As on a file input: mime types and ".ext" endings, comma separated. Checked on a drop too. */
   accept?: string;
   disabled?: boolean;
@@ -27,14 +32,14 @@ export interface FileDropRowProps {
 }
 
 /**
- * A place to drop one file, as a row: an icon, what to drop, a quiet hint and a button that
+ * A place to drop one file (or several, with `onFiles`), as a row: an icon, what to drop, a quiet hint and a button that
  * opens the picker. The whole row takes the drop. It never uploads: `onFile` hands the file
  * over and the caller shows what became of it through `title`, `hint`, `busy`, `icon` and
  * `action`. For an image shown in place use `ImageUpload`, for a list of files
  * `AttachmentDropzone`.
  */
 export function FileDropRow({
-  title, hint, browseLabel, onFile, accept, disabled = false, busy = false, icon, action, className,
+  title, hint, browseLabel, onFile, onFiles, accept, disabled = false, busy = false, icon, action, className,
 }: FileDropRowProps) {
   // A dropped file skips the picker's filter, so `accept` is checked here too.
   const allowed = (accept ?? "").split(",").map((a) => a.trim().toLowerCase()).filter(Boolean);
@@ -48,11 +53,16 @@ export function FileDropRow({
   const off = disabled || busy;
   const { isDragging, dropzoneProps, inputProps, open } = useFileDrop({
     onFiles: (files) => {
+      if (onFiles) {
+        const fitting = files.filter(fits);
+        if (fitting.length) onFiles(fitting);
+        return;
+      }
       const file = files.find(fits);
-      if (file) onFile(file);
+      if (file) onFile?.(file);
     },
     accept,
-    multiple: false,
+    multiple: !!onFiles,
     disabled: off,
   });
   return (
