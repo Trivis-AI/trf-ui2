@@ -195,6 +195,8 @@ button (a link to where the file went).
 `onFiles` in place of `onFile` takes several files in one call. A file that `accept` leaves out
 (a drop skips the picker's filter) goes to `onRejected`. Always pass it and say that the file was
 not taken: without it the row leaves the file out silently and the page looks as if nothing happened.
+When one drop holds both kinds, `onRejected` is called after `onFile` or `onFiles`, so a caller that
+clears its messages when files arrive still shows this one.
 
 ## Related
 

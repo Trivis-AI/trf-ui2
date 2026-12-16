@@ -24,6 +24,7 @@ export interface FileDropRowProps {
   /**
    * The files dropped or picked that `accept` leaves out, so the caller can say that they were
    * not taken. Without it such a file is left out silently, which reads as a page that did nothing.
+   * Called after `onFile` or `onFiles` when one drop holds both kinds.
    */
   onRejected?: (files: File[]) => void;
   disabled?: boolean;
@@ -61,12 +62,13 @@ export function FileDropRow({
     onFiles: (files) => {
       const fitting = files.filter(fits);
       const rejected = files.filter((f) => !fits(f));
-      if (rejected.length) onRejected?.(rejected);
       if (onFiles) {
         if (fitting.length) onFiles(fitting);
-        return;
+      } else if (fitting[0]) {
+        onFile?.(fitting[0]);
       }
-      if (fitting[0]) onFile?.(fitting[0]);
+      // Last, so a caller that clears its messages when files arrive still shows this one.
+      if (rejected.length) onRejected?.(rejected);
     },
     accept,
     multiple: !!onFiles,
