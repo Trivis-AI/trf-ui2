@@ -188,8 +188,13 @@ button (a link to where the file went).
   accept=".pdf,.xlsx"
   busy={sending}
   onFile={send}
+  onRejected={(files) => setError(`${files.map((f) => f.name).join(", ")}: use a PDF or Excel file.`)}
 />
 ```
+
+`onFiles` in place of `onFile` takes several files in one call. A file that `accept` leaves out
+(a drop skips the picker's filter) goes to `onRejected`. Always pass it and say that the file was
+not taken: without it the row leaves the file out silently and the page looks as if nothing happened.
 
 ## Related
 

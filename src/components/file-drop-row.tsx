@@ -21,6 +21,11 @@ export interface FileDropRowProps {
   onFiles?: (files: File[]) => void;
   /** As on a file input: mime types and ".ext" endings, comma separated. Checked on a drop too. */
   accept?: string;
+  /**
+   * The files dropped or picked that `accept` leaves out, so the caller can say that they were
+   * not taken. Without it such a file is left out silently, which reads as a page that did nothing.
+   */
+  onRejected?: (files: File[]) => void;
   disabled?: boolean;
   /** The file is on its way: a spinner in place of the icon, no button. */
   busy?: boolean;
@@ -35,11 +40,12 @@ export interface FileDropRowProps {
  * A place to drop one file (or several, with `onFiles`), as a row: an icon, what to drop, a quiet hint and a button that
  * opens the picker. The whole row takes the drop. It never uploads: `onFile` hands the file
  * over and the caller shows what became of it through `title`, `hint`, `busy`, `icon` and
- * `action`. For an image shown in place use `ImageUpload`, for a list of files
+ * `action`. A file `accept` leaves out goes to `onRejected`: say there that it was not taken.
+ * For an image shown in place use `ImageUpload`, for a list of files
  * `AttachmentDropzone`.
  */
 export function FileDropRow({
-  title, hint, browseLabel, onFile, onFiles, accept, disabled = false, busy = false, icon, action, className,
+  title, hint, browseLabel, onFile, onFiles, accept, onRejected, disabled = false, busy = false, icon, action, className,
 }: FileDropRowProps) {
   // A dropped file skips the picker's filter, so `accept` is checked here too.
   const allowed = (accept ?? "").split(",").map((a) => a.trim().toLowerCase()).filter(Boolean);
@@ -53,13 +59,14 @@ export function FileDropRow({
   const off = disabled || busy;
   const { isDragging, dropzoneProps, inputProps, open } = useFileDrop({
     onFiles: (files) => {
+      const fitting = files.filter(fits);
+      const rejected = files.filter((f) => !fits(f));
+      if (rejected.length) onRejected?.(rejected);
       if (onFiles) {
-        const fitting = files.filter(fits);
         if (fitting.length) onFiles(fitting);
         return;
       }
-      const file = files.find(fits);
-      if (file) onFile?.(file);
+      if (fitting[0]) onFile?.(fitting[0]);
     },
     accept,
     multiple: !!onFiles,

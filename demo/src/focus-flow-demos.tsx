@@ -300,6 +300,7 @@ export function FileDropRowDemo() {
   const [state, setState] = useState<"idle" | "busy" | "done">("idle");
   const [name, setName] = useState("");
   const [many, setMany] = useState<string[]>([]);
+  const [refused, setRefused] = useState<string[]>([]);
   return (
     <Stack gap={3} className="w-full max-w-2xl">
       <FileDropRow
@@ -322,9 +323,13 @@ export function FileDropRowDemo() {
         hint={many.length ? many.join(", ") : "PDFs or pictures, as many as you have. Drop them here or choose them."}
         browseLabel="Choose files"
         accept=".pdf,.png,.jpg,.jpeg"
-        onFiles={(files) => setMany(files.map((f) => f.name))}
+        onFiles={(files) => { setMany(files.map((f) => f.name)); setRefused([]); }}
+        onRejected={(files) => setRefused(files.map((f) => f.name))}
       />
-      <Text size="sm" tone="muted">With onFiles it takes several files at once, by drop or from the picker.</Text>
+      {refused.length > 0 && (
+        <Text size="sm" tone="destructive" role="alert">Not taken, this kind of file cannot be read here: {refused.join(", ")}</Text>
+      )}
+      <Text size="sm" tone="muted">With onFiles it takes several files at once, by drop or from the picker. A file accept leaves out goes to onRejected: drop a text file here to see it.</Text>
     </Stack>
   );
 }
