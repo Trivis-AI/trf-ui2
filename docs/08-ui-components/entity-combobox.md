@@ -94,8 +94,13 @@ function CustomerField() {
 | `fallbackBusy` | `boolean` | `false` | Dims + disables secondary rows |
 | `id` / `placeholder` / `disabled` / `required` / `className` | | | Standard |
 
-`EntityComboboxItem`: `{ key, title, code?, description? }` — title is the main line, code renders
-muted inline, description as a muted sub-line.
+`EntityComboboxItem`: `{ key, title, code?, description?, disabled?, indent? }` — title is the main
+line, code renders muted inline, description as a muted sub-line.
+
+`disabled` shows a row nobody can take, for one that explains the rows below it: a parent product
+above its variants. It is muted, has no badge, and the arrow keys, `Enter`, a click and leaving the
+field all pass over it. Say why in `description` ("Choose a variant"). `indent` sets a row in under
+the one above.
 
 ## Behavior
 
@@ -103,7 +108,7 @@ muted inline, description as a muted sub-line.
 - Keyboard: `↓`/`↑`/`Home`/`End` move the highlight, `Enter` takes the highlighted row
   (primary or fallback), `Escape` closes.
 - **Leaving the field accepts** — by `Tab` or by clicking anywhere outside, the highlighted
-  row is taken, or the first primary suggestion when nothing is highlighted. Fallback rows
+  row is taken, or the first primary suggestion that is not `disabled` when nothing is highlighted. Fallback rows
   are never taken this way: they create a record somewhere else, which leaving a field must
   not do silently. Without this a user who typed a name and moved on left the field holding
   free text that looked picked but carried no id. Both ways out behave the same — a

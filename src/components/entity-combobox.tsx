@@ -14,6 +14,14 @@ export interface EntityComboboxItem {
   code?: string;
   /** Muted sub-line (e.g. email or address). */
   description?: string;
+  /**
+   * Shown but never taken: not by a click, the keyboard, or leaving the field.
+   * For a row that explains the ones below it, such as a parent product above
+   * its variants; say why in `description`.
+   */
+  disabled?: boolean;
+  /** Set in under the row above it, as one of its kind. */
+  indent?: boolean;
 }
 
 export interface EntityComboboxProps {
@@ -114,6 +122,15 @@ export function EntityCombobox({
     [items, fallbackItems, fallbackLoading]
   );
   const [activeIndex, setActiveIndex] = React.useState(-1);
+  /** The next row that can be taken, from `from` in steps of `by`, round the ends; -1 when there is none. */
+  const nextIndex = (from: number, by: 1 | -1) => {
+    const n = options.length;
+    for (let step = 0; step < n; step++) {
+      const i = (((from + by * step) % n) + n) % n;
+      if (!options[i].item.disabled) return i;
+    }
+    return -1;
+  };
 
   const handleInput = (next: string) => {
     onQueryChange(next);
@@ -125,13 +142,14 @@ export function EntityCombobox({
   };
 
   const pick = (item: EntityComboboxItem) => {
+    if (item.disabled) return;
     setOpen(false);
     setActiveIndex(-1);
     onPick(item);
   };
 
   const pickFallback = (item: EntityComboboxItem) => {
-    if (fallbackBusy) return;
+    if (fallbackBusy || item.disabled) return;
     onFallbackPick?.(item);
   };
 
@@ -140,19 +158,17 @@ export function EntityCombobox({
 
   /**
    * The row that leaving the field accepts: the highlighted one, or the first
-   * suggestion when the user has only typed. Fallback rows are never taken this
+   * suggestion that can be taken when the user has only typed. Fallback rows are never taken this
    * way — they create a record somewhere else, which leaving a field must not do
    * silently. Null when there is nothing obvious to take.
    */
   const acceptCandidate = (): EntityComboboxItem | null => {
     if (!showDropdown) return null;
-    const option =
-      activeIndex >= 0 && activeIndex < options.length
-        ? options[activeIndex]
-        : items.length > 0
-          ? { item: items[0], kind: "primary" as const }
-          : null;
-    return option?.kind === "primary" ? option.item : null;
+    if (activeIndex >= 0 && activeIndex < options.length) {
+      const option = options[activeIndex];
+      return option.kind === "primary" && !option.item.disabled ? option.item : null;
+    }
+    return items.find((item) => !item.disabled) ?? null;
   };
 
   // Close on click/tap outside. The list is portalled, so it is not inside
@@ -204,22 +220,22 @@ export function EntityCombobox({
       if (e.key === "ArrowDown" && hasContent) {
         e.preventDefault();
         setOpen(true);
-        setActiveIndex(0);
+        setActiveIndex(nextIndex(0, 1));
       }
       return;
     }
     if (e.key === "ArrowDown") {
       e.preventDefault();
-      setActiveIndex((i) => (options.length === 0 ? -1 : (i + 1) % options.length));
+      setActiveIndex((i) => nextIndex(i + 1, 1));
     } else if (e.key === "ArrowUp") {
       e.preventDefault();
-      setActiveIndex((i) => (options.length === 0 ? -1 : i <= 0 ? options.length - 1 : i - 1));
+      setActiveIndex((i) => nextIndex(i <= 0 ? options.length - 1 : i - 1, -1));
     } else if (e.key === "Home") {
       e.preventDefault();
-      setActiveIndex(0);
+      setActiveIndex(nextIndex(0, 1));
     } else if (e.key === "End") {
       e.preventDefault();
-      setActiveIndex(options.length - 1);
+      setActiveIndex(nextIndex(options.length - 1, -1));
     } else if (e.key === "Enter" && activeIndex >= 0 && activeIndex < options.length) {
       // Only swallow Enter when a row is highlighted, so plain typing + Enter
       // still reaches the surrounding form.
@@ -255,8 +271,15 @@ export function EntityCombobox({
     };
   }, [showDropdown, items.length, fallbackItems.length, fallbackLoading]);
 
-  const rowCls =
-    "flex cursor-pointer items-center justify-between gap-2 px-3 py-2 text-sm hover:bg-accent hover:text-accent-foreground";
+  const rowCls = (item: EntityComboboxItem, active: boolean) =>
+    cn(
+      "flex items-center justify-between gap-2 px-3 py-2 text-sm",
+      item.disabled
+        ? "cursor-default text-muted-foreground"
+        : "cursor-pointer hover:bg-accent hover:text-accent-foreground",
+      item.indent && "pl-6",
+      active && "bg-accent text-accent-foreground"
+    );
 
   const renderRow = (item: EntityComboboxItem) => (
     <div className="min-w-0">
@@ -310,12 +333,13 @@ export function EntityCombobox({
               data-option-index={i}
               role="option"
               aria-selected={activeIndex === i}
-              className={cn(rowCls, activeIndex === i && "bg-accent text-accent-foreground")}
-              onMouseEnter={() => setActiveIndex(i)}
+              aria-disabled={item.disabled || undefined}
+              className={rowCls(item, activeIndex === i)}
+              onMouseEnter={() => setActiveIndex(item.disabled ? -1 : i)}
               onClick={() => pick(item)}
             >
               {renderRow(item)}
-              {pickLabel ? (
+              {pickLabel && !item.disabled ? (
                 <Badge variant="secondary" className="shrink-0">
                   {pickLabel}
                 </Badge>
@@ -343,16 +367,13 @@ export function EntityCombobox({
                   data-option-index={index}
                   role="option"
                   aria-selected={activeIndex === index}
-                  className={cn(
-                    rowCls,
-                    activeIndex === index && "bg-accent text-accent-foreground",
-                    fallbackBusy && "pointer-events-none opacity-50"
-                  )}
-                  onMouseEnter={() => setActiveIndex(index)}
+                  aria-disabled={item.disabled || undefined}
+                  className={cn(rowCls(item, activeIndex === index), fallbackBusy && "pointer-events-none opacity-50")}
+                  onMouseEnter={() => setActiveIndex(item.disabled ? -1 : index)}
                   onClick={() => pickFallback(item)}
                 >
                   {renderRow(item)}
-                  {fallbackPickLabel ? (
+                  {fallbackPickLabel && !item.disabled ? (
                     <Badge variant="warning" className="shrink-0">
                       {fallbackPickLabel}
                     </Badge>
