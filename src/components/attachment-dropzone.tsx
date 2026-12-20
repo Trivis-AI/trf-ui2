@@ -1,5 +1,5 @@
 import * as React from "react";
-import { FilePlus, FileText, Upload, X } from "lucide-react";
+import { FilePlus, FileText, ImageOff, Upload, X } from "lucide-react";
 import { cn } from "../lib/utils";
 import { tr } from "../lib/i18n";
 import { useFileDrop } from "../hooks/useFileDrop";
@@ -53,15 +53,18 @@ function fileKind(file: File): string {
 
 function ImagePreview({ file }: { file: File }) {
   const [url, setUrl] = React.useState<string | null>(null);
+  const [broken, setBroken] = React.useState(false);
   React.useEffect(() => {
     // Create + revoke in the same effect — with a memo/effect split, Strict Mode's
     // mount-cleanup-remount cycle revokes the memoized URL before it's ever validly rendered.
     const objectUrl = URL.createObjectURL(file);
     setUrl(objectUrl);
+    setBroken(false);
     return () => URL.revokeObjectURL(objectUrl);
   }, [file]);
+  if (broken) return <ImageOff />;
   if (!url) return null;
-  return <img src={url} alt="" />;
+  return <img src={url} alt="" onError={() => setBroken(true)} />;
 }
 
 /**
@@ -87,8 +90,11 @@ export function AttachmentDropzone({
     disabled,
   });
 
-  const images = files.filter(({ file }) => file.type.startsWith("image/"));
-  const otherFiles = files.filter(({ file }) => !file.type.startsWith("image/"));
+  // A picture that failed leaves the tiles for a row of its own: a tile is too
+  // narrow for the reason it was refused.
+  const isImage = (file: File) => file.type.startsWith("image/");
+  const images = files.filter(({ file, state }) => isImage(file) && state !== "error");
+  const rows = files.filter(({ file, state }) => !isImage(file) || state === "error");
 
   const addButton = (
     <Button
@@ -162,14 +168,20 @@ export function AttachmentDropzone({
               ))}
             </AttachmentGroup>
           )}
-          {otherFiles.map(({ id, file, state = "done", description }) => (
+          {rows.map(({ id, file, state = "done", description }) => (
             <Attachment key={id} state={state} className="w-full">
-              <AttachmentMedia>
-                <FileText />
-              </AttachmentMedia>
+              {isImage(file) ? (
+                <AttachmentMedia variant="image">
+                  <ImagePreview file={file} />
+                </AttachmentMedia>
+              ) : (
+                <AttachmentMedia>
+                  <FileText />
+                </AttachmentMedia>
+              )}
               <AttachmentContent>
                 <AttachmentTitle>{file.name}</AttachmentTitle>
-                <AttachmentDescription>
+                <AttachmentDescription className={state === "error" ? "text-clip break-words" : undefined}>
                   {description ?? `${fileKind(file)} · ${formatSize(file.size)}`}
                 </AttachmentDescription>
               </AttachmentContent>

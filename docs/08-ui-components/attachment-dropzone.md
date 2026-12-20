@@ -63,7 +63,9 @@ const [files, setFiles] = useState<AttachmentDropzoneFile[]>([]);
 - The dropzone does **not** upload — it only collects files. Own the actual upload and drive
   per-file `state`/`description` from the result.
 - Image files preview via an object URL (revoked on unmount); everything else shows a `FileText`
-  icon.
+  icon. An image the browser cannot show gets an `ImageOff` icon.
+- An image with `state: "error"` leaves the tiles and gets a full-width row, like other files: a tile is
+  too narrow for a reason. Error text wraps and is never cut, so put the whole reason in `description`.
 - Don't reimplement drag/drop/paste by hand — compose `useFileDrop` (or `AttachmentDropzone`
   directly) so behavior stays consistent across apps.
 - **Paste is window-level, not focus-based.** Clicking the dropzone opens the native file dialog
