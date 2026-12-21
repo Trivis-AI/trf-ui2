@@ -137,6 +137,8 @@ To keep a long list short:
 ```
  `ProgressRing` alone: `value` 0..1,
 `size` and `thickness` in pixels, children as the label in the middle; a full ring turns success.
+Inside a filled button or badge pass `tone="current"`: the ring is drawn in the text colour of
+what it sits on (the primary tone would vanish into a primary fill), and a full ring stays that colour.
 
 ## PlanCard
 

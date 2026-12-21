@@ -185,6 +185,11 @@ export function SetupChecklistDemo() {
         <ProgressRing value={0.4}>2/5</ProgressRing>
         <ProgressRing value={1}>5/5</ProgressRing>
         <ProgressRing value={0.66} size={28} thickness={3} />
+        {/* Inside a filled button the ring takes the button's text colour. */}
+        <Button size="sm">
+          <ProgressRing value={0.25} size={18} thickness={3} tone="current" aria-hidden="true" />
+          Setup 3/12
+        </Button>
       </Row>
     </Row>
   );
