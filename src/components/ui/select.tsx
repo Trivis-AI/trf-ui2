@@ -3,7 +3,23 @@ import * as SelectPrimitive from "@radix-ui/react-select";
 import { Check, ChevronDown } from "lucide-react";
 import { cn } from "../../lib/utils";
 
-const Select = SelectPrimitive.Root;
+/**
+ * Radix's Root, except that `onValueChange` never hears "".
+ *
+ * No item can have "" as its value (Radix refuses it), so "" only ever comes from the hidden
+ * <select> Radix keeps for forms: when the value arrives on the render where the items first
+ * appear (preselected the moment the list loads), that <select> has no option for it yet,
+ * falls back to "" and reports that as a choice. The caller's preselection was wiped out.
+ */
+function Select({ onValueChange, ...props }: React.ComponentProps<typeof SelectPrimitive.Root>) {
+  const report = React.useCallback(
+    (value: string) => {
+      if (value !== "") onValueChange?.(value);
+    },
+    [onValueChange]
+  );
+  return <SelectPrimitive.Root {...props} onValueChange={report} />;
+}
 const SelectGroup = SelectPrimitive.Group;
 const SelectValue = SelectPrimitive.Value;
 

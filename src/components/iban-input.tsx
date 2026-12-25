@@ -13,7 +13,7 @@ export function normalizeIban(value: string): string {
   return value.replace(/[^0-9a-zA-Z]/g, "").toUpperCase();
 }
 
-/** Groups of four, as printed on a bank statement. */
+/** Groups of four, the ISO paper form. IbanInput does not use it: in a field it reads as a card number. */
 export function formatIban(value: string): string {
   return normalizeIban(value).replace(/(.{4})(?=.)/g, "$1 ");
 }
@@ -58,35 +58,30 @@ export interface IbanInputProps extends Omit<React.ComponentProps<typeof Input>,
 const keptBefore = (text: string, at: number) => normalizeIban(text.slice(0, at)).length;
 
 /**
- * A text field for a bank account number: shows it in groups of four in the mono face, hands
- * back the compact form. Validation is the caller's (`isValidIban`), so the caller decides
- * when to complain; pass `aria-invalid` and put the message in the `Field`.
+ * A text field for a bank account number: shows it compact, upper case and without spaces, in
+ * the mono face, and hands back the same form. Not in groups of four: that reads as a card
+ * number. Validation is the caller's (`isValidIban`), so the caller decides when to complain;
+ * pass `aria-invalid` and put the message in the `Field`.
  *
- * The spaces are the field's own. The caret stays after the same letter or digit when they
- * move, and Backspace or Delete next to a space takes the character beyond it.
+ * Spaces and other separators typed or pasted are dropped. The caret stays after the same
+ * letter or digit.
  */
 export const IbanInput = React.forwardRef<HTMLInputElement, IbanInputProps>(
-  ({ value, onValueChange, onKeyDown, className, ...props }, ref) => {
+  ({ value, onValueChange, className, ...props }, ref) => {
     const inner = React.useRef<HTMLInputElement>(null);
     React.useImperativeHandle(ref, () => inner.current as HTMLInputElement);
     // Where the caret goes after the next render, counted in letters and digits.
     const caret = React.useRef<number | null>(null);
-    const shown = formatIban(value);
+    const shown = normalizeIban(value);
 
     React.useLayoutEffect(() => {
       const el = inner.current;
       const n = caret.current;
       caret.current = null;
       if (!el || n === null || document.activeElement !== el) return;
-      let pos = 0;
-      for (let seen = 0; pos < shown.length && seen < n; pos++) if (shown[pos] !== " ") seen++;
+      const pos = Math.min(n, shown.length);
       el.setSelectionRange(pos, pos);
     });
-
-    const change = (next: string, at: number) => {
-      caret.current = at;
-      onValueChange(next.slice(0, 34));
-    };
 
     return (
       <Input
@@ -99,23 +94,8 @@ export const IbanInput = React.forwardRef<HTMLInputElement, IbanInputProps>(
         value={shown}
         onChange={(e) => {
           const el = e.target;
-          change(normalizeIban(el.value), keptBefore(el.value, el.selectionStart ?? el.value.length));
-        }}
-        onKeyDown={(e) => {
-          onKeyDown?.(e);
-          if (e.defaultPrevented) return;
-          const el = e.currentTarget;
-          const at = el.selectionStart ?? 0;
-          if (at !== el.selectionEnd) return;
-          const raw = normalizeIban(el.value);
-          const n = keptBefore(el.value, at);
-          if (e.key === "Backspace" && at > 0 && el.value[at - 1] === " ") {
-            e.preventDefault();
-            change(raw.slice(0, n - 1) + raw.slice(n), n - 1);
-          } else if (e.key === "Delete" && el.value[at] === " ") {
-            e.preventDefault();
-            change(raw.slice(0, n) + raw.slice(n + 1), n);
-          }
+          caret.current = keptBefore(el.value, el.selectionStart ?? el.value.length);
+          onValueChange(normalizeIban(el.value).slice(0, 34));
         }}
         className={cn("font-mono", className)}
         {...props}

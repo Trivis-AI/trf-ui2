@@ -162,8 +162,9 @@ the part a `key` that changes with what it shows, so it plays again.
 
 ## IbanInput
 
-Shows the account number in groups of four in the mono face, hands back the compact form
-through `onValueChange`. Validation is the caller's: `isValidIban(value)` checks the length for
+Shows the account number compact (upper case, no spaces) in the mono face and hands back the
+same form through `onValueChange`. Not in groups of four: in a field that reads as a card number.
+Spaces pasted with the number are dropped. Validation is the caller's: `isValidIban(value)` checks the length for
 the country and the mod-97 sum, nothing about whether the account exists. Complain only once
 the person has typed enough to judge (`isFullLengthIban(value)` says the number is whole, so a
 failing one is wrong and not merely unfinished); pass `aria-invalid` and put the message in `Field`.
